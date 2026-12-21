@@ -1,0 +1,702 @@
+<!doctype html><html><head><meta charset='utf-8'><title>LELAM 28 (Kerala 28)</title><style>
+@page { size: A4; margin: 20mm 18mm 20mm 18mm; @bottom-center { content: "LELAM 28 \2013  Requirements and Gameplay Documentation   |   Page " counter(page) " of " counter(pages); font: 8.5pt Calibri, sans-serif; color: #6F666A; } }
+@page :first { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: Calibri, 'Segoe UI', sans-serif; font-size: 10.5pt; line-height: 1.38; color: #2B2327; margin: 0; }
+h1 { font-family: Georgia, serif; font-size: 21pt; color: #5A1228; border-bottom: 2.5px solid #C9A24B; padding-bottom: 4px; margin: 0 0 10px; page-break-before: always; break-after: avoid; }
+h1.first { page-break-before: auto; }
+h2 { font-family: Georgia, serif; font-size: 14.5pt; color: #5A1228; margin: 20px 0 6px; break-after: avoid; }
+h3 { font-size: 11.5pt; color: #14776F; margin: 14px 0 4px; break-after: avoid; }
+p { margin: 5px 0 7px; }
+ul, ol { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.8pt; }
+table.small { font-size: 9pt; }
+th { background: #5A1228; color: #fff; text-align: left; padding: 5px 7px; font-weight: 700; }
+td { border: 1px solid #D9CFC8; padding: 4px 7px; vertical-align: top; }
+table.keep { break-inside: avoid; } tr { break-inside: avoid; } thead { display: table-header-group; }
+tr:nth-child(even) td { background: #FAF6F2; }
+.fig { break-inside: avoid; margin: 10px 0 12px; }
+.figrow { display: flex; justify-content: center; gap: 14px; align-items: flex-start; }
+.figitem { text-align: center; } .figitem img { display: block; margin: 0 auto; max-width: 100%; }
+.cap { font-size: 8.5pt; color: #6F666A; font-style: italic; margin-top: 4px; text-align: left; }
+.note { border-left: 5px solid #C9A24B; background: #FBF4E4; padding: 6px 10px; margin: 9px 0; break-inside: avoid; }
+.note.tip { border-color: #14776F; background: #E6F3F1; } .note.warn { border-color: #B34A3A; background: #FBEAE6; }
+.note b.t { display: block; font-size: 9pt; letter-spacing: .06em; text-transform: uppercase; }
+.cover { height: 297mm; width: 210mm; background: #5A1228; color: #fff; padding: 38mm 24mm; page-break-after: always; position: relative; }
+.cover .bar { width: 70mm; height: 5px; background: #C9A24B; margin: 12px 0 18px; }
+.cover h1 { font-size: 40pt; color: #fff; border: none; margin: 0; padding: 0; page-break-before: auto; line-height: 1.1; }
+.cover .sub { font-family: Georgia, serif; font-size: 20pt; color: #E9D7A6; line-height: 1.25; }
+.cover table { width: 125mm; margin-top: 40mm; font-size: 10.5pt; } .cover td { background: transparent !important; border: none; border-bottom: 1px solid rgba(255,255,255,.25); color: #fff; padding: 6px 4px; }
+.cover td:first-child { color: #E9D7A6; width: 38mm; }
+.cover .foot { position: absolute; bottom: 20mm; left: 24mm; right: 24mm; font-size: 9.5pt; color: #E9D7A6; }
+.toc h1 { page-break-before: auto; } .toc .row { display: flex; align-items: baseline; margin: 2px 0; } .toc .l1 { font-weight: 700; margin-top: 7px; font-size: 11pt; }
+.toc .l2 { padding-left: 16px; font-size: 10pt; } .toc .dots { flex: 1; border-bottom: 1px dotted #9d9296; margin: 0 5px; transform: translateY(-3px); }
+</style></head><body>
+<div class='cover'><div style='color:#E9D7A6;letter-spacing:.2em;font-size:11pt'>PRODUCT REQUIREMENTS</div><div class='bar'></div><h1>LELAM 28<br><span style='font-size:26pt'>(Kerala 28)</span></h1><div class='sub'>Card Game Requirements and Gameplay Documentation</div>
+<table><tr><td>Version</td><td>1.0</td></tr><tr><td>Date</td><td>21 December 2026</td></tr><tr><td>Product</td><td>Bid Royale 28 (start screen: LELAM), Android</td></tr><tr><td>Prepared for</td><td>Management and stakeholders</td></tr><tr><td>Status</td><td>Draft for review</td></tr></table>
+<div class='foot'>Screenshots in this document were captured from the real game running on an Android phone.</div></div>
+<div class='toc'><h1 class='first' style='page-break-before:auto'>Contents</h1>
+<div class='row l1'><span>1  Introduction</span><span class='dots'></span><span>4</span></div>
+<div class='row l2'><span>1.1  What is LELAM 28?</span><span class='dots'></span><span>4</span></div>
+<div class='row l2'><span>1.2  Objective of the game</span><span class='dots'></span><span>4</span></div>
+<div class='row l2'><span>1.3  Purpose and scope of this document</span><span class='dots'></span><span>4</span></div>
+<div class='row l2'><span>1.4  Sources used</span><span class='dots'></span><span>4</span></div>
+<div class='row l2'><span>1.5  How to read the status labels</span><span class='dots'></span><span>5</span></div>
+<div class='row l1'><span>2  Game Overview</span><span class='dots'></span><span>6</span></div>
+<div class='row l2'><span>2.1  Players and teams</span><span class='dots'></span><span>6</span></div>
+<div class='row l2'><span>2.2  The cards</span><span class='dots'></span><span>6</span></div>
+<div class='row l2'><span>2.3  Seating, partners and direction of play</span><span class='dots'></span><span>7</span></div>
+<div class='row l2'><span>2.4  Terms used in this document</span><span class='dots'></span><span>7</span></div>
+<div class='row l1'><span>3  Game Setup</span><span class='dots'></span><span>9</span></div>
+<div class='row l2'><span>3.1  Starting a game</span><span class='dots'></span><span>9</span></div>
+<div class='row l2'><span>3.2  Seating and dealer</span><span class='dots'></span><span>9</span></div>
+<div class='row l2'><span>3.3  How the cards are dealt</span><span class='dots'></span><span>9</span></div>
+<div class='row l2'><span>3.4  Starting position and default settings</span><span class='dots'></span><span>11</span></div>
+<div class='row l1'><span>4  Complete Gameplay and Rules</span><span class='dots'></span><span>12</span></div>
+<div class='row l2'><span>4.1  A round in one page</span><span class='dots'></span><span>12</span></div>
+<div class='row l2'><span>4.2  Stage 1: bidding</span><span class='dots'></span><span>12</span></div>
+<div class='row l2'><span>4.3  Choosing the hidden trump</span><span class='dots'></span><span>13</span></div>
+<div class='row l2'><span>4.4  The second deal and the check for unfair deals</span><span class='dots'></span><span>14</span></div>
+<div class='row l2'><span>4.5  Stage 2: overcall or Single Hand</span><span class='dots'></span><span>15</span></div>
+<div class='row l2'><span>4.6  Playing the eight tricks</span><span class='dots'></span><span>18</span></div>
+<div class='row l2'><span>4.7  Scoring, success and failure</span><span class='dots'></span><span>22</span></div>
+<div class='row l2'><span>4.8  Round completion and winning</span><span class='dots'></span><span>22</span></div>
+<div class='row l2'><span>4.9  Rules at a glance</span><span class='dots'></span><span>23</span></div>
+<div class='row l1'><span>5  Game Modes</span><span class='dots'></span><span>24</span></div>
+<div class='row l2'><span>5.1  Choosing the mode</span><span class='dots'></span><span>24</span></div>
+<div class='row l2'><span>5.2  Difficulty levels (games against the computer)</span><span class='dots'></span><span>24</span></div>
+<div class='row l1'><span>6  Application Screens and User Interactions</span><span class='dots'></span><span>26</span></div>
+<div class='row l2'><span>6.1  The complete player journey</span><span class='dots'></span><span>26</span></div>
+<div class='row l2'><span>6.2  First-run Welcome screens</span><span class='dots'></span><span>26</span></div>
+<div class='row l2'><span>6.3  Start screen</span><span class='dots'></span><span>28</span></div>
+<div class='row l2'><span>6.4  Choose your game</span><span class='dots'></span><span>28</span></div>
+<div class='row l2'><span>6.5  The table</span><span class='dots'></span><span>28</span></div>
+<div class='row l2'><span>6.6  Bidding dialog (Stage 1)</span><span class='dots'></span><span>30</span></div>
+<div class='row l2'><span>6.7  Trump choice dialog</span><span class='dots'></span><span>31</span></div>
+<div class='row l2'><span>6.8  Stage 2 dialog: overcall and Single Hand</span><span class='dots'></span><span>31</span></div>
+<div class='row l2'><span>6.9  Pop-up messages</span><span class='dots'></span><span>31</span></div>
+<div class='row l2'><span>6.10  Result dialogs</span><span class='dots'></span><span>32</span></div>
+<div class='row l2'><span>6.11  Menu and leaving a game</span><span class='dots'></span><span>34</span></div>
+<div class='row l2'><span>6.12  How to play</span><span class='dots'></span><span>34</span></div>
+<div class='row l2'><span>6.13  House rules</span><span class='dots'></span><span>35</span></div>
+<div class='row l2'><span>6.14  Settings and profile</span><span class='dots'></span><span>37</span></div>
+<div class='row l2'><span>6.15  Play with friends screens</span><span class='dots'></span><span>37</span></div>
+<div class='row l1'><span>7  Scoring and Results</span><span class='dots'></span><span>38</span></div>
+<div class='row l2'><span>7.1  Two kinds of points</span><span class='dots'></span><span>38</span></div>
+<div class='row l2'><span>7.2  Making or missing the bid</span><span class='dots'></span><span>38</span></div>
+<div class='row l2'><span>7.3  Game points table</span><span class='dots'></span><span>38</span></div>
+<div class='row l2'><span>7.4  Worked examples</span><span class='dots'></span><span>38</span></div>
+<div class='row l2'><span>7.5  How results are shown</span><span class='dots'></span><span>38</span></div>
+<div class='row l2'><span>7.6  Who wins</span><span class='dots'></span><span>39</span></div>
+<div class='row l1'><span>8  Additional Features</span><span class='dots'></span><span>40</span></div>
+<div class='row l2'><span>8.1  Table themes</span><span class='dots'></span><span>40</span></div>
+<div class='row l2'><span>8.2  Sound, music and haptics</span><span class='dots'></span><span>40</span></div>
+<div class='row l2'><span>8.3  Computer players</span><span class='dots'></span><span>40</span></div>
+<div class='row l2'><span>8.4  Play with friends</span><span class='dots'></span><span>41</span></div>
+<div class='row l2'><span>8.5  Profile, age and privacy</span><span class='dots'></span><span>44</span></div>
+<div class='row l2'><span>8.6  Other helpful features</span><span class='dots'></span><span>44</span></div>
+<div class='row l1'><span>9  Complete Game Flow</span><span class='dots'></span><span>45</span></div>
+<div class='row l1'><span>10  Requirements and Pending Clarifications</span><span class='dots'></span><span>46</span></div>
+<div class='row l2'><span>10.1  Functional requirements</span><span class='dots'></span><span>46</span></div>
+<div class='row l2'><span>10.2  Differences between the written rules and the app</span><span class='dots'></span><span>47</span></div>
+<div class='row l2'><span>10.3  Pending clarifications</span><span class='dots'></span><span>48</span></div>
+<div class='row l2'><span>10.4  Implemented, pending and planned</span><span class='dots'></span><span>49</span></div>
+<div class='row l1'><span>Appendix A: Screenshots</span><span class='dots'></span><span>51</span></div>
+<div class='row l1'><span>Appendix B: Sources</span><span class='dots'></span><span>52</span></div>
+</div>
+<h1>1  Introduction</h1>
+<h2>1.1  What is LELAM 28?</h2>
+<p>LELAM 28 (also called Kerala 28, or simply &quot;28&quot;) is a card game for four players. The players form two teams of two. Over a round, the teams compete for 28 points that are hidden in the cards. One player bids how many of the 28 points their team can win, secretly chooses a trump suit, and then the four players play eight &quot;tricks&quot;. If the bidding team wins at least the points it promised, it wins the round. If it falls short, the other team wins the round.</p>
+<p>This product is a mobile game for Android (built with Unity). It is shown in the store as <b>Bid Royale 28</b>, and its start screen reads <b>LELAM</b>. A player can play against three computer players, or play with friends on the same Wi-Fi or over the internet.</p>
+<h2>1.2  Objective of the game</h2>
+<ul><li><b>In a round:</b> your team wants to collect enough of the 28 card points. The team that made the highest bid must reach its bid. The other team tries to stop it.</li><li><b>In a match (Multi Round):</b> teams collect &quot;game points&quot; from each round. The first team to reach <b>15 game points</b> wins the match.</li><li><b>In a Single Round game:</b> the game is one deal only. It ends in a win or a loss, with no game points.</li></ul>
+<h2>1.3  Purpose and scope of this document</h2>
+<p>This document explains the game and the application so that someone who has never played 28 can understand it. It covers the rules as they are built into the app, every main screen, the scoring, the extra features, and the points that are still waiting for a decision. It is written for management and other stakeholders.</p>
+<h2>1.4  Sources used</h2>
+<p>Nothing in this document was invented. Each statement comes from one of these sources:</p>
+<table class='keep'><thead><tr><th style='width:34.0%'>Source</th><th style='width:66.0%'>What it gave us</th></tr></thead><tbody>
+<tr><td>The application&#x27;s source code (rules engine and screens)</td><td>The exact behaviour of bidding, trump, play, scoring, modes and screens. When the code and a written rule differ, the code is described and the difference is listed in Section 10.</td></tr>
+<tr><td>The colleague&#x27;s written house rules (&quot;28 Card Game – Custom House Rules&quot;) and the related Software Requirements Document</td><td>The rule set the game is based on. Summarised and compared with the app in the project file Docs/28-rules-gap-analysis.md. The original files were not re-read for this document.</td></tr>
+<tr><td>Project notes in the Docs folder</td><td>Rule decisions and review sheets: rules-check-for-colleague.md, jack-discard-cases.md, bidding-rules-review.html, single-round-rules-baseline.html, difficulty.md, online-multiplayer-plan.md, the monetization and Firebase plans.</td></tr>
+<tr><td>Screenshots</td><td>Taken from the real game running on an Android phone (1080 x 2340 pixels), plus a few taken in the Unity editor at the same size where noted. See Appendix A.</td></tr>
+</tbody></table>
+<div class='note warn'><b class='t'>Older analysis</b>The Docs/28-rules-gap-analysis.md file was written before most rules were built. It lists many items as &quot;missing&quot; that the app now has. This document describes the app as it is today.</div>
+<h2>1.5  How to read the status labels</h2>
+<table class='keep'><thead><tr><th style='width:22.0%'>Label</th><th style='width:78.0%'>Meaning</th></tr></thead><tbody>
+<tr><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td><td>Built into the app and covered by the project&#x27;s automated tests and/or seen working on a phone while writing this document.</td></tr>
+<tr><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>To confirm</td><td>Built, but based on a decision where the written rules were silent or unclear. It needs confirmation from the rule owner.</td></tr>
+<tr><td style='background:#E1ECF7;color:#1F4E7A;font-weight:700'>Planned</td><td>Not built yet, or built but not released.</td></tr>
+</tbody></table>
+<h1>2  Game Overview</h1>
+<h2>2.1  Players and teams</h2>
+<p>There are always <b>four players</b> at the table, in <b>two teams of two</b>. Team mates (&quot;partners&quot;) sit opposite each other. In the app you always see your own seat at the bottom of the screen, your partner at the top, and the two opponents on your left and right.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:9.20cm'><img src='img/diagram_seating.jpg' style='width:9.20cm'><div class='cap'>Figure 1. The table. You and your partner are one team. The two opponents are the other team. Play moves anticlockwise: you, then the player on your right, then your partner, then the player on your left.</div></div>
+</div></div>
+<p>In a game against the computer, you play one seat and the app plays the other three. In a game with friends, two, three or four seats can be real people and the app fills any empty seats with computer players (see Section 8).</p>
+<h2>2.2  The cards</h2>
+<p>The game uses <b>32 cards</b>: seven, eight, nine, ten, Jack, Queen, King and Ace in each of the four suits (Spades, Hearts, Diamonds, Clubs). Only four ranks carry points, and the points add up to 28 in the whole pack.</p>
+<table class='keep'><thead><tr><th style='width:26.0%'>Rank (highest to lowest)</th><th style='width:20.0%'>Card</th><th style='width:14.0%'>Points</th><th style='width:20.0%'>Cards in the pack</th><th style='width:20.0%'>Points in the pack</th></tr></thead><tbody>
+<tr><td>1st (highest)</td><td>Jack (J)</td><td>3</td><td>4</td><td>12</td></tr>
+<tr><td>2nd</td><td>Nine (9)</td><td>2</td><td>4</td><td>8</td></tr>
+<tr><td>3rd</td><td>Ace (A)</td><td>1</td><td>4</td><td>4</td></tr>
+<tr><td>4th</td><td>Ten (10)</td><td>1</td><td>4</td><td>4</td></tr>
+<tr><td>5th</td><td>King (K)</td><td>0</td><td>4</td><td>0</td></tr>
+<tr><td>6th</td><td>Queen (Q)</td><td>0</td><td>4</td><td>0</td></tr>
+<tr><td>7th</td><td>Eight (8)</td><td>0</td><td>4</td><td>0</td></tr>
+<tr><td>8th (lowest)</td><td>Seven (7)</td><td>0</td><td>4</td><td>0</td></tr>
+<tr><td><b>Total</b></td><td></td><td></td><td><b>32</b></td><td><b>28</b></td></tr>
+</tbody></table>
+<div class='note tip'><b class='t'>Good to know</b>The order is unusual: the Nine ranks above the Ace, and the Ten ranks above the King. The app shows the points on every card in a small gold circle, so a new player can see which cards matter.</div>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.40cm'><img src='img/s18_howto1.jpg' style='width:5.40cm'><div class='cap'>Figure 2. The in-app &quot;How to play&quot; page 1 shows the four scoring ranks and the order of the cards (J, 9, A, 10, K, Q, 8, 7).</div></div>
+</div></div>
+<h2>2.3  Seating, partners and direction of play</h2>
+<ul><li>One team is the player at the bottom and the player at the top. The other team is the two players on the sides.</li><li>Everything moves <b>anticlockwise</b>: dealing, bidding and playing cards. After you, the next player is the one on your right.</li><li>One player is the <b>dealer</b> (marked with a small &quot;D&quot; badge). The dealer&#x27;s turn to deal passes one seat after each round. The player to the dealer&#x27;s right bids first and leads the first trick.</li></ul>
+<h2>2.4  Terms used in this document</h2>
+<table class=''><thead><tr><th style='width:24.0%'>Term</th><th style='width:76.0%'>Simple meaning</th></tr></thead><tbody>
+<tr><td>Round (or deal)</td><td>One full hand of the game: dealing the cards, bidding, playing eight tricks and counting the points.</td></tr>
+<tr><td>Match</td><td>A series of rounds. In Multi Round the first team to 15 game points wins the match.</td></tr>
+<tr><td>Trick</td><td>One turn around the table where each of the four players plays one card. Eight tricks are played in a round.</td></tr>
+<tr><td>Lead</td><td>To play the first card of a trick. The suit of that card is the <b>suit led</b>.</td></tr>
+<tr><td>Follow suit</td><td>To play a card of the same suit as the card that was led. This is compulsory when you have such a card.</td></tr>
+<tr><td>Discard</td><td>To play a card of a different suit when you cannot follow suit.</td></tr>
+<tr><td>Bid</td><td>A promise about how many of the 28 card points your team will win (14 to 28).</td></tr>
+<tr><td>Bidder / bidding team</td><td>The player with the highest bid, and that player&#x27;s partner.</td></tr>
+<tr><td>Trump</td><td>A secret suit chosen by the bidder. Once it is shown, a card of the trump suit beats cards of other suits.</td></tr>
+<tr><td>Face-down trump card</td><td>The one card the bidder lays face down to set the trump. Nobody else knows which suit it is until it is shown.</td></tr>
+<tr><td>Ask for trump</td><td>When you cannot follow suit, you may ask for the trump to be shown. The face-down card is turned over and returned to the bidder&#x27;s hand.</td></tr>
+<tr><td>Cut</td><td>To win a trick by playing a trump card when you cannot follow suit.</td></tr>
+<tr><td>Overcall</td><td>A second, higher bid (22 to 27) made after all eight cards are dealt, to take the bid away from the first bidder.</td></tr>
+<tr><td>Single Hand</td><td>A very bold call: no trump, and you must win all eight tricks. The app&#x27;s name for the rule written as &quot;Thani&quot; in the rule documents.</td></tr>
+<tr><td>Game points</td><td>The points a team collects across rounds. They decide who wins the match. They are not the same as card points.</td></tr>
+<tr><td>Card points</td><td>The 28 points on the cards (Jack 3, Nine 2, Ace 1, Ten 1).</td></tr>
+<tr><td>Redeal</td><td>A cancelled deal that the same dealer deals again, because the cards are unfair (see Section 4.4).</td></tr>
+</tbody></table>
+<h1>3  Game Setup</h1>
+<h2>3.1  Starting a game</h2>
+<p>From the start screen the player chooses how to play. Playing against the computer takes three taps:</p>
+<ol><li>Tap <b>Play</b> in the &quot;Play with computer&quot; tile.</li><li>On <b>Choose your game</b>, pick <b>Single Round</b> or <b>Multi Round</b>, and a <b>difficulty level</b> (Beginner, Intermediate or Expert).</li><li>Tap <b>Start</b>. The cards are dealt and the first round begins.</li></ol>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s01_home.jpg' style='width:5.20cm'><div class='cap'>Figure 3. Start screen. Top: profile (player name), sound and settings buttons. Middle: the LELAM sign. Bottom: Play with computer, Play with friends, How to play and House rules.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s02_mode.jpg' style='width:5.20cm'><div class='cap'>Figure 4. &quot;Choose your game&quot;: Single Round or Multi Round, then the difficulty level, then Start.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s03_mode_multi.jpg' style='width:5.20cm'><div class='cap'>Figure 5. The same sheet with Multi Round selected (first team to 15 game points wins the match).</div></div>
+</div></div>
+<h2>3.2  Seating and dealer</h2>
+<ul><li>You always sit at the bottom of the screen. In a game against the computer, your partner (top) and the two opponents are computer players.</li><li>The first dealer is chosen at random. After each round the deal moves one seat anticlockwise. The dealer carries a &quot;D&quot; badge on the table.</li><li>If a deal is cancelled (a &quot;redeal&quot;), the <b>same dealer</b> deals again.</li><li>The player to the dealer&#x27;s right bids first and also leads the first trick.</li></ul>
+<h2>3.3  How the cards are dealt</h2>
+<p>The cards are dealt in <b>two steps</b> of four cards each. This is an important feature of the game, because the bidding starts when each player has seen only half of their hand.</p>
+<table class='keep'><thead><tr><th style='width:22.0%'>Step</th><th style='width:46.0%'>What happens</th><th style='width:32.0%'>Who sees what</th></tr></thead><tbody>
+<tr><td>1. First deal</td><td>The 32 cards are shuffled. Each player gets 4 cards.</td><td>You see only your own four cards. The other seats show card backs.</td></tr>
+<tr><td>2. Bidding and trump</td><td>Stage 1 bidding is played with these four cards. The highest bidder lays one of the four cards face down to set the trump.</td><td>Only the bidder knows the trump suit.</td></tr>
+<tr><td>3. Second deal</td><td>Each player gets the other 4 cards. Everyone now has 8 cards (the bidder has 7 in hand plus the face-down card).</td><td>You see all eight of your own cards.</td></tr>
+</tbody></table>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s04_first_four.jpg' style='width:5.60cm'><div class='cap'>Figure 6. The first deal. The player sees four cards and the message &quot;Marco deals. Look at your first four cards, then bid.&quot;</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s35_second_deal.jpg' style='width:5.60cm'><div class='cap'>Figure 7. The second deal. The message says &quot;Your last four cards. Look at all eight, then the overcall round opens.&quot; The face-down trump card is tagged TRUMP.</div></div>
+</div></div>
+<h2>3.4  Starting position and default settings</h2>
+<table class='keep'><thead><tr><th style='width:28.0%'>Item</th><th style='width:72.0%'>Value at the start</th></tr></thead><tbody>
+<tr><td>Game points</td><td>0 for both teams.</td></tr>
+<tr><td>House rules</td><td>&quot;Standard&quot;: minimum bid 14, a player who asks for trump must then cut (play a trump if they have one). Match target: 15 game points (fixed).</td></tr>
+<tr><td>Game mode</td><td>Single Round is pre-selected on the &quot;Choose your game&quot; sheet. The last choice is remembered.</td></tr>
+<tr><td>Difficulty</td><td>Beginner for a new player. The last choice is remembered.</td></tr>
+<tr><td>Table theme</td><td>Velvet Room (four themes are available, see Section 8).</td></tr>
+<tr><td>Sound, music, haptics</td><td>All on.</td></tr>
+</tbody></table>
+<h1>4  Complete Gameplay and Rules</h1>
+<h2>4.1  A round in one page</h2>
+<p>Every round follows the same eight steps. The rest of this section explains each step in the order a player meets it.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:8.60cm'><img src='img/diagram_round_flow.jpg' style='width:8.60cm'><div class='cap'>Figure 8. The steps of one round.</div></div>
+</div></div>
+<h2>4.2  Stage 1: bidding</h2>
+<p>Bidding decides which team will try to win the points, and how many. In Stage 1 each player has seen only four cards.</p>
+<h3>The rules</h3>
+<ul><li>Every player gets <b>one turn</b>, in anticlockwise order, starting with the player to the dealer&#x27;s right. Nobody gets a second turn in Stage 1.</li><li>On a turn a player <b>bids</b> a number or <b>passes</b>.</li><li>The <b>first bidder cannot pass</b>. They must bid at least <b>14</b>, so every round has a bidder.</li><li>Every bid must be <b>higher</b> than the highest bid so far. The highest possible bid is <b>28</b> (all the points).</li><li>The lowest opening bid is 14. This can be changed to 15 or 16 in the House rules (Section 8).</li><li>A bid of <b>20 or more</b> counts as a &quot;high call&quot; and is worth more game points (see Section 7).</li><li>The <b>highest bidder wins the bidding</b> and becomes the bidder.</li></ul>
+<h3>Bidding with a partner</h3>
+<ul><li>If your <b>partner</b> holds the highest bid when your turn comes, you cannot simply outbid your own partner. You may <b>pass</b>, or raise it only to <b>20 or more</b>.</li><li>If your partner&#x27;s bid is already <b>20 or more</b>, you may only pass.</li><li>If your partner holds the highest bid, you <b>wait</b>: your turn is put back until the other players have acted, so you can answer if an opponent outbids your partner. This happens only once.</li></ul>
+<div class='note warn'><b class='t'>To confirm</b>The rule document describes the partner rule only for partner bids of 14 to 19. The app also stops you from raising a partner&#x27;s bid of 20 or more. This is listed in Section 10 for confirmation.</div>
+<h3>Example</h3>
+<p>Marco is the dealer. You are first to bid and must bid at least 14, so you bid 14. Lena passes. Asha passes. Marco bids 15. Bidding is over (everyone had one turn) and Marco, with 15, is the bidder. His team must win at least 15 of the 28 points. Your team must win at least 14 to stop him.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s05_bid_open.jpg' style='width:5.20cm'><div class='cap'>Figure 9. Your bid dialog when you open the bidding: a number stepper, Pass (greyed out, because the first bidder cannot pass) and &quot;Bid 14&quot;.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s06_bids_shown.jpg' style='width:5.20cm'><div class='cap'>Figure 10. After the bidding. Each seat shows its answer: &quot;Bid 14&quot; (you), &quot;Pass&quot; (Asha and Lena), &quot;Bid 15&quot; (Marco). The top bar shows &quot;BID MARCO 15&quot;.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s19_partner_holds_bid.jpg' style='width:5.20cm'><div class='cap'>Figure 11. When your partner (Asha) holds the bid of 15, the dialog explains: &quot;raise it only with 20 or more, or pass&quot;. The number starts at 20.</div></div>
+</div></div>
+<h2>4.3  Choosing the hidden trump</h2>
+<p>The player who won the bidding now chooses the trump suit, in secret:</p>
+<ol><li>The bidder looks at their <b>first four cards</b>.</li><li>The bidder taps one of them. That card is laid <b>face down</b> on the table, near the bidder&#x27;s seat, with the label TRUMP.</li><li>The <b>suit of that card becomes the trump suit</b>, but only the bidder knows it. The other players see only a card back.</li><li>The face-down card is <b>out of the bidder&#x27;s hand</b>. The bidder plays with 7 cards in hand until the trump is shown.</li></ol>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s33_trump_choice_empty.jpg' style='width:5.60cm'><div class='cap'>Figure 12. The bidder&#x27;s first four cards. The dialog says &quot;Tap a card to put it face down. Only you see it.&quot;</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s34_trump_choice_picked.jpg' style='width:5.60cm'><div class='cap'>Figure 13. After tapping a card, the text says which card goes face down and that its suit is the trump, and how many cards of that suit the bidder holds. Then &quot;Place face down&quot; confirms.</div></div>
+</div></div>
+<div class='note note'><b class='t'>Remember</b>While the trump is hidden, a trump-suit card has no special power. The trump only matters after it is shown (see Section 4.6).</div>
+<h2>4.4  The second deal and the check for unfair deals</h2>
+<p>After the trump card is laid, the other four cards are dealt to everyone. The game then checks the deal. The deal is <b>cancelled and dealt again by the same dealer</b> if any of these is true:</p>
+<ul><li>a player holds <b>all four Jacks</b>;</li><li>a player&#x27;s eight cards have <b>no points at all</b>;</li><li>the bidding team holds <b>all eight cards of the trump suit</b> (this is checked once the final trump is known).</li></ul>
+<p>When this happens, a &quot;Redeal – New deal&quot; message explains the reason.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/e09_redeal.jpg' style='width:5.20cm'><div class='cap'>Figure 14. The redeal message, here for four Jacks in one hand (captured in the Unity editor in the Tournament theme).</div></div>
+</div></div>
+<h2>4.5  Stage 2: overcall or Single Hand</h2>
+<p>After the second deal everyone has all eight cards. Stage 2 gives each player <b>one turn</b> to react to the Stage 1 bid, in the same order as Stage 1 (starting with the player to the dealer&#x27;s right). <b>All four players</b> have a turn, including the player who won Stage 1.</p>
+<h3>Overcall</h3>
+<ul><li>An <b>overcall</b> is a new, higher bid between <b>22 and 27</b>.</li><li>An overcall must also beat the Stage 1 bid. For example, after a Stage 1 bid of 24 the lowest overcall is 25. After 27, only Single Hand is left.</li><li>If a player overcalls, the <b>Stage 1 trump card goes back to its owner&#x27;s hand</b>, and the overcaller becomes the new bidder. The overcaller now picks their own face-down trump card, this time from <b>all eight</b> of their cards.</li><li>If several players overcall, each must go higher than the last one. The highest overcall wins.</li><li>A player whose <b>partner holds the highest overcall</b> waits one turn. If the partner is still the highest, the player may only <b>pass or call Single Hand</b>. They cannot bid higher than their own partner.</li><li>If <b>nobody overcalls</b>, the Stage 1 bid and the Stage 1 trump stand.</li></ul>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s07_overcall.jpg' style='width:5.60cm'><div class='cap'>Figure 15. Stage 2 for a player who did not win Stage 1: &quot;Overcall 22 to 27&quot; with a stepper, Pass and &quot;Bid 22&quot;. The chip on the right shows that Marco holds 15.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s36_overcall_holder.jpg' style='width:5.60cm'><div class='cap'>Figure 16. Stage 2 for the Stage 1 winner: &quot;You hold the bid. Raise it with 22 or more, or pass.&quot; The Single Hand button is also available.</div></div>
+</div></div>
+<h3>Single Hand (written as &quot;Thani&quot; in the rule documents)</h3>
+<p>Single Hand is the boldest call in the game. The player who calls it says: &quot;I will win every trick.&quot;</p>
+<ul><li>There is <b>no trump</b> in a Single Hand round. The Stage 1 trump card goes back to its owner&#x27;s hand.</li><li>The caller must win <b>all eight tricks</b>. The round is lost the moment anyone else wins a trick.</li><li>The caller <b>leads the first trick</b> and leads every trick they win.</li><li>The caller&#x27;s partner still plays, but must <b>not</b> win a trick. If the partner wins a trick, the caller loses.</li><li>It pays <b>3 game points</b> if the caller wins all eight tricks, and <b>4 game points to the opponents</b> if they do not.</li><li>Single Hand can be called on a player&#x27;s Stage 2 turn by: a player who made <b>no bid</b> in Stage 1; <b>the Stage 1 winner</b>; and the partner of the player who holds the highest overcall.</li><li>To avoid a mistake, the first tap on <b>Single Hand</b> only arms it. The button changes to &quot;Call it&quot;, and a second tap confirms.</li></ul>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s20_overcall_single_hand.jpg' style='width:5.20cm'><div class='cap'>Figure 17. The Stage 2 dialog for a player who may call Single Hand. The extra Single Hand button is under Pass and Bid.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s21_single_hand_confirm.jpg' style='width:5.20cm'><div class='cap'>Figure 18. After the first tap, the text explains the rule and the button changes to &quot;Call it&quot; (tap again to confirm).</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s37_single_hand_called.jpg' style='width:5.20cm'><div class='cap'>Figure 19. After the call: &quot;You call Single Hand. Marco&#x27;s trump card goes back to their hand, and there is no trump.&quot;</div></div>
+</div></div>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s38_single_hand_table.jpg' style='width:5.60cm'><div class='cap'>Figure 20. The Single Hand table: the top bar shows &quot;SINGLE HAND YOU 28&quot; and &quot;No trump&quot;. The panel shows &quot;Tricks won: 0 of 8. One lost ends it.&quot;</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s39_single_hand_failed.jpg' style='width:5.60cm'><div class='cap'>Figure 21. A real Single Hand result. The caller won five tricks and lost the sixth: &quot;Single Hand failed&quot;, &quot;+4 for them&quot;.</div></div>
+</div></div>
+<h2>4.6  Playing the eight tricks</h2>
+<h3>Who leads</h3>
+<p>The player to the dealer&#x27;s right leads the first trick. After that, the <b>winner of a trick leads the next one</b>. In a Single Hand round the caller leads every trick.</p>
+<h3>Following suit</h3>
+<p>Whatever suit the leader plays, every other player <b>must play a card of that suit if they have one</b>. The app only lets you tap the cards you are allowed to play, and shows the others in grey. A hint under the table says, for example, &quot;Follow Clubs.&quot;</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s09_trick_in_play.jpg' style='width:5.60cm'><div class='cap'>Figure 22. A trick in progress. Cards are played into the middle. The &quot;Your card&quot; slot waits for you. Round points are shown at the top left.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s13_follow_suit.jpg' style='width:5.60cm'><div class='cap'>Figure 23. Clubs were led. Only the Jack of Clubs (the only club in the hand) is bright and tappable. The hint says &quot;Follow Clubs.&quot;</div></div>
+</div></div>
+<h3>When you cannot follow suit</h3>
+<p>If you have no card of the suit led, you have a choice:</p>
+<ol><li><b>Discard</b> any card you are allowed to discard; or</li><li><b>Ask for trump</b> (only while the trump is still hidden). The face-down card is turned over for everyone, and goes back into the bidder&#x27;s hand.</li></ol>
+<p>A gold chip &quot;Ask for trump&quot; appears inside the turn bar when asking is possible. The bidder, when void and the trump is hidden, sees &quot;Show trump&quot; instead, and may turn over their own card the same way.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s22_ask_for_trump_chip.jpg' style='width:5.20cm'><div class='cap'>Figure 24. No Clubs left: &quot;Discard, or ask.&quot; The &quot;Ask for trump&quot; chip is on the right. The Jack of Spades is greyed (see the Jack rule below).</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s23_trump_asked_dialog.jpg' style='width:5.20cm'><div class='cap'>Figure 25. After asking, everybody sees which card is the trump: &quot;You asked for trump. The trump is Queen of Diamonds.&quot;</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s24_must_cut.jpg' style='width:5.20cm'><div class='cap'>Figure 26. After the reveal the asker must play a trump: &quot;Trump is Diamonds. You must play one.&quot; Only the diamonds are bright.</div></div>
+</div></div>
+<h3>After the trump is shown</h3>
+<ul><li>The face-down card returns to the bidder&#x27;s hand and the trump is visible on the table (the top bar changes from &quot;Hidden&quot; to the suit).</li><li>The player who <b>asked</b> for the trump must then <b>play a trump card if they have one</b> (this is the house rule &quot;Must cut&quot;; it can be changed to &quot;May cut&quot;).</li><li>From now on, any player who cannot follow suit may play a trump card to <b>cut</b>, or discard another card.</li><li>A trick that contains trump cards is won by the <b>highest trump card</b>. A trick with no trump is won by the highest card of the suit led.</li></ul>
+<h3>A trump card played before the trump is shown</h3>
+<p>While the trump is hidden, a trump-suit card played as a plain discard has <b>no power</b>. If someone later asks for the trump in the same trick, that earlier card still cannot win the trick. Only trump cards played after the trump is shown count.</p>
+<div class='note tip'><b class='t'>Worked example</b>Example: Diamonds are the hidden trump. Clubs are led. The player on the left has no clubs and discards the 9 of Diamonds without asking. The next player also has no clubs, asks for the trump, and plays the 7 of Diamonds. The 7 of Diamonds wins the trick, because the earlier 9 was only a discard.</div>
+<h3>The &quot;No Jack discards&quot; rule</h3>
+<p>A Jack is worth three points, so the house rules protect it. When you cannot follow suit and want to discard:</p>
+<ul><li>A hand made only of Jacks may play any of them, so a player is never stuck.</li><li>While the trump is hidden, <b>only the bidder knows the trump</b>. Every other player may <b>not</b> discard a Jack at all, so the app never depends on, or gives away, the trump suit.</li><li>The bidder (and everyone, once the trump is shown) may discard a Jack of another suit only if the hand <b>also holds a trump card</b>. The Jack of the trump suit is not thrown away while the trump is hidden.</li><li>After the trump is shown, playing a trump Jack is a cut, not a discard, so it is allowed.</li><li>In Single Hand there is no trump, so this rule does not apply.</li></ul>
+<h3>Rules that apply only to the bidder</h3>
+<ul><li><b>No leading the trump suit while it is hidden</b>: the bidder may not lead a card of the hidden trump suit, unless the hand has no other suit.</li><li><b>The face-down card on the last trick:</b> if nobody has asked for the trump by the eighth trick, the bidder&#x27;s last card is the face-down card. It is played, turned over, and shows the trump.</li><li><b>Void bidder:</b> if the bidder cannot follow suit and the trump is hidden, the bidder can discard or show their own trump (and then must cut).</li></ul>
+<h3>Who wins a trick</h3>
+<table class='keep'><thead><tr><th style='width:52.0%'>Situation</th><th style='width:48.0%'>Winner</th></tr></thead><tbody>
+<tr><td>No trump has been played (or the trump is still hidden)</td><td>The highest card of the <b>suit led</b> (order J, 9, A, 10, K, Q, 8, 7).</td></tr>
+<tr><td>The trump is shown and at least one trump card was played after that</td><td>The <b>highest trump card</b> (same order).</td></tr>
+<tr><td>A trump-suit card was discarded while the trump was hidden</td><td>That card is ignored, unless the trump suit was the suit led.</td></tr>
+<tr><td>Single Hand (no trump)</td><td>The highest card of the suit led.</td></tr>
+</tbody></table>
+<p><b>Example.</b> Hearts are led. The four cards are the 10 of Hearts, the King of Hearts, the Ace of Hearts and the 9 of Hearts. The order is J, 9, A, 10, K, so the <b>9 of Hearts wins</b>. The trick holds 1 + 0 + 1 + 2 = <b>4 points</b>, which go to the winner&#x27;s team.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s10_trump_shown.jpg' style='width:5.60cm'><div class='cap'>Figure 27. Once the trump is shown, the top bar changes from &quot;Hidden&quot; to &quot;TRUMP Spades&quot; and the bidder&#x27;s card (the Jack of Spades) is face up beside the bidder.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s15_cut_wins_trick.jpg' style='width:5.60cm'><div class='cap'>Figure 28. A cut. Diamonds were led (the 10 of Diamonds). Two players discarded Hearts. The player had no Diamonds and cut with the Queen of Spades, the trump. It wins the trick, marked with a gold ring.</div></div>
+</div></div>
+<h3>Counting points as you play</h3>
+<p>The winner of a trick takes all the card points in it for their team. The panel at the top left, &quot;Round points&quot;, shows each team&#x27;s total so far and what each team needs.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s12_trick_won_chat.jpg' style='width:5.20cm'><div class='cap'>Figure 29. After a trick, the winner&#x27;s team gets its points: here &quot;+5&quot; floats up from Asha, who won with a cut. The &quot;Round points&quot; panel now shows 5 for your team. A quick-chat message (&quot;Oops&quot;) from Marco is also visible.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s11_void_discard.jpg' style='width:5.20cm'><div class='cap'>Figure 30. Diamonds were led and the trump (Spades) is already shown. The player has no diamonds, so the hint says &quot;No Diamonds left. Play a card.&quot; Asha has already cut with the 9 of Spades.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s14_cut_option.jpg' style='width:5.20cm'><div class='cap'>Figure 31. A later trick. Diamonds were led, and two players discarded Hearts. The player has no Diamonds and may discard, or cut with a Spade.</div></div>
+</div></div>
+<h2>4.7  Scoring, success and failure</h2>
+<p>After the eighth trick (or earlier in Single Hand when a trick is lost), the round is counted:</p>
+<ul><li>The <b>bidding team makes its bid</b> if the card points it won are <b>equal to or higher than its bid</b>.</li><li>If it does, the bidding team gets the game points for that bid. If it does not, the <b>other team gets game points</b> and nobody loses points. Scores never go down.</li><li>In <b>Single Hand</b>, the caller&#x27;s team makes the bid only by winning all eight tricks.</li></ul>
+<p>The full table of game points is in Section 7.</p>
+<h2>4.8  Round completion and winning</h2>
+<ul><li><b>Single Round:</b> one deal. The result is a win or a loss for each team. There are no game points.</li><li><b>Multi Round:</b> after each round the game points are added up. The first team to reach <b>15</b> wins the match. Then the match ends and the players can start a new match or go home.</li><li><b>Match point warning:</b> when a team is one or two points from winning (13 or 14 out of 15), the table shows a gold border and a chip &quot;2 to win&quot; or &quot;1 to win&quot;.</li><li><b>Skip to result:</b> when you are the only person at the table and the round is already decided (your team is sure to win it, or sure to lose it), a &quot;Skip to result&quot; button lets you end it early. It is not offered at tables with several people.</li></ul>
+<h2>4.9  Rules at a glance</h2>
+<table class=''><thead><tr><th style='width:24.0%'>Topic</th><th style='width:76.0%'>Rule</th></tr></thead><tbody>
+<tr><td>Players</td><td>4 players, 2 teams, partners opposite.</td></tr>
+<tr><td>Cards</td><td>32 cards, 28 points. Order J, 9, A, 10, K, Q, 8, 7.</td></tr>
+<tr><td>Deal</td><td>4 cards, bid, hide trump, 4 more cards.</td></tr>
+<tr><td>Stage 1</td><td>One turn each. First bidder bids 14 or more and cannot pass. Highest bid wins. Maximum 28.</td></tr>
+<tr><td>Trump</td><td>Bidder lays one card face down. Its suit is the secret trump.</td></tr>
+<tr><td>Redeal</td><td>Four Jacks in a hand, a hand with no points, or the bidding team holding all 8 trumps.</td></tr>
+<tr><td>Stage 2</td><td>One turn each. Overcall 22 to 27 (and above the Stage 1 bid), or Single Hand, or pass.</td></tr>
+<tr><td>Play</td><td>Follow suit. If you cannot, discard or ask for the trump. After asking, you must cut.</td></tr>
+<tr><td>Winning a trick</td><td>Highest card of the suit led, or the highest trump once it is shown.</td></tr>
+<tr><td>Round result</td><td>The bidding team makes its bid if its card points are at least the bid.</td></tr>
+<tr><td>Game points</td><td>See the table in Section 7. First to 15 wins the match.</td></tr>
+</tbody></table>
+<h1>5  Game Modes</h1>
+<p>When the player taps <b>Play</b> (against the computer), or when a host opens a table (with friends), the game asks which kind of game to play. There are two modes.</p>
+<table class='keep'><thead><tr><th style='width:20.0%'></th><th style='width:40.0%'>Single Round</th><th style='width:40.0%'>Multi Round</th></tr></thead><tbody>
+<tr><td>What it is</td><td>One deal only.</td><td>A match made of several rounds.</td></tr>
+<tr><td>How it ends</td><td>After the eight tricks (or earlier in Single Hand). One team wins, the other loses.</td><td>When one team reaches <b>15 game points</b>.</td></tr>
+<tr><td>Game points</td><td>None are kept.</td><td>Kept for each team across the rounds.</td></tr>
+<tr><td>Between rounds</td><td>Not applicable.</td><td>The result sheet has a &quot;Next round&quot; button. The dealer moves one seat.</td></tr>
+<tr><td>Match-point warning</td><td>Not shown.</td><td>At 13 and 14 points the table shows &quot;2 to win&quot; / &quot;1 to win&quot;.</td></tr>
+<tr><td>Result dialog</td><td>A win or a loss for the round.</td><td>Round result plus the match score. When a team reaches 15: &quot;Match over&quot; with <b>Home</b> and <b>New match</b>.</td></tr>
+<tr><td>Rules of play</td><td>Exactly the same in both modes: two-stage bidding, hidden trump, overcall, Single Hand, Jack rule.</td><td></td></tr>
+</tbody></table>
+<h2>5.1  Choosing the mode</h2>
+<p>The mode is chosen on the &quot;Choose your game&quot; sheet (see the pictures in Section 3). The choice is remembered for next time. At a table with friends, the <b>host</b> chooses the mode on the host sheet (Multi Round or Single Round), and everyone plays it.</p>
+<h2>5.2  Difficulty levels (games against the computer)</h2>
+<p>Against the computer, a player also picks a difficulty level. The rules are identical at every level. What changes is how well the computer players bid and play.</p>
+<table class='keep'><thead><tr><th style='width:20.0%'>Level</th><th style='width:52.0%'>How the computer plays</th><th style='width:28.0%'>Shown to the player as</th></tr></thead><tbody>
+<tr><td>Beginner (default)</td><td>Bids only on good hands and never above 16. Plays with the cards on the table and in its own hand.</td><td>&quot;Careful opponents who bid only on good hands. Your partner plays well.&quot;</td></tr>
+<tr><td>Intermediate</td><td>Bids with a statistical model that reads the other players&#x27; bids. Remembers every card already played and works out which of its cards are the highest left.</td><td>&quot;Opponents who bid sensibly and remember the cards played.&quot;</td></tr>
+<tr><td>Expert</td><td>As Intermediate, plus: notices who has run out of a suit, and imagines many ways the unseen cards could be dealt, then plays each choice out to the end.</td><td>&quot;Opponents who remember every card and read the table. A serious game.&quot;</td></tr>
+</tbody></table>
+<ul><li>A computer <b>partner</b> of a human player always plays at least at Intermediate level, so the human is never let down by a weak partner. The two opponents play at the chosen level.</li><li>A computer player only knows what a person at the table could know: its own cards, the bids, and the cards already played. It does not see the other hands or the hidden trump.</li><li>The game keeps the last results for each level and may <b>suggest</b> (never force) a higher level after four wins in the last five games, or a lower level after five losses in the last six. The level never changes during a game.</li></ul>
+<h1>6  Application Screens and User Interactions</h1>
+<p>This section walks through every main screen in the order a player meets it. All pictures are real screens of the game, captured on an Android phone unless the caption says otherwise. In pictures that need game numbers to be shown (for example the match result), the numbers are real game results or sample values as noted.</p>
+<h2>6.1  The complete player journey</h2>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:16.00cm'><img src='img/diagram_lifecycle.jpg' style='width:16.00cm'><div class='cap'>Figure 32. The journey of a player, from opening the app to a result.</div></div>
+</div></div>
+<ol><li><b>Open the app.</b> The first time only, the Welcome screens ask for a name, age and privacy agreement (6.2).</li><li><b>Start screen.</b> The player chooses Play with computer or Play with friends, or opens How to play, House rules, the profile or Settings (6.3).</li><li><b>Choose your game.</b> Single Round or Multi Round, and the difficulty level. Tap Start (6.4).</li><li><b>The round begins.</b> The first four cards are dealt. The player sees the table (6.5).</li><li><b>Stage 1 bidding.</b> When it is their turn the player bids or passes (6.6).</li><li><b>Trump choice.</b> If the player won the bidding, they lay one card face down (6.7). Otherwise they watch the winner do it.</li><li><b>Second deal.</b> The other four cards arrive, and Stage 2 opens (6.8).</li><li><b>Overcall or Single Hand.</b> The player may overcall, call Single Hand, or pass (6.8).</li><li><b>Eight tricks.</b> The player plays one card per trick. They may ask for the trump when they cannot follow suit (6.5).</li><li><b>Round result.</b> A dialog shows who made or missed the bid and the game points (6.10).</li><li><b>Next round or match result.</b> In Multi Round the next round starts. When a team reaches 15 the match result appears with Home and New match (6.10).</li><li><b>Anytime:</b> the menu button opens Sound, Music, Haptics, How to play and Leave (6.11).</li></ol>
+<h2>6.2  First-run Welcome screens</h2>
+<p>The first time the app is opened it shows three steps. The answers are stored on the phone only.</p>
+<table class='keep'><thead><tr><th style='width:24.0%'>Step</th><th style='width:52.0%'>What it asks</th><th style='width:24.0%'>Buttons</th></tr></thead><tbody>
+<tr><td>1 of 3: Who is playing?</td><td>A name (shown to friends at the table) and one of six avatar colours.</td><td>Continue</td></tr>
+<tr><td>2 of 3: How old are you?</td><td>An age with minus and plus buttons. Players <b>under 13</b> can still play against the computer. Tables with friends, online play and chat are switched off for them.</td><td>Back, Continue</td></tr>
+<tr><td>3 of 3: Your privacy</td><td>Four short points about how data is handled, links to the Privacy Policy and Terms of Use, and a checkbox.</td><td>Back, Agree and play (enabled after the checkbox is ticked)</td></tr>
+</tbody></table>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/e05_welcome_name.jpg' style='width:5.20cm'><div class='cap'>Figure 33. Step 1: name and avatar.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/e06_welcome_age.jpg' style='width:5.20cm'><div class='cap'>Figure 34. Step 2: age.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/e07_welcome_privacy.jpg' style='width:5.20cm'><div class='cap'>Figure 35. Step 3: privacy agreement.</div></div>
+</div></div>
+<div class='note note'><b class='t'>How these were captured</b>These three pictures were captured in the Unity editor at phone size with a sample name and age, because the first-run screens appear only once on a phone.</div>
+<h2>6.3  Start screen</h2>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.40cm'><img src='img/s01_home.jpg' style='width:5.40cm'><div class='cap'>Figure 36. The start screen.</div></div>
+</div></div>
+<table class='keep'><thead><tr><th style='width:34.0%'>Element</th><th style='width:66.0%'>What it does</th></tr></thead><tbody>
+<tr><td>Profile button and name (top left)</td><td>Opens &quot;Your name&quot;, where the player edits their name and avatar colour.</td></tr>
+<tr><td>Speaker button (top)</td><td>Master switch: turns all sound and music off, or back on.</td></tr>
+<tr><td>Settings button (top right)</td><td>Opens Settings: table theme, sound, music, haptics, privacy and data.</td></tr>
+<tr><td>LELAM sign and the 28 medallion</td><td>The title of the game, with the line &quot;Bid. Hide the trump. Take the points.&quot;</td></tr>
+<tr><td>Play with computer / Play</td><td>Opens &quot;Choose your game&quot; (mode and difficulty).</td></tr>
+<tr><td>Play with friends / Open</td><td>Opens &quot;Play together&quot; for tables with other people.</td></tr>
+<tr><td>How to play</td><td>Opens the six-page rules guide.</td></tr>
+<tr><td>House rules</td><td>Opens the options for minimum bid and &quot;must cut&quot;.</td></tr>
+</tbody></table>
+<h2>6.4  Choose your game</h2>
+<p>This sheet (shown in Section 3) has two big choices and a button:</p>
+<ul><li><b>Single Round / Multi Round</b>: the type of game (Section 5).</li><li><b>Difficulty level</b>: Beginner, Intermediate or Expert, with a one-line description under the chosen level.</li><li><b>Start</b>: begins the game. The <b>X</b> button closes the sheet.</li></ul>
+<h2>6.5  The table</h2>
+<p>This is the main game screen. The picture below is a real screen with numbers added to explain each part.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:6.40cm'><img src='img/anno_table.jpg' style='width:6.40cm'><div class='cap'>Figure 37. The game table with its parts numbered.</div></div>
+</div></div>
+<table class=''><thead><tr><th style='width:8.0%'>No.</th><th style='width:20.0%'>Part</th><th style='width:72.0%'>What it shows or does</th></tr></thead><tbody>
+<tr><td>1</td><td>Menu button</td><td>Opens the pause menu (6.11). In a game against the computer the menu pauses the game (it is titled &quot;Round N · Paused&quot;).</td></tr>
+<tr><td>2</td><td>Bid pill</td><td>The highest bid and who holds it, for example &quot;BID MARCO 15&quot;. It updates during bidding. In Single Hand it reads &quot;SINGLE HAND&quot; and 28.</td></tr>
+<tr><td>3</td><td>Trump pill</td><td>&quot;Hidden&quot; until the trump is shown, then the suit and its card. &quot;No trump&quot; in Single Hand.</td></tr>
+<tr><td>4</td><td>Match score</td><td>In Multi Round: the game points of YOU and THEM with a bar towards 15. A gold border and &quot;1 to win&quot; or &quot;2 to win&quot; appear at match point. In Single Round a status tile shows the stage and the tricks instead.</td></tr>
+<tr><td>5</td><td>Round points panel</td><td>The card points each team has won in this round, what each team needs (&quot;You 13 / 14&quot;, &quot;Them 15 / 15&quot;), and a sentence such as &quot;Their team bid 15. They need 12 more.&quot;</td></tr>
+<tr><td>6</td><td>Partner seat (top)</td><td>Avatar, name and the backs of the cards the partner still holds.</td></tr>
+<tr><td>7</td><td>Left opponent</td><td>The same. The gold &quot;D&quot; badge marks the dealer. During bidding a badge on the avatar shows the player&#x27;s answer (&quot;Bid 15&quot; or &quot;Pass&quot;).</td></tr>
+<tr><td>8</td><td>Right opponent</td><td>The same as the left opponent.</td></tr>
+<tr><td>9</td><td>Trump card</td><td>The bidder&#x27;s face-down trump card with the label TRUMP. It turns face up when the trump is shown.</td></tr>
+<tr><td>10</td><td>Trick area</td><td>Each played card lies in front of its player. The player&#x27;s own slot says &quot;Your card&quot;. The trick winner is highlighted by a gold ring.</td></tr>
+<tr><td>11</td><td>Turn bar</td><td>Says whose turn it is (&quot;Your turn&quot; or &quot;Asha is thinking…&quot;) with a hint such as &quot;Follow Clubs.&quot; or &quot;No Diamonds left. Play a card.&quot; A gold chip &quot;Ask for trump&quot; (or &quot;Show trump&quot; for the bidder) appears here when asking is allowed.</td></tr>
+<tr><td>12</td><td>Your hand</td><td>Your cards, fanned out. Cards you may play are bright. Cards you may not play are grey. Tap a bright card to play it.</td></tr>
+</tbody></table>
+<p>Other items on the table that are not numbered:</p>
+<ul><li><b>Banner messages</b> at the bottom, such as &quot;Marco bid 15. Trump is hidden.&quot;</li><li><b>Skip to result</b> pill (above the hand): appears when you are the only person at the table and the round is already decided. It ends the round at once.</li><li><b>Chat button</b> (under the match score) at tables with friends: opens the quick-chat phrases (8.4).</li><li><b>Pop-up messages</b> for important moments: Trump asked, Single Hand called, Redeal (6.9).</li></ul>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.40cm'><img src='img/s08_trump_set_my_lead.jpg' style='width:5.40cm'><div class='cap'>Figure 38. A banner explains what just happened: &quot;Marco bid 15. Trump is hidden.&quot; Marco&#x27;s face-down trump card is shown with the label TRUMP. It is the player&#x27;s turn to lead.</div></div>
+</div></div>
+<h2>6.6  Bidding dialog (Stage 1)</h2>
+<p>The dialog opens from the bottom of the screen when it is the player&#x27;s turn to bid. The player&#x27;s four cards stay visible under it.</p>
+<table class='keep'><thead><tr><th style='width:34.0%'>Element</th><th style='width:66.0%'>What it does</th></tr></thead><tbody>
+<tr><td>Header &quot;YOUR BID&quot; and status chip</td><td>The chip says &quot;No bids yet&quot; or who holds the highest bid (&quot;Marco · 15&quot;).</td></tr>
+<tr><td>Minus and plus buttons, big number</td><td>Change the bid. The number starts at the lowest bid allowed (14, or one above the current bid, or 20 when your partner holds the bid).</td></tr>
+<tr><td>One-line hint</td><td>Explains the situation: &quot;You open the bidding · at least 14&quot;, &quot;Your team needs 16 of the 28 points&quot;, or &quot;Your partner holds the bid · raise it only with 20 or more, or pass&quot;.</td></tr>
+<tr><td>Pass</td><td>Passes. Greyed out for the first bidder, who cannot pass.</td></tr>
+<tr><td>Bid N</td><td>Makes the bid shown in the number box.</td></tr>
+</tbody></table>
+<p>The pictures are in Section 4 (the opening bid, the bids shown on the seats, and the partner variant).</p>
+<h2>6.7  Trump choice dialog</h2>
+<p>Shown to the player who won the bidding. It lists the four cards. The player taps one, reads a confirming sentence (for example &quot;Seven of Diamonds goes face down. Diamonds is trump. You hold 2.&quot;) and taps <b>Place face down</b>. Nothing else is needed. The pictures are in Section 4.</p>
+<h2>6.8  Stage 2 dialog: overcall and Single Hand</h2>
+<table class='keep'><thead><tr><th style='width:34.0%'>Element</th><th style='width:66.0%'>What it does</th></tr></thead><tbody>
+<tr><td>Header &quot;OVERCALL · 22 TO 27&quot;</td><td>Names the choice. The chip on the right shows who holds the bid.</td></tr>
+<tr><td>Stepper and number</td><td>The overcall amount. It starts at 22 or one above the current bid, whichever is higher.</td></tr>
+<tr><td>Pass / Bid N</td><td>Pass, or overcall with the amount shown.</td></tr>
+<tr><td>Single Hand</td><td>Shown only to a player who is allowed to call it (Section 4.5). The first tap arms it and changes the text to &quot;Call it&quot;. A second tap confirms.</td></tr>
+</tbody></table>
+<p>If your partner holds the highest overcall, the Bid button is not offered. You may only pass or call Single Hand.</p>
+<h2>6.9  Pop-up messages</h2>
+<p>At important moments the game shows a short message in the middle of the screen. It closes by itself after a few seconds (a bar shows the time left) or when the player taps it.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s23_trump_asked_dialog.jpg' style='width:5.20cm'><div class='cap'>Figure 39. &quot;Trump asked&quot;: shows the trump card for everyone.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s37_single_hand_called.jpg' style='width:5.20cm'><div class='cap'>Figure 40. &quot;Single Hand&quot;: explains what the call does.</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/e09_redeal.jpg' style='width:5.20cm'><div class='cap'>Figure 41. &quot;Redeal&quot;: explains why the deal was cancelled.</div></div>
+</div></div>
+<h2>6.10  Result dialogs</h2>
+<p>When the round ends, a result dialog appears over the table. It shows an icon and a headline, the card points of both teams out of 28, the game points that were scored, and a short sentence. In Multi Round it also shows the match score.</p>
+<table class='keep'><thead><tr><th style='width:30.0%'>Element</th><th style='width:70.0%'>What it shows</th></tr></thead><tbody>
+<tr><td>Icon and headline</td><td>A gold star for &quot;Round won!&quot;, a cracked red star for &quot;Round lost&quot; or &quot;Single Hand failed&quot;, a trophy for &quot;You win the match&quot;. When someone else made their bid it says, for example, &quot;Marco&#x27;s team made 15&quot;.</td></tr>
+<tr><td>Card points</td><td>Your team and the other team, each out of 28.</td></tr>
+<tr><td>Game points chip</td><td>A round badge with the game points scored (for example &quot;+1&quot;).</td></tr>
+<tr><td>Summary line</td><td>For example &quot;Game points: +1 for them · match 0 - 1 of 15&quot;.</td></tr>
+<tr><td>Buttons</td><td>&quot;Next round&quot; in Multi Round. &quot;Home&quot; and &quot;New match&quot; when the match is over.</td></tr>
+</tbody></table>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s16_round_result_missed.jpg' style='width:5.60cm'><div class='cap'>Figure 42. A real result: &quot;Round 1 complete. Marco&#x27;s team made 15.&quot; Your team 13, the other team 15. +1 game point for them.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s39_single_hand_failed.jpg' style='width:5.60cm'><div class='cap'>Figure 43. A real Single Hand result: &quot;A trick was lost. Single Hand failed.&quot; +4 game points for the opponents.</div></div>
+</div></div>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/e02_result_win.jpg' style='width:5.20cm'><div class='cap'>Figure 44. Round won (sample numbers).</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/e03_result_lose.jpg' style='width:5.20cm'><div class='cap'>Figure 45. Round lost (sample numbers).</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/e04_result_match.jpg' style='width:5.20cm'><div class='cap'>Figure 46. Match won, with Home and New match (sample numbers).</div></div>
+</div></div>
+<h2>6.11  Menu and leaving a game</h2>
+<p>The menu button at the top left of the table opens the menu. In a game against the computer the game is paused while the menu is open (the menu is titled &quot;Round N · Paused&quot;).</p>
+<table class='keep'><thead><tr><th style='width:34.0%'>Element</th><th style='width:66.0%'>What it does</th></tr></thead><tbody>
+<tr><td>Score strip</td><td>Game points of YOU and THEM, and &quot;First team to 15 wins&quot;.</td></tr>
+<tr><td>Sound effects, Music, Haptics</td><td>Three switches. They apply at once.</td></tr>
+<tr><td>How to play</td><td>Opens the six-page rules guide (6.12).</td></tr>
+<tr><td>Leave</td><td>Asks &quot;Leave the match? The match score is lost.&quot; (in a Single Round, &quot;Leave this round?&quot;). Choose <b>Stay</b> or <b>Leave</b>.</td></tr>
+<tr><td>Resume</td><td>Closes the menu and continues the game.</td></tr>
+</tbody></table>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s17_menu.jpg' style='width:5.60cm'><div class='cap'>Figure 47. The pause menu.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s25_leave_confirm.jpg' style='width:5.60cm'><div class='cap'>Figure 48. The question after tapping Leave.</div></div>
+</div></div>
+<h2>6.12  How to play</h2>
+<p>A six-page guide in the app, available from the start screen and the menu. It uses real card pictures and short sentences. Page 1 is shown in Section 2.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s18_howto2.jpg' style='width:5.20cm'><div class='cap'>Figure 49. Page 2: Bid</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s18_howto3.jpg' style='width:5.20cm'><div class='cap'>Figure 50. Page 3: Hide a trump</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s18_howto4.jpg' style='width:5.20cm'><div class='cap'>Figure 51. Page 4: Overcall</div></div>
+</div></div>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.20cm'><img src='img/s18_howto5.jpg' style='width:5.20cm'><div class='cap'>Figure 52. Page 5: Play the tricks</div></div>
+<div class='figitem' style='width:5.20cm'><img src='img/s18_howto6.jpg' style='width:5.20cm'><div class='cap'>Figure 53. Page 6: Making the bid (the scoring table)</div></div>
+</div></div>
+<h2>6.13  House rules</h2>
+<p>A sheet that lets the player or the table host adjust two options, and save the set as a named preset. The changes apply from the next deal.</p>
+<table class='keep'><thead><tr><th style='width:24.0%'>Option</th><th style='width:26.0%'>Choices</th><th style='width:50.0%'>Meaning</th></tr></thead><tbody>
+<tr><td>Minimum bid</td><td>14, 15 or 16</td><td>The lowest bid anyone may open with (and the lowest the first bidder must make).</td></tr>
+<tr><td>After asking for trump</td><td>Must cut / May cut</td><td>Must cut: the player who asked for the trump must play a trump card if they have one. May cut: they may play any card.</td></tr>
+<tr><td>Presets</td><td>Standard, Relaxed, My rules…</td><td>Standard is 14 and Must cut. Relaxed is 15 and May cut. &quot;Save as new preset&quot; stores the player&#x27;s own set.</td></tr>
+</tbody></table>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.40cm'><img src='img/s26_house_rules.jpg' style='width:5.40cm'><div class='cap'>Figure 54. The House rules sheet.</div></div>
+</div></div>
+<div class='note note'><b class='t'>Note</b>The match target (15 game points) is fixed and is not offered as an option.</div>
+<h2>6.14  Settings and profile</h2>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s27_settings.jpg' style='width:5.60cm'><div class='cap'>Figure 55. Settings: four table themes, three switches and the privacy items.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s28_profile.jpg' style='width:5.60cm'><div class='cap'>Figure 56. &quot;Your name&quot;: the name and avatar colour shown to friends.</div></div>
+</div></div>
+<table class='keep'><thead><tr><th style='width:30.0%'>Item</th><th style='width:70.0%'>What it does</th></tr></thead><tbody>
+<tr><td>Table theme</td><td>Four looks for the table and menus (Section 8.1). The tick shows the one in use.</td></tr>
+<tr><td>Sound effects, Music, Haptics</td><td>Switch each on or off.</td></tr>
+<tr><td>Privacy Policy, Terms of Use</td><td>Open the written documents. The links are placeholders and must be replaced before release (Section 10).</td></tr>
+<tr><td>Delete my data</td><td>Tapped twice to confirm. Clears everything stored on the phone (name, age, settings) and shows the Welcome screens again.</td></tr>
+</tbody></table>
+<h2>6.15  Play with friends screens</h2>
+<p>These screens are covered in Section 8.4, with pictures of &quot;Play together&quot;, the host table, the Join sheet and quick chat.</p>
+<h1>7  Scoring and Results</h1>
+<h2>7.1  Two kinds of points</h2>
+<table class='keep'><thead><tr><th style='width:18.0%'>Kind</th><th style='width:52.0%'>What they are</th><th style='width:30.0%'>What they decide</th></tr></thead><tbody>
+<tr><td>Card points</td><td>The 28 points printed on the cards (Jack 3, Nine 2, Ace 1, Ten 1). Teams collect them by winning tricks.</td><td>Whether the bidding team made its bid in this round.</td></tr>
+<tr><td>Game points</td><td>The points a team collects from rounds, according to the table below.</td><td>Who wins the match (first to 15).</td></tr>
+</tbody></table>
+<h2>7.2  Making or missing the bid</h2>
+<ul><li>The <b>bidding team makes its bid</b> when its card points are <b>at least</b> its bid. A bid of 16 is made with 16 or more.</li><li>The other team needs <b>29 minus the bid</b> to stop it. For a bid of 15 they need 14.</li><li>In <b>Single Hand</b> the bidding team makes it only by winning all eight tricks.</li></ul>
+<h2>7.3  Game points table</h2>
+<table class='keep'><thead><tr><th style='width:40.0%'>Contract</th><th style='width:30.0%'>Bidding team makes it</th><th style='width:30.0%'>Bidding team misses it</th></tr></thead><tbody>
+<tr><td>Stage 1 bid, 14 to 19</td><td>Bidding team gets <b>+1</b></td><td>Other team gets <b>+2</b></td></tr>
+<tr><td>Stage 1 bid, 20 or more</td><td>Bidding team gets <b>+2</b></td><td>Other team gets <b>+3</b></td></tr>
+<tr><td>Overcall, 22 to 24</td><td>Bidding team gets <b>+2</b></td><td>Other team gets <b>+3</b></td></tr>
+<tr><td>Overcall, 25 to 27</td><td>Bidding team gets <b>+3</b></td><td>Other team gets <b>+3</b></td></tr>
+<tr><td>Single Hand (all 8 tricks, 28 points)</td><td>Bidding team gets <b>+3</b></td><td>Other team gets <b>+4</b></td></tr>
+</tbody></table>
+<p>Game points are never taken away. A missed bid gives points to the other team instead.</p>
+<h2>7.4  Worked examples</h2>
+<table class='keep'><thead><tr><th style='width:54.0%'>Situation</th><th style='width:46.0%'>Result</th></tr></thead><tbody>
+<tr><td>Marco bids 15. His team wins 15 card points.</td><td>Bid made. His team scores <b>+1</b>. (This is the real result in the picture of Section 6.)</td></tr>
+<tr><td>A team bids 16 and wins only 13 card points.</td><td>Bid missed. The <b>other team</b> scores <b>+2</b>.</td></tr>
+<tr><td>A team bids 20 and wins 21 card points.</td><td>Bid made. +2.</td></tr>
+<tr><td>A team overcalls with 23 and wins only 20 card points.</td><td>Bid missed. The other team scores <b>+3</b>.</td></tr>
+<tr><td>A team overcalls with 26 and makes it.</td><td>+3 (the overcall is 25 or more).</td></tr>
+<tr><td>A player calls Single Hand, wins five tricks and loses the sixth.</td><td>Single Hand failed. The opponents score <b>+4</b>. The round ends at once. (Real result in Section 6.)</td></tr>
+</tbody></table>
+<h2>7.5  How results are shown</h2>
+<ul><li><b>During the round:</b> the &quot;Round points&quot; panel shows each team&#x27;s card points and what it needs (Section 6, the table).</li><li><b>At the end of the round:</b> the result dialog shows both teams&#x27; card points and the game points scored (Section 6.10).</li><li><b>Across rounds:</b> the match score at the top right of the table and in the menu shows each team&#x27;s game points with a bar towards 15.</li><li><b>At match point:</b> at 13 or 14 game points the team&#x27;s tally gets a gold border and a chip &quot;2 to win&quot; or &quot;1 to win&quot;. The game also announces it with a message such as &quot;You are 1 point from winning the match.&quot;</li></ul>
+<h2>7.6  Who wins</h2>
+<ul><li><b>Multi Round:</b> the first team to reach <b>15 game points</b> wins the match. The &quot;Match over&quot; dialog says &quot;You win the match&quot; or names the other team, and offers Home and New match.</li><li><b>Single Round:</b> the team that made its bid (or the opponents of the team that missed) wins the round, and that is the whole game.</li></ul>
+<h1>8  Additional Features</h1>
+<h2>8.1  Table themes</h2>
+<p>The player can choose one of four complete looks. A theme changes the colours of the table, the menus, the start screen and the music. It never changes the rules. Each phone keeps its own theme, even at a shared table.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:16.00cm'><img src='img/themes_montage.jpg' style='width:16.00cm'><div class='cap'>Figure 57. The start screen in the four themes: Velvet Room (default), Heirloom, Tournament and Observatory.</div></div>
+</div></div>
+<table class='keep'><thead><tr><th style='width:24.0%'>Theme</th><th style='width:76.0%'>Style (as described in the Settings screen)</th></tr></thead><tbody>
+<tr><td>Velvet Room</td><td>Oxblood velvet, black lacquer and a brass-inlaid rail. The default.</td></tr>
+<tr><td>Heirloom</td><td>Walnut, green leather tooled in gold and engraved cards.</td></tr>
+<tr><td>Tournament</td><td>Green baize, bridge-club order and four-colour suits.</td></tr>
+<tr><td>Observatory</td><td>Midnight felt, brass instruments and a star chart.</td></tr>
+</tbody></table>
+<h2>8.2  Sound, music and haptics</h2>
+<ul><li><b>Sound effects:</b> short sounds for cards, bids and buttons.</li><li><b>Music:</b> plays on the start screen and the table, with a tune for each theme.</li><li><b>Haptics:</b> a short vibration when a card is played.</li><li>Each can be switched on or off in Settings or in the menu. The speaker button on the start screen switches sound and music off together, or both back on.</li></ul>
+<h2>8.3  Computer players</h2>
+<p>Computer players fill every seat that no person takes. They are described in Section 5 (difficulty levels). In a game with friends the host&#x27;s level applies to the computer seats.</p>
+<h2>8.4  Play with friends</h2>
+<p>Besides the game against the computer, 2 to 4 people can play at the same table, each on their own phone. One phone is the <b>host</b>: it runs the game and the others join it. Everyone sees only their own cards. Empty seats are filled by computer players.</p>
+<h3>Two ways to connect</h3>
+<table class='keep'><thead><tr><th style='width:20.0%'></th><th style='width:40.0%'>Same Wi-Fi</th><th style='width:40.0%'>Online</th></tr></thead><tbody>
+<tr><td>Use when</td><td>Everyone is on the same Wi-Fi network or one phone&#x27;s hotspot.</td><td>Friends are in different places.</td></tr>
+<tr><td>How it connects</td><td>Directly between the phones. The host&#x27;s phone lists the table for nearby phones, and also shows a 4-letter code.</td><td>Through an internet service (a Google Firebase database) that passes messages between the phones. The host&#x27;s phone still runs the game.</td></tr>
+<tr><td>Joining</td><td>Tap Join a table and pick the table in the list, or type the 4-letter code.</td><td>Tap Online, then Join a table, and type the 4-letter code.</td></tr>
+<tr><td>Needs internet?</td><td>No.</td><td>Yes. If the internet is missing, a &quot;No internet&quot; message with Try again appears.</td></tr>
+</tbody></table>
+<h3>Who sits where</h3>
+<table class='keep'><thead><tr><th style='width:24.0%'>People at the table</th><th style='width:50.0%'>Seats</th><th style='width:26.0%'>Computer players</th></tr></thead><tbody>
+<tr><td>2</td><td>The two people sit opposite teams (each has a computer partner).</td><td>2, as the partners</td></tr>
+<tr><td>3</td><td>Two of the people are partners. The third gets a computer partner.</td><td>1, as the third person&#x27;s partner</td></tr>
+<tr><td>4</td><td>All four seats are people.</td><td>None</td></tr>
+</tbody></table>
+<h3>How to host and join</h3>
+<ol><li>The host taps <b>Play with friends</b>, chooses <b>Same Wi-Fi</b> or <b>Online</b>, and taps <b>Host a table</b>.</li><li>The host&#x27;s phone shows a <b>4-letter room code</b>, the people who have joined, the game type (Multi or Single Round) and the house rules. <b>Share code</b> sends the code through any messaging app. <b>Copy</b> copies it.</li><li>Friends tap <b>Play with friends</b>, choose the same connection, tap <b>Join a table</b>, and tap the table or type the code.</li><li>When two or more people have joined, the host taps <b>Start</b>.</li><li>After each round everyone taps <b>Ready</b>. The next round starts when all are ready, or after 45 seconds.</li></ol>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s29_friends.jpg' style='width:5.60cm'><div class='cap'>Figure 58. &quot;Play together&quot; with Online selected: name, avatar colours, Host a table, Join a table.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s30_friends_wifi.jpg' style='width:5.60cm'><div class='cap'>Figure 59. The same sheet with Same Wi-Fi selected.</div></div>
+</div></div>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.60cm'><img src='img/s31_host_wifi.jpg' style='width:5.60cm'><div class='cap'>Figure 60. The host table: room code, Share code and Copy, the seats around the table (with the computer players waiting to be replaced), the game type, the house rules and Start.</div></div>
+<div class='figitem' style='width:5.60cm'><img src='img/s32_join.jpg' style='width:5.60cm'><div class='cap'>Figure 61. The Join sheet: the phone looks for tables on the Wi-Fi, or the player types the 4-letter code.</div></div>
+</div></div>
+<h3>During a game with friends</h3>
+<ul><li><b>Quick chat:</b> a chat button opens eight ready-made phrases (&quot;Nice play!&quot;, &quot;Well bid!&quot;, &quot;Good game&quot;, &quot;Thanks, partner&quot;, &quot;Oops!&quot;, &quot;Your turn&quot;, &quot;Hurry up&quot;, &quot;Rematch?&quot;). The phrase appears as a bubble beside the sender. There is no free typing. A player can <b>mute</b> chat, and can send one phrase every 3 seconds.</li><li><b>Turn timer:</b> if a person takes more than 30 seconds on a turn, the game plays a safe move for them so the others are not kept waiting.</li><li><b>Lost connection:</b> if a player&#x27;s connection drops, the computer finishes the deal for them and they play again from the next deal.</li><li><b>Table closed:</b> if the host leaves, the others see &quot;The table closed&quot; with a Home button.</li><li><b>No pause:</b> the menu does not freeze a shared game.</li><li><b>Online resume:</b> a host who closes the game by mistake can see &quot;Resume your table?&quot; within a few minutes.</li></ul>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:5.40cm'><img src='img/e08_quick_chat.jpg' style='width:5.40cm'><div class='cap'>Figure 62. The quick-chat panel (captured in the Unity editor).</div></div>
+</div></div>
+<h2>8.5  Profile, age and privacy</h2>
+<ul><li>A <b>name</b> and an <b>avatar colour</b> are chosen on the first run and can be changed from the start screen.</li><li>An <b>age</b> is asked once. Players under 13 can play against the computer only. Tables with friends, online play and chat are switched off for them.</li><li>The player must agree to the Privacy Policy and Terms of Use before playing.</li><li><b>Delete my data</b> (Settings) clears everything stored on the phone.</li><li>The online service uses an anonymous ID. The privacy points shown to the player say there are no ads and no tracking (this must be revisited if ads are added, see Section 10).</li></ul>
+<h2>8.6  Other helpful features</h2>
+<ul><li><b>Skip to result</b> when a round is already decided and you are the only person at the table.</li><li><b>Banner and pop-up messages</b> that explain every important event in plain words.</li><li><b>Hints</b> under the table that say what you must do now (&quot;Follow Hearts.&quot;, &quot;No Clubs. Discard, or ask.&quot;).</li><li><b>Greyed-out cards</b> so that you cannot play an illegal card.</li><li><b>Level suggestions</b> against the computer (Section 5).</li><li><b>Match-point warnings</b> at 13 and 14 game points.</li></ul>
+<h1>9  Complete Game Flow</h1>
+<p>This is the whole life of a game, from opening the app to the end of a match.</p>
+<div class='fig'><div class='figrow'>
+<div class='figitem' style='width:16.00cm'><img src='img/diagram_lifecycle.jpg' style='width:16.00cm'><div class='cap'>Figure 63. The lifecycle of a game.</div></div>
+</div></div>
+<table class=''><thead><tr><th style='width:16.0%'>Stage</th><th style='width:42.0%'>What the player does</th><th style='width:42.0%'>What the app does</th></tr></thead><tbody>
+<tr><td>Start</td><td>Opens the app and, the first time, completes the Welcome screens.</td><td>Stores the name, age and agreement on the phone. Shows the start screen.</td></tr>
+<tr><td>Set up</td><td>Chooses Play with computer (mode and level) or Play with friends (host or join).</td><td>Prepares the table. At a shared table the host&#x27;s phone runs the game.</td></tr>
+<tr><td>Deal 1</td><td>Looks at their first four cards.</td><td>Shuffles and deals four cards to each seat. Chooses the dealer.</td></tr>
+<tr><td>Stage 1 bidding</td><td>Bids or passes (one turn).</td><td>Runs the bidding in order. Enforces the first-bidder and partner rules.</td></tr>
+<tr><td>Trump</td><td>The bidder lays one card face down.</td><td>Hides the card and its suit.</td></tr>
+<tr><td>Deal 2</td><td>Looks at all eight cards.</td><td>Deals the other four cards. Checks for the unfair-deal conditions and redeals if needed.</td></tr>
+<tr><td>Stage 2</td><td>Overcalls, calls Single Hand or passes (one turn).</td><td>Cancels the old trump card if someone overcalls and lets the new bidder pick a card.</td></tr>
+<tr><td>Eight tricks</td><td>Plays a card per trick. May ask for the trump when out of a suit.</td><td>Allows only legal cards. Decides each trick and gives its points to the winning team.</td></tr>
+<tr><td>Counting</td><td>Reads the result dialog.</td><td>Compares the bidding team&#x27;s card points with its bid. Adds game points.</td></tr>
+<tr><td>Next</td><td>Taps Next round (Multi Round) or Home.</td><td>Repeats from Deal 1 with the next dealer, until a team has 15 game points.</td></tr>
+<tr><td>Finish</td><td>Taps New match or Home.</td><td>Shows &quot;Match over&quot; and the final score.</td></tr>
+</tbody></table>
+<h1>10  Requirements and Pending Clarifications</h1>
+<h2>10.1  Functional requirements</h2>
+<p>Each requirement describes what the game does today. The status column uses the labels from Section 1. &quot;Implemented&quot; means the behaviour is built and covered by the project&#x27;s automated tests (more than 270 at the time of writing) and, for most player-facing items, seen on a phone while this document was prepared.</p>
+<table class='small '><thead><tr><th style='width:9.0%'>ID</th><th style='width:69.0%'>Requirement</th><th style='width:22.0%'>Status</th></tr></thead><tbody>
+<tr><td>FR-01</td><td>The game is played by 4 players in 2 teams, with partners sitting opposite.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-02</td><td>The game uses 32 cards. J=3, 9=2, A=1, 10=1, all others 0, for 28 points. Rank order J, 9, A, 10, K, Q, 8, 7.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-03</td><td>Cards are dealt in two steps of four. The first four cards are used for Stage 1 bidding.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-04</td><td>Dealing, bidding and play go anticlockwise. The player to the dealer&#x27;s right bids first and leads the first trick. The dealer moves one seat each round and stays the same after a redeal.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-05</td><td>Stage 1: one turn per player. The first bidder cannot pass and must bid at least the minimum bid (14 by default). Each bid is higher than the last, up to 28.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-06</td><td>A player whose partner holds the highest bid waits once, and may then only pass or raise to 20 or more. Over a partner&#x27;s bid of 20 or more, only pass.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, to confirm</td></tr>
+<tr><td>FR-07</td><td>The highest bidder lays one of their first four cards face down. Its suit is the hidden trump, known only to the bidder.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-08</td><td>The deal is cancelled and redealt by the same dealer for: four Jacks in one hand; a hand with no points; the bidding team holding all eight trumps.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-09</td><td>Stage 2: each player has one turn to overcall (22 to 27, above the Stage 1 bid), call Single Hand (where allowed) or pass. The Stage 1 winner also has a turn.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, to confirm</td></tr>
+<tr><td>FR-10</td><td>An overcall returns the Stage 1 trump card to its owner&#x27;s hand. The new bidder lays one of all eight cards face down.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-11</td><td>Single Hand: no trump; the caller must win all eight tricks and leads every trick won; the caller&#x27;s partner plays but must not win a trick.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, to confirm</td></tr>
+<tr><td>FR-12</td><td>A player must follow suit if able. The app allows only legal cards.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-13</td><td>A player who cannot follow suit while the trump is hidden may discard or ask for the trump. The bidder may show their own trump the same way.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-14</td><td>A player who asked for the trump must play a trump card if they have one (&quot;Must cut&quot;). This can be changed to &quot;May cut&quot; in House rules.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-15</td><td>A trump-suit card played while the trump is hidden is only a discard and cannot win the trick.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, to confirm</td></tr>
+<tr><td>FR-16</td><td>No Jack discards: rules as described in Section 4.6.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, to confirm</td></tr>
+<tr><td>FR-17</td><td>While the trump is hidden the bidder may not lead the trump suit unless they hold nothing else. The face-down card is played as the bidder&#x27;s last card if nobody asked.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, to confirm</td></tr>
+<tr><td>FR-18</td><td>A trick is won by the highest trump (once shown) or otherwise the highest card of the suit led. The winner leads the next trick.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-19</td><td>The bidding team makes its bid when its card points are at least its bid. Game points follow the table in Section 7. Game points are never taken away.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-20</td><td>Multi Round: the first team to 15 game points wins the match. Warnings are shown at 13 and 14.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-21</td><td>Single Round: one deal, a win or a loss, no game points.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-22</td><td>House rules: minimum bid 14, 15 or 16; Must cut / May cut; presets Standard and Relaxed; saving custom presets.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-23</td><td>Computer players at three levels (Beginner, Intermediate, Expert). They use only information a person at the table could have. A person&#x27;s computer partner plays at least at Intermediate.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, device play-test pending for Expert</td></tr>
+<tr><td>FR-24</td><td>Hints, greyed-out illegal cards, banners and pop-up messages explain each step.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-25</td><td>A round that is already decided can be skipped to its result (one person at the table only).</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-26</td><td>Four table themes, with sound effects, music and haptics that can be switched on and off.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-27</td><td>First-run Welcome: name, avatar colour, age, privacy agreement. Under-13 players are limited to games against the computer.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-28</td><td>Settings: themes, sound, music, haptics, Privacy Policy, Terms of Use, Delete my data.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented, links are placeholders</td></tr>
+<tr><td>FR-29</td><td>Play with friends on the same Wi-Fi: host a table, join from a list or with a 4-letter code, share the code, 2 to 4 people with computer players in empty seats.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, two-phone device test pending</td></tr>
+<tr><td>FR-30</td><td>Play with friends online through an internet service, with the same table, code and seating rules.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, two-phone test on different networks pending</td></tr>
+<tr><td>FR-31</td><td>Quick chat with eight preset phrases, mute, and rate limits. No free text.</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, two-phone device test pending</td></tr>
+<tr><td>FR-32</td><td>At shared tables: a 30-second turn timer, a 45-second ready wait, computer takeover when a player drops, a &quot;table closed&quot; message when the host leaves.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-33</td><td>Leave and menu: Leave asks for confirmation. In a game against the computer the menu pauses the game.</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td></tr>
+<tr><td>FR-34</td><td>Entry charge for online tables (host only), free daily allowance, coins, rewarded ads, a Remove Ads purchase and interstitial ads after finished games against the computer.</td><td style='background:#E1ECF7;color:#1F4E7A;font-weight:700'>Planned</td></tr>
+</tbody></table>
+<h2>10.2  Differences between the written rules and the app</h2>
+<p>The written rules come from the colleague&#x27;s house-rules document and the Software Requirements Document (SRD). Where the documents are silent, unclear or contradict each other, the product owner made a decision. These are listed here instead of being chosen silently. &quot;Product owner decided&quot; means the decision is recorded in the project, not that the rule owner has confirmed it in writing.</p>
+<table class='small '><thead><tr><th style='width:6.0%'>No.</th><th style='width:15.0%'>Topic</th><th style='width:24.0%'>Written rule</th><th style='width:32.0%'>What the app does</th><th style='width:23.0%'>Status</th></tr></thead><tbody>
+<tr><td>D1</td><td>Single Hand: the caller&#x27;s partner</td><td>The partner&#x27;s cards are face down and out of play.</td><td>The partner plays but must not win a trick. If the partner wins one, the caller loses.</td><td>Product owner decided. Confirm with the rule owner.</td></tr>
+<tr><td>D2</td><td>Who may call Single Hand</td><td>Any player who did not make a bid in Stage 2.</td><td>Players who made no bid in Stage 1, the Stage 1 winner, and the partner of the highest overcaller.</td><td>Product owner decided.</td></tr>
+<tr><td>D3</td><td>Trump card played before the trump is shown</td><td>Silent. Trump cards have &quot;no special power&quot; while the trump is hidden.</td><td>Such a card is only a discard and cannot win, even if the trump is shown later in the same trick.</td><td>Product owner decided (December 2026). An older review sheet still shows the earlier behaviour.</td></tr>
+<tr><td>D4</td><td>No Jack discards</td><td>One run-on sentence. &quot;J or Jack&quot; is repeated and the scope is unclear. The SRD makes it global.</td><td>Applies in both phases. Rules as in Section 4.6, built from 14 worked cases from the colleague.</td><td>One assumption open: after the trump is shown the bidder&#x27;s rule is used for everyone.</td></tr>
+<tr><td>D5</td><td>The bidder when void and the trump is hidden</td><td>Document A: the bidder may discard any trump. SRD: the bidder cannot ask to reveal.</td><td>The bidder may discard or show their own trump (then must cut).</td><td>Product owner decided.</td></tr>
+<tr><td>D6</td><td>The bidder&#x27;s face-down card on trick 8</td><td>Unclear (the bidder has 7 cards in hand).</td><td>If nobody asked, it is played as the last card and shows the trump.</td><td>To confirm.</td></tr>
+<tr><td>D7</td><td>First bidder</td><td>&quot;By default&quot; must bid 14 or more.</td><td>Always forced to bid. Cannot pass.</td><td>To confirm that it is not optional.</td></tr>
+<tr><td>D8</td><td>Partner of a Stage 1 bid of 20 or more</td><td>Only 14 to 19 is covered.</td><td>Only pass.</td><td>To confirm.</td></tr>
+<tr><td>D9</td><td>Minimum overcall</td><td>Overcall 22 to 27 (SRD: to 28).</td><td>22 to 27 and above the Stage 1 bid (after 24, the minimum is 25). 28 is reached only by Single Hand.</td><td>To confirm.</td></tr>
+<tr><td>D10</td><td>Overcall scoring</td><td>Document A: 22 to 27, +2 / +3; 28 unspecified. SRD: tiered, +3 from 25.</td><td>Tiered: 22 to 24 pays +2 when made; 25 to 27 pays +3. A missed overcall pays +3.</td><td>SRD-only detail adopted.</td></tr>
+<tr><td>D11</td><td>Multiple bids per stage</td><td>A setting for multiple bids is requested.</td><td>Not built. Only one turn per player per stage.</td><td>Not built.</td></tr>
+<tr><td>D12</td><td>Dealer rotation</td><td>Document A: silent. SRD: rotates; same dealer after a redeal.</td><td>The first dealer is random, then it moves one seat each round. A redeal keeps the dealer.</td><td>Follows the SRD.</td></tr>
+<tr><td>D13</td><td>Warnings at 13 and 14</td><td>A one-line mention; the rule content is unknown.</td><td>A &quot;2 to win&quot; / &quot;1 to win&quot; chip and a message. Nothing else happens.</td><td>To confirm.</td></tr>
+<tr><td>D14</td><td>Pair (King and Queen of trump)</td><td>Not in the written rules.</td><td>An earlier build had it. It was removed completely.</td><td>Product owner decided.</td></tr>
+<tr><td>D15</td><td>Extra house-rule options</td><td>Not in the written rules.</td><td>Minimum bid 15 or 16 and &quot;May cut&quot; (preset Relaxed) exist as player options.</td><td>App-only options.</td></tr>
+<tr><td>D16</td><td>Redeal timing</td><td>Three conditions; timing not stated (SRD: after the final trump for the third).</td><td>Four Jacks and zero-point hand checked after the second deal. All eight trumps checked once the final trump is set.</td><td>Follows the SRD.</td></tr>
+<tr><td>D17</td><td>Bidder leading the trump</td><td>Document A: cannot lead hidden trump. One SRD line says the opposite.</td><td>Cannot lead it unless holding only trump.</td><td>Follows Document A.</td></tr>
+</tbody></table>
+<h2>10.3  Pending clarifications</h2>
+<p>The questions below should be put to the rule owner. The first eleven are the ones already on the project&#x27;s &quot;rules check for colleague&quot; sheet. Each has a current behaviour that the player sees today.</p>
+<table class='small '><thead><tr><th style='width:7.0%'>No.</th><th style='width:55.0%'>Question</th><th style='width:38.0%'>How the app plays it now</th></tr></thead><tbody>
+<tr><td>1</td><td>Single Hand: is the caller&#x27;s partner out of play (as written), or may the partner play without winning a trick?</td><td>The partner plays but must not win a trick.</td></tr>
+<tr><td>2</td><td>Does the Stage 1 winner get a turn in Stage 2, and may they call Single Hand?</td><td>Yes to both.</td></tr>
+<tr><td>3</td><td>Is the first bidder always forced to bid at least 14?</td><td>Yes. Nobody can open with a pass.</td></tr>
+<tr><td>4</td><td>A partner holds a Stage 1 bid of 20 or more: may you bid?</td><td>No. Pass only.</td></tr>
+<tr><td>5</td><td>Does only a Stage 2 overcall (not the Stage 1 bid) hold the partner back in Stage 2?</td><td>Yes.</td></tr>
+<tr><td>6</td><td>Must an overcall beat the Stage 1 bid?</td><td>Yes. After a bid of 27, only Single Hand is left.</td></tr>
+<tr><td>7</td><td>A trump-suit card discarded before the trump is asked for: does it count?</td><td>No. It is only a discard.</td></tr>
+<tr><td>8</td><td>No Jack discards: which hands may discard a Jack, and what do players who do not know the trump see?</td><td>Section 4.6: players who do not know the trump may not discard a Jack at all.</td></tr>
+<tr><td>9</td><td>What does the bidder play on trick 8 if the trump was never asked for?</td><td>The face-down card, which shows the trump.</td></tr>
+<tr><td>10</td><td>Warnings at 13 and 14: is it only a message, or a rule (for example a call that must be made)?</td><td>A chip and a message only.</td></tr>
+<tr><td>11</td><td>Does the deal pass one seat each round, and does a cancelled deal keep the dealer?</td><td>Yes to both.</td></tr>
+<tr><td>12</td><td>What should a Stage 2 bid of 28 score? Is a multiple-bid mode wanted?</td><td>Not possible / not built.</td></tr>
+<tr><td>13</td><td>Should &quot;Relaxed&quot; (minimum bid 15, May cut) stay as a preset?</td><td>It is available today.</td></tr>
+</tbody></table>
+<h2>10.4  Implemented, pending and planned</h2>
+<table class='small '><thead><tr><th style='width:40.0%'>Area</th><th style='width:20.0%'>Status</th><th style='width:40.0%'>Notes</th></tr></thead><tbody>
+<tr><td>Core rules (deal, two-stage bidding, hidden trump, overcall, Single Hand, tricks, scoring, redeal)</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td><td>Covered by automated tests. Played on a phone during this review.</td></tr>
+<tr><td>Single Round and Multi Round, three difficulty levels, four themes, house rules</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td><td></td></tr>
+<tr><td>Welcome flow, age limits, privacy items</td><td style='background:#E3F1E6;color:#1E6B34;font-weight:700'>Implemented</td><td>The Privacy Policy and Terms of Use links are placeholders (example.com). A real policy page is still to be published. A draft is in Docs/privacy. A Terms of Use text is not yet written.</td></tr>
+<tr><td>Same Wi-Fi tables, online tables, quick chat, share code</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Implemented, device tests pending</td><td>Tested by automated tests and in the editor. A test with two or more phones (same Wi-Fi, and online on different networks) is still to be done.</td></tr>
+<tr><td>Latest rule fixes (hidden trump discard) and a shorter online host dialog</td><td style='background:#FFF1D6;color:#8A5A00;font-weight:700'>Built, not in the installed build</td><td>The screenshots in this document come from the build installed on 18 December. A new build is needed to include these two later changes.</td></tr>
+<tr><td>Online service rules and costs</td><td style='background:#ECE9EA;color:#55494E;font-weight:700'>Pending</td><td>The database security rules are prepared in the project but must be published in the Firebase console. The service is on the free plan.</td></tr>
+<tr><td>Monetization: entry charge for online hosts, coins, rewarded ads, Remove Ads, interstitial ads</td><td style='background:#E1ECF7;color:#1F4E7A;font-weight:700'>Planned</td><td>A first version of the economy is built on a separate branch of the project. It is not in the released game. The numbers in the plan (free games per day, coin prices) are proposals.</td></tr>
+<tr><td>Post-game review panel, stronger Expert play (more simulation), difficulty row in Settings</td><td style='background:#E1ECF7;color:#1F4E7A;font-weight:700'>Planned</td><td></td></tr>
+<tr><td>iOS</td><td style='background:#E1ECF7;color:#1F4E7A;font-weight:700'>Planned</td><td>Android only for now. Sharing, privacy manifest and local network text are not done for iOS.</td></tr>
+<tr><td>Store readiness (target Android level, signed app bundle, store data-safety form)</td><td style='background:#E1ECF7;color:#1F4E7A;font-weight:700'>Planned</td><td></td></tr>
+</tbody></table>
+<h1>Appendix A: Screenshots</h1>
+<p>Almost all pictures in this document were taken directly from the game running on an Android phone (1080 x 2340 pixels) over a debugging connection, while playing real rounds against the computer. The black camera strip at the top of each capture was trimmed. No picture is drawn or generated. The two diagrams (the table seating and the flow of a round) and the numbers on the annotated table are the only added graphics.</p>
+<table class='keep'><thead><tr><th style='width:30.0%'>Where captured</th><th style='width:70.0%'>Pictures</th></tr></thead><tbody>
+<tr><td>Real Android phone</td><td>Start screen, Choose your game, first four cards, bidding, trump choice, second deal, Stage 2 (overcall and Single Hand), tricks, Ask for trump and its pop-up, result dialogs for a lost round and a failed Single Hand, menu, Leave question, How to play, House rules, Settings, profile, Play together, host table, Join, and the four themes.</td></tr>
+<tr><td>Unity editor at phone size (sample values)</td><td>The three Welcome screens, the quick-chat panel, the redeal pop-up, and the &quot;Round won&quot;, &quot;Round lost&quot; and &quot;Match won&quot; dialogs. They are shown by the editor&#x27;s design-check tool, so their numbers are examples.</td></tr>
+</tbody></table>
+<h3>Screens that could not be captured</h3>
+<ul><li>A <b>Single Round result</b> dialog (the Multi Round and Single Hand results were captured).</li><li>The <b>online host</b> table with a live room code, because it would open a real room on the online service.</li><li>The <b>table waiting, ready, drop-out and closed</b> screens for friends (they need at least two phones).</li><li>The first-run Welcome screens <b>on the phone</b> (they appear only once; the editor versions are shown).</li><li>The <b>Coins</b> pages and ad screens for monetization (not released).</li></ul>
+<h1>Appendix B: Sources</h1>
+<ul><li>Docs/28-rules-gap-analysis.md: comparison of the colleague&#x27;s rules with an earlier build.</li><li>Docs/rules-check-for-colleague.md: eleven points to confirm.</li><li>Docs/jack-discard-cases.md and Docs/bidding-rules-review.html: worked cases and review sheet for the Jack rule and the bidding rules.</li><li>Docs/single-round-rules-baseline.html and Docs/difficulty.md: Single Round baseline and computer levels.</li><li>Docs/online-multiplayer-plan.md, Docs/PHASE1.md, Docs/firebase and Docs/monetization: multiplayer, online service and monetization plans.</li><li>Source code in Assets/_Game28/Scripts (rules in Core/Round.cs, Core/Cards.cs, Core/RuleSet.cs, Core/Match.cs; screens in Game/).</li></ul>
+</body></html>
