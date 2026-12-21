@@ -28,6 +28,8 @@ namespace Game28.Game
             Economy.Refresh(_ => Shop.RestoreQuietly());
         }
 
+        void OnDestroy() => Economy.Changed -= RefreshEconomyUi;
+
         void TickEconomy()
         {
             Economy.Pump();

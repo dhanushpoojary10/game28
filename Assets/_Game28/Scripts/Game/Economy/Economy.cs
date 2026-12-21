@@ -56,6 +56,7 @@ namespace Game28.Game.Money
         public static void Reset()
         {
             Wallet = null; AdFree = false; configLoaded = false; inter = null; Config = EconomyConfig.Defaults();
+            Changed = null;
             while (Main.TryDequeue(out _)) { }
         }
 
