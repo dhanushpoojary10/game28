@@ -17,74 +17,113 @@ RULES = ROOT / "Docs" / "firebase-rules.json"
 
 TODAY = "((now + 19800000) - (now + 19800000) % 86400000) / 86400000"
 
+# The wallet is checked field by field instead of as one long expression. Every write says which kind of change it is in the field `op`
+# (new, roll, ad, daily, entry or refund); each field's rule says what that field may do under each kind. All field rules must pass, so a
+# write is allowed only when every field fits ONE kind. The field `seq` must go up by exactly 1 in each write (rule on the wallet's .write,
+# which Firebase also evaluates for a write to a single field), so a single field cannot be changed on its own.
+OP = "newData.parent().child('op').val()"
+V = "newData.val()"
+D = "data.val()"
 
-def n(f): return "newData.child('%s').val()" % f
-def o(f): return "data.child('%s').val()" % f
+
+def N(f): return "newData.parent().child('%s').val()" % f
+def O(f): return "data.parent().child('%s').val()" % f
 
 
 NOADS = "root.child('users').child($uid).child('flags').child('noAds').val() === true"
-FIELDS = ["coins", "earned", "day", "freeUsed", "adsToday", "refundsToday", "lastAdAt", "dailyDay", "lastDay", "lastKey", "lastKind", "refunded"]
+FIELDS = ["coins", "earned", "day", "freeUsed", "adsToday", "refundsToday", "lastAdAt", "dailyDay", "lastDay", "lastKey", "lastKind", "refunded", "op", "seq"]
+OPS = ["new", "roll", "ad", "daily", "entry", "refund"]
 
 
-def same(*fs): return " && ".join("%s === %s" % (n(f), o(f)) for f in fs)
+def tern(cases, default):
+    """cases: list of (ops, expression); the last else is `default`. Built as a chain of ?: ."""
+    out = default
+    for ops, expr in reversed(cases):
+        cond = " || ".join("%s === '%s'" % (OP, o) for o in ops.split(","))
+        out = "(%s) ? (%s) : %s" % (cond, expr, out) if "," in ops else "%s ? (%s) : %s" % (cond, expr, out)
+    return out
 
 
-SAME_ENTRY = same("lastKey", "lastKind", "lastDay", "refunded")
+def same(): return "%s === %s" % (V, D)
 
-CREATE = " && ".join([
-    "!data.exists()", n("coins") + " === 100", n("earned") + " === 100", n("day") + " === " + TODAY, n("freeUsed") + " === 0", n("adsToday") + " === 0",
-    n("refundsToday") + " === 0", n("lastAdAt") + " === 0", n("dailyDay") + " === 0", n("lastDay") + " === 0", n("lastKey") + " === ''", n("lastKind") + " === ''",
-    n("refunded") + " === true"])
 
-ROLL = " && ".join([
-    "data.exists()", o("day") + " < " + TODAY, n("day") + " === " + TODAY, n("freeUsed") + " === 0", n("adsToday") + " === 0", n("refundsToday") + " === 0",
-    same("coins", "earned", "lastAdAt", "dailyDay", "lastDay", "lastKey", "lastKind", "refunded")])
+def field(base, cases, default=None):
+    return {".validate": "%s && (%s)" % (base, tern(cases, default if default is not None else same()))}
 
-AD = " && ".join([
-    "%s === %s + 20" % (n("coins"), o("coins")), "%s === %s + 20" % (n("earned"), o("earned")), "%s === %s + 1" % (n("adsToday"), o("adsToday")), n("adsToday") + " <= 10",
-    n("lastAdAt") + " === now", "now - %s >= 30000" % o("lastAdAt"), same("freeUsed", "refundsToday", "dailyDay"), SAME_ENTRY])
 
-DAILY = " && ".join([
-    "%s === %s + 10" % (n("coins"), o("coins")), "%s === %s + 10" % (n("earned"), o("earned")), o("dailyDay") + " < " + TODAY, n("dailyDay") + " === " + TODAY,
-    same("adsToday", "lastAdAt", "freeUsed", "refundsToday"), SAME_ENTRY])
+NUM = "newData.isNumber() && newData.val() >= 0"
+CAP = "(%s ? 10 : 5)" % NOADS
 
-ENTRY = " && ".join([
-    n("lastKey") + " !== ''", "(%s !== %s || %s === true)" % (n("lastKey"), o("lastKey"), o("refunded")), n("refunded") + " === false", n("lastDay") + " === " + TODAY,
-    same("earned", "adsToday", "lastAdAt", "dailyDay", "refundsToday"),
-    "((%s === 'free' && %s && %s === %s + 1 && %s <= (%s ? 10 : 5)) || (%s === 'coins' && %s >= 20 && %s === %s - 20 && %s))" % (
-        n("lastKind"), same("coins"), n("freeUsed"), o("freeUsed"), n("freeUsed"), NOADS, n("lastKind"), o("coins"), n("coins"), o("coins"), same("freeUsed"))])
+FIELD_RULES = {
+    "coins": field(NUM, [
+        ("new", V + " === 100"),
+        ("ad", "%s === %s + 20" % (V, D)),
+        ("daily", "%s === %s + 10" % (V, D)),
+        ("entry", "(%s === 'free' && %s) || (%s === 'coins' && %s >= 20 && %s === %s - 20)" % (N("lastKind"), same(), N("lastKind"), D, V, D)),
+        ("refund", "(%s === 'coins' && %s === %s + 20) || (%s === 'free' && %s)" % (O("lastKind"), V, D, O("lastKind"), same())),
+    ]),
+    "earned": field(NUM, [
+        ("new", V + " === 100"),
+        ("ad", "%s === %s + 20" % (V, D)),
+        ("daily", "%s === %s + 10" % (V, D)),
+    ]),
+    "day": field("newData.isNumber()", [
+        ("new", V + " === " + TODAY),
+        ("roll", "%s < %s && %s === %s" % (D, TODAY, V, TODAY)),
+    ], "%s === %s && %s === %s" % (D, TODAY, V, TODAY)),
+    "freeUsed": field(NUM, [
+        ("new,roll", V + " === 0"),
+        ("entry", "%s === 'free' ? (%s === %s + 1 && %s <= %s) : %s" % (N("lastKind"), V, D, V, CAP, same())),
+        ("refund", "%s === 'free' ? %s === %s - (%s === %s ? 1 : 0) : %s" % (O("lastKind"), V, D, O("lastDay"), O("day"), same())),
+    ]),
+    "adsToday": field(NUM, [
+        ("new,roll", V + " === 0"),
+        ("ad", "%s === %s + 1 && %s <= 10" % (V, D, V)),
+    ]),
+    "refundsToday": field(NUM, [
+        ("new,roll", V + " === 0"),
+        ("refund", "%s === %s + 1 && %s <= 5" % (V, D, V)),
+    ]),
+    "lastAdAt": field(NUM, [
+        ("new", V + " === 0"),
+        ("ad", "%s === now && now - %s >= 30000" % (V, D)),
+    ]),
+    "dailyDay": field(NUM, [
+        ("new", V + " === 0"),
+        ("daily", "%s < %s && %s === %s" % (D, TODAY, V, TODAY)),
+    ]),
+    "lastDay": field(NUM, [
+        ("new", V + " === 0"),
+        ("entry", V + " === " + TODAY),
+    ]),
+    "lastKey": field("newData.isString() && newData.val().length <= 24", [
+        ("new", V + " === ''"),
+        ("entry", "%s !== '' && (%s !== %s || %s === true)" % (V, V, D, O("refunded"))),
+    ]),
+    "lastKind": field("newData.isString() && (newData.val() === '' || newData.val() === 'free' || newData.val() === 'coins')", [
+        ("new", V + " === ''"),
+        ("entry", V + " !== ''"),
+    ]),
+    "refunded": field("newData.isBoolean()", [
+        ("new", V + " === true"),
+        ("entry", V + " === false"),
+        ("refund", "%s === false && %s === true && %s !== ''" % (D, V, O("lastKey"))),
+    ]),
+    "op": {".validate": "newData.isString() && (data.parent().exists() ? (%s) : newData.val() === 'new')" % " || ".join("newData.val() === '%s'" % o for o in OPS[1:])},
+    "seq": {".validate": "newData.isNumber() && newData.val() >= 1"},
+}
 
-REFUND = " && ".join([
-    o("refunded") + " === false", n("refunded") + " === true", o("lastKey") + " !== ''", same("lastKey", "lastKind", "lastDay", "earned", "adsToday", "lastAdAt", "dailyDay"),
-    "%s === %s + 1" % (n("refundsToday"), o("refundsToday")), n("refundsToday") + " <= 5",
-    "((%s === 'coins' && %s === %s + 20 && %s) || (%s === 'free' && %s && %s === %s - (%s === %s ? 1 : 0)))" % (
-        o("lastKind"), n("coins"), o("coins"), same("freeUsed"), o("lastKind"), same("coins"), n("freeUsed"), o("freeUsed"), o("lastDay"), o("day"))])
+WALLET_WRITE = "auth != null && auth.uid === $uid && newData.exists() && newData.child('seq').val() === (data.exists() ? data.child('seq').val() + 1 : 1)"
+WALLET_VALIDATE = "newData.hasChildren([%s])" % ", ".join("'%s'" % f for f in FIELDS)
 
-NORMAL = "data.exists() && %s === %s && %s === %s && ((%s) || (%s) || (%s) || (%s))" % (o("day"), TODAY, n("day"), TODAY, AD, DAILY, ENTRY, REFUND)
-
-WALLET_VALIDATE = "newData.hasChildren([%s]) && ((%s) || (%s) || (%s))" % (", ".join("'%s'" % f for f in FIELDS), CREATE, ROLL, NORMAL)
+WALLET = {".read": "auth != null && auth.uid === $uid", ".write": WALLET_WRITE, ".validate": WALLET_VALIDATE}
+WALLET.update(FIELD_RULES)
+WALLET["$other"] = {".validate": False}
 
 BRANCHES = {
     "users": {
         "$uid": {
-            "wallet": {
-                ".read": "auth != null && auth.uid === $uid",
-                ".write": "auth != null && auth.uid === $uid && newData.exists()",
-                ".validate": WALLET_VALIDATE,
-                "coins": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "earned": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "day": {".validate": "newData.isNumber()"},
-                "freeUsed": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "adsToday": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "refundsToday": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "lastAdAt": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "dailyDay": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "lastDay": {".validate": "newData.isNumber() && newData.val() >= 0"},
-                "lastKey": {".validate": "newData.isString() && newData.val().length <= 24"},
-                "lastKind": {".validate": "newData.isString() && (newData.val() === '' || newData.val() === 'free' || newData.val() === 'coins')"},
-                "refunded": {".validate": "newData.isBoolean()"},
-                "$other": {".validate": False},
-            },
+            "wallet": WALLET,
             "flags": {
                 ".read": "auth != null && auth.uid === $uid",
                 ".write": "auth != null && auth.uid === $uid",
@@ -170,7 +209,7 @@ def main():
         print("merged" if merged == text else "NOT merged / differs")
         sys.exit(0 if merged == text else 1)
     RULES.write_text(merged, encoding="utf-8", newline="\n")
-    print("wrote", RULES, "- live and rooms untouched; users and config added;", len(WALLET_VALIDATE), "characters in the wallet rule")
+    print("wrote", RULES, "- live and rooms untouched; users and config added; longest wallet expression:", max(len(v[".validate"]) for v in FIELD_RULES.values()), "characters")
 
 
 if __name__ == "__main__":

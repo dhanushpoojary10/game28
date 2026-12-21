@@ -32,6 +32,8 @@ namespace Game28.Game.Money
     {
         readonly FbClient client = new FbClient();
         bool signedIn;
+        /// <summary>The wallet as last read or written: what the next write replaces (its kind of change is judged against it).</summary>
+        WalletState last;
 
         public long NowMs { get { long s = Fb.ServerNowMs; return s != 0 ? s : DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); } }
 
@@ -55,6 +57,7 @@ namespace Game28.Game.Money
                 if (d.TryGetValue("wallet", out var w) && w is System.Collections.Generic.Dictionary<string, object> wd) wallet = WalletState.FromDict(wd);
                 if (d.TryGetValue("flags", out var f) && f is System.Collections.Generic.Dictionary<string, object> fd && fd.TryGetValue("noAds", out var n) && n is bool b) noAds = b;
             }
+            last = wallet?.Clone();
             return StoreResult.Ok;
         }
 
@@ -62,10 +65,15 @@ namespace Game28.Game.Money
         {
             saved = null;
             if (!Ready()) return StoreResult.Offline;
-            var r = client.Db(HttpMethod.Put, "users/" + client.Uid + "/wallet", next.ToJson(stampAd));
+            // the write says what kind of change it is and counts itself: the rules check one kind at a time
+            var n = next.Clone();
+            n.seq = last?.seq ?? 0; // the body carries the next number
+            var body = n.ToJson(stampAd, WalletRules.GuessOp(last, next));
+            var r = client.Db(HttpMethod.Put, "users/" + client.Uid + "/wallet", body);
             var res = r.Item1 == 0 ? StoreResult.Offline : Of(r.Item1);
             if (res != StoreResult.Ok) return res;
             saved = WalletState.FromJson(r.Item2) ?? next;
+            last = saved.Clone();
             return StoreResult.Ok;
         }
 

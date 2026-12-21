@@ -12,6 +12,7 @@ D = (NOW + 19800000) // 86400000
 
 BASE = dict(coins=100, earned=100, day=D, freeUsed=0, adsToday=0, refundsToday=0, lastAdAt=0, dailyDay=0, lastDay=0, lastKey="", lastKind="", refunded=True)
 cases = []
+OPS = {"create": "new", "new day": "roll", "ad": "ad", "daily": "daily", "entry": "entry", "refund": "refund"}
 
 
 def case(name, old, new, allow, noAds=False, now=NOW, omit=()):
@@ -19,7 +20,9 @@ def case(name, old, new, allow, noAds=False, now=NOW, omit=()):
     n.update(new)
     for k in omit:
         n.pop(k, None)
-    cases.append(dict(name=name, old=old, new=n, noAds=noAds, now=now, allow=allow))
+    # the kind of change an allowed case is (the field "op" a phone writes); a refused case has none
+    op = OPS.get(name.split(":")[0]) if allow else None
+    cases.append(dict(name=name, old=old, new=n, noAds=noAds, now=now, allow=allow, op=op))
 
 
 def W(**kw):

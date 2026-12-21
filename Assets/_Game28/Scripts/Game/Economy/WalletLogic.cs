@@ -87,23 +87,46 @@ namespace Game28.Game.Money
     /// </summary>
     public static class WalletRules
     {
-        public static bool Allows(WalletState old, WalletState next, long nowMs, bool noAds)
+        public static bool Allows(WalletState old, WalletState next, long nowMs, bool noAds) => OpOf(old, next, nowMs, noAds) != null;
+
+        /// <summary>
+        /// The kind of change this write is, as the database rules name it in the field "op" (new, roll, ad, daily, entry, refund), or null when the
+        /// rules would refuse it. A change fits at most one kind.
+        /// </summary>
+        public static string OpOf(WalletState old, WalletState next, long nowMs, bool noAds)
         {
             int today = EconomyConfig.DayOf(nowMs);
-            if (next == null) return false;
-            if (next.coins < 0 || next.earned < 0 || next.freeUsed < 0 || next.adsToday < 0 || next.refundsToday < 0) return false;
-            if (next.lastKey == null || next.lastKey.Length > 24 || next.lastKind == null) return false;
+            if (next == null) return null;
+            if (next.coins < 0 || next.earned < 0 || next.freeUsed < 0 || next.adsToday < 0 || next.refundsToday < 0) return null;
+            if (next.lastKey == null || next.lastKey.Length > 24 || next.lastKind == null) return null;
             if (old == null)
                 return next.coins == EconomyConfig.StartCoins && next.earned == EconomyConfig.StartCoins && next.day == today && next.freeUsed == 0 && next.adsToday == 0
-                    && next.refundsToday == 0 && next.lastAdAt == 0 && next.dailyDay == 0 && next.lastDay == 0 && next.lastKey == "" && next.lastKind == "" && next.refunded;
+                    && next.refundsToday == 0 && next.lastAdAt == 0 && next.dailyDay == 0 && next.lastDay == 0 && next.lastKey == "" && next.lastKind == "" && next.refunded ? "new" : null;
 
             if (old.day < today)
                 return next.day == today && next.freeUsed == 0 && next.adsToday == 0 && next.refundsToday == 0 && SameCore(old, next) && next.lastAdAt == old.lastAdAt
-                    && next.dailyDay == old.dailyDay && next.lastDay == old.lastDay && next.lastKey == old.lastKey && next.lastKind == old.lastKind && next.refunded == old.refunded;
+                    && next.dailyDay == old.dailyDay && next.lastDay == old.lastDay && next.lastKey == old.lastKey && next.lastKind == old.lastKind && next.refunded == old.refunded ? "roll" : null;
 
-            if (old.day != today || next.day != today) return false;
+            if (old.day != today || next.day != today) return null;
 
-            return IsAd(old, next, nowMs) || IsDaily(old, next, today) || IsEntry(old, next, today, noAds) || IsRefund(old, next);
+            if (IsAd(old, next, nowMs)) return "ad";
+            if (IsDaily(old, next, today)) return "daily";
+            if (IsEntry(old, next, today, noAds)) return "entry";
+            if (IsRefund(old, next)) return "refund";
+            return null;
+        }
+
+        /// <summary>
+        /// The kind of change by its shape alone, without the limits: used to label a write, the database is the one that decides if it is allowed.
+        /// </summary>
+        public static string GuessOp(WalletState old, WalletState next)
+        {
+            if (old == null) return "new";
+            if (next.day > old.day) return "roll";
+            if (next.adsToday != old.adsToday) return "ad";
+            if (next.dailyDay != old.dailyDay) return "daily";
+            if (next.refunded && !old.refunded) return "refund";
+            return "entry";
         }
 
         // a rewarded ad: +20 coins, one more ad today, 30 s after the last

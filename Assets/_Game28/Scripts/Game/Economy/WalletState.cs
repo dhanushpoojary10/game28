@@ -22,6 +22,8 @@ namespace Game28.Game.Money
         public int lastDay;        // the day of the last entry
         public string lastKey = "", lastKind = "";
         public bool refunded = true;
+        /// <summary>Counts the writes of this wallet; the database accepts a write only if it is exactly one more than the stored one (see Docs/monetization/PHASE1-implementation.md).</summary>
+        public int seq;
 
         public WalletState Clone() => (WalletState)MemberwiseClone();
 
@@ -29,8 +31,12 @@ namespace Game28.Game.Money
             o != null && coins == o.coins && earned == o.earned && day == o.day && freeUsed == o.freeUsed && adsToday == o.adsToday && refundsToday == o.refundsToday
             && lastAdAt == o.lastAdAt && dailyDay == o.dailyDay && lastDay == o.lastDay && lastKey == o.lastKey && lastKind == o.lastKind && refunded == o.refunded;
 
-        /// <summary>The body written to the database. With <paramref name="stampAd"/> the ad time is left to the server's clock.</summary>
-        public string ToJson(bool stampAd)
+        /// <summary>
+        /// The body written to the database. With <paramref name="stampAd"/> the ad time is left to the server's clock. With <paramref name="op"/>
+        /// (new, roll, ad, daily, entry or refund) the body also says what kind of change this is and carries the next write counter, which is what
+        /// the database rules ask for.
+        /// </summary>
+        public string ToJson(bool stampAd, string op = null)
         {
             var ci = CultureInfo.InvariantCulture;
             var sb = new StringBuilder("{");
@@ -46,6 +52,7 @@ namespace Game28.Game.Money
             sb.Append(",\"lastKey\":").Append(Fb.Quote(lastKey ?? ""));
             sb.Append(",\"lastKind\":").Append(Fb.Quote(lastKind ?? ""));
             sb.Append(",\"refunded\":").Append(refunded ? "true" : "false");
+            if (op != null) sb.Append(",\"op\":").Append(Fb.Quote(op)).Append(",\"seq\":").Append((seq + 1).ToString(ci));
             return sb.Append('}').ToString();
         }
 
@@ -70,6 +77,7 @@ namespace Game28.Game.Money
             w.lastKey = d.TryGetValue("lastKey", out var k) ? k as string ?? "" : "";
             w.lastKind = d.TryGetValue("lastKind", out var kd) ? kd as string ?? "" : "";
             w.refunded = !d.TryGetValue("refunded", out var r) || !(r is bool b) || b;
+            w.seq = I(d, "seq");
             return w;
         }
 

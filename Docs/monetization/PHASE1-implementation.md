@@ -34,12 +34,16 @@ Written 2026-12-21. Nothing here has been run on a phone or against the live dat
 
 ## Still to do before release (needs you)
 
-1. **Publish the rules.** Back up the current rules in the console (copy them), then paste `Docs/firebase-rules.json`. The console refuses a rules file that is too long or complex; the wallet rule is about 5.8 k characters, so if it is refused, tell me and I will split it. Try a few writes in the Rules Playground first.
+1. **Publish the rules.** Back up the current rules in the console (copy them), then paste `Docs/firebase-rules.json`. The wallet check is now split into one short rule per field (the longest is about 800 characters; it was one expression of about 5,800), so the console should not call it too complex. Try a few writes in the Rules Playground first, including one that writes only `users/<uid>/wallet/coins` (it must be refused).
 2. **Create `config/economy`** in the database from `Docs/firebase-config-seed.json`, and check that `users/…/wallet` is created when the game is run once.
 3. **Google AdMob.** Create the AdMob app and two ad units (rewarded, interstitial). Import the Google Mobile Ads Unity plugin, put the AdMob app id in its settings, add `GOOGLE_MOBILE_ADS` to the Android scripting define symbols, and put the real unit ids in `AdNetwork.cs` (they are Google's public test ids now). `AdMobAds` was written from the plugin's documented API and has **not been compiled**.
 4. **Remove Ads purchase.** `IStoreProvider` is ready and the Coins page uses it, but no Unity IAP adapter exists yet: a release build shows the button as "Soon". Needs the Unity IAP package, a product `remove_ads` in Play Console, and the adapter.
 5. **Version number.** Raise `BuildInfo.Build` and `AndroidBundleVersionCode` together with each release. To force an update, set `minBuild` in `config/economy` to the first good build.
 6. **Device test.** Nothing was tried on a phone: ads, the Coins page on a real screen, two phones playing a second game at a table, closing the app and resuming, a table closed before the first round (refund).
+
+## How the wallet rules work (changed from the first version)
+
+Every wallet write carries two extra fields the game fills in: `op`, the kind of change (`new`, `roll`, `ad`, `daily`, `entry`, `refund`), and `seq`, a counter that must go up by exactly 1 in each write. Each field has its own short rule saying what that field may do under each kind (for example `coins` may rise by 20 under `ad`, fall by 20 or stay under `entry`). All field rules must pass, so a write is accepted only if every field fits one and the same kind: the same result as the earlier single long rule. The `.write` rule on the wallet requires the counter step, which also stops anyone from changing one field alone (such a write leaves `seq` where it was). The shared list of 62 cases now also says which kind each allowed case is, and `rules_test.js` checks that exactly that kind passes and no other. Wallets written by an earlier version of the rules do not exist (nothing was published), so there is nothing to migrate.
 
 ## Known gaps
 

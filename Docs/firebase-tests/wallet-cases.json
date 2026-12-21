@@ -21,7 +21,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "new"
   },
   {
    "name": "create: 1000 coins is not the start",
@@ -42,7 +43,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "create: a game already used",
@@ -63,7 +65,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "create: another day",
@@ -84,7 +87,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "create: a field missing",
@@ -104,7 +108,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "create: pretending to have claimed today's reward",
@@ -125,7 +130,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "new day: counters start again",
@@ -159,7 +165,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "roll"
   },
   {
    "name": "new day: coins may not change",
@@ -193,7 +200,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "new day: free games not reset",
@@ -227,7 +235,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "new day: a day in the future",
@@ -261,7 +270,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "new day: refunds not reset",
@@ -295,7 +305,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "ad: +20 coins",
@@ -329,7 +340,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "ad"
   },
   {
    "name": "ad: the ad time is not the server's",
@@ -363,7 +375,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "ad: less than 30 seconds after the last",
@@ -397,7 +410,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "ad: exactly 30 seconds after the last",
@@ -431,7 +445,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "ad"
   },
   {
    "name": "ad: the tenth of the day",
@@ -465,7 +480,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "ad"
   },
   {
    "name": "ad: the eleventh of the day",
@@ -499,7 +515,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "ad: 40 coins for one ad",
@@ -533,7 +550,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "ad: coins without counting the ad",
@@ -567,7 +585,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "ad: also resets the free games",
@@ -601,7 +620,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "ad: also marks the daily reward",
@@ -635,7 +655,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "daily: +10 coins",
@@ -669,7 +690,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "daily"
   },
   {
    "name": "daily: twice in a day",
@@ -703,7 +725,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "daily: 11 coins",
@@ -737,7 +760,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "daily: the reward flag alone",
@@ -771,7 +795,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "daily: a day ahead",
@@ -805,7 +830,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: the first free game",
@@ -839,7 +865,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "entry"
   },
   {
    "name": "entry: the sixth free game",
@@ -873,7 +900,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: the sixth free game, Remove Ads owner",
@@ -907,7 +935,8 @@
    },
    "noAds": true,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "entry"
   },
   {
    "name": "entry: the eleventh free game, Remove Ads owner",
@@ -941,7 +970,8 @@
    },
    "noAds": true,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: two free games at once",
@@ -975,7 +1005,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: a free game that costs nothing and counts nothing",
@@ -1009,7 +1040,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: free but also takes coins",
@@ -1043,7 +1075,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: 20 coins",
@@ -1077,7 +1110,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "entry"
   },
   {
    "name": "entry: 20 coins with only 19",
@@ -1111,7 +1145,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: 10 coins",
@@ -1145,7 +1180,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: 40 coins",
@@ -1179,7 +1215,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: coins and a free game both",
@@ -1213,7 +1250,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: an unknown kind",
@@ -1247,7 +1285,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: the same key again while it is open",
@@ -1281,7 +1320,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: the same key again after it was given back",
@@ -1315,7 +1355,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "entry"
   },
   {
    "name": "entry: another day on the note",
@@ -1349,7 +1390,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: an empty key",
@@ -1383,7 +1425,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "entry: a key that is too long",
@@ -1417,7 +1460,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: a free game",
@@ -1451,7 +1495,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "refund"
   },
   {
    "name": "refund: 20 coins",
@@ -1485,7 +1530,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "refund"
   },
   {
    "name": "refund: 40 coins",
@@ -1519,7 +1565,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: a free game gives coins",
@@ -1553,7 +1600,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: a free game gives back nothing",
@@ -1587,7 +1635,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: a coin entry that gives back a free game",
@@ -1621,7 +1670,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: twice",
@@ -1655,7 +1705,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: the fifth of the day",
@@ -1689,7 +1740,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "refund"
   },
   {
    "name": "refund: the sixth of the day",
@@ -1723,7 +1775,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: without counting it",
@@ -1757,7 +1810,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: changes the key",
@@ -1791,7 +1845,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: yesterday's free game takes nothing from today's count",
@@ -1825,7 +1880,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": true
+   "allow": true,
+   "op": "refund"
   },
   {
    "name": "refund: yesterday's free game, but today's count lowered",
@@ -1859,7 +1915,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "refund: a free game that was never opened",
@@ -1893,7 +1950,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "general: coins from nowhere",
@@ -1927,7 +1985,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "general: going back a day",
@@ -1961,7 +2020,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "general: negative free games",
@@ -1995,7 +2055,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   },
   {
    "name": "general: nothing changes",
@@ -2029,7 +2090,8 @@
    },
    "noAds": false,
    "now": 1797572690000,
-   "allow": false
+   "allow": false,
+   "op": null
   }
  ]
 }
