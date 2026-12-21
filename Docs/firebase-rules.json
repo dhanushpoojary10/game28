@@ -50,6 +50,71 @@
         },
         "$other": { ".validate": false }
       }
+    },
+    "users": {
+      "$uid": {
+        "wallet": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['coins', 'earned', 'day', 'freeUsed', 'adsToday', 'refundsToday', 'lastAdAt', 'dailyDay', 'lastDay', 'lastKey', 'lastKind', 'refunded']) && ((!data.exists() && newData.child('coins').val() === 100 && newData.child('earned').val() === 100 && newData.child('day').val() === ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && newData.child('freeUsed').val() === 0 && newData.child('adsToday').val() === 0 && newData.child('refundsToday').val() === 0 && newData.child('lastAdAt').val() === 0 && newData.child('dailyDay').val() === 0 && newData.child('lastDay').val() === 0 && newData.child('lastKey').val() === '' && newData.child('lastKind').val() === '' && newData.child('refunded').val() === true) || (data.exists() && data.child('day').val() < ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && newData.child('day').val() === ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && newData.child('freeUsed').val() === 0 && newData.child('adsToday').val() === 0 && newData.child('refundsToday').val() === 0 && newData.child('coins').val() === data.child('coins').val() && newData.child('earned').val() === data.child('earned').val() && newData.child('lastAdAt').val() === data.child('lastAdAt').val() && newData.child('dailyDay').val() === data.child('dailyDay').val() && newData.child('lastDay').val() === data.child('lastDay').val() && newData.child('lastKey').val() === data.child('lastKey').val() && newData.child('lastKind').val() === data.child('lastKind').val() && newData.child('refunded').val() === data.child('refunded').val()) || (data.exists() && data.child('day').val() === ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && newData.child('day').val() === ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && ((newData.child('coins').val() === data.child('coins').val() + 20 && newData.child('earned').val() === data.child('earned').val() + 20 && newData.child('adsToday').val() === data.child('adsToday').val() + 1 && newData.child('adsToday').val() <= 10 && newData.child('lastAdAt').val() === now && now - data.child('lastAdAt').val() >= 30000 && newData.child('freeUsed').val() === data.child('freeUsed').val() && newData.child('refundsToday').val() === data.child('refundsToday').val() && newData.child('dailyDay').val() === data.child('dailyDay').val() && newData.child('lastKey').val() === data.child('lastKey').val() && newData.child('lastKind').val() === data.child('lastKind').val() && newData.child('lastDay').val() === data.child('lastDay').val() && newData.child('refunded').val() === data.child('refunded').val()) || (newData.child('coins').val() === data.child('coins').val() + 10 && newData.child('earned').val() === data.child('earned').val() + 10 && data.child('dailyDay').val() < ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && newData.child('dailyDay').val() === ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && newData.child('adsToday').val() === data.child('adsToday').val() && newData.child('lastAdAt').val() === data.child('lastAdAt').val() && newData.child('freeUsed').val() === data.child('freeUsed').val() && newData.child('refundsToday').val() === data.child('refundsToday').val() && newData.child('lastKey').val() === data.child('lastKey').val() && newData.child('lastKind').val() === data.child('lastKind').val() && newData.child('lastDay').val() === data.child('lastDay').val() && newData.child('refunded').val() === data.child('refunded').val()) || (newData.child('lastKey').val() !== '' && (newData.child('lastKey').val() !== data.child('lastKey').val() || data.child('refunded').val() === true) && newData.child('refunded').val() === false && newData.child('lastDay').val() === ((now + 19800000) - (now + 19800000) % 86400000) / 86400000 && newData.child('earned').val() === data.child('earned').val() && newData.child('adsToday').val() === data.child('adsToday').val() && newData.child('lastAdAt').val() === data.child('lastAdAt').val() && newData.child('dailyDay').val() === data.child('dailyDay').val() && newData.child('refundsToday').val() === data.child('refundsToday').val() && ((newData.child('lastKind').val() === 'free' && newData.child('coins').val() === data.child('coins').val() && newData.child('freeUsed').val() === data.child('freeUsed').val() + 1 && newData.child('freeUsed').val() <= (root.child('users').child($uid).child('flags').child('noAds').val() === true ? 10 : 5)) || (newData.child('lastKind').val() === 'coins' && data.child('coins').val() >= 20 && newData.child('coins').val() === data.child('coins').val() - 20 && newData.child('freeUsed').val() === data.child('freeUsed').val()))) || (data.child('refunded').val() === false && newData.child('refunded').val() === true && data.child('lastKey').val() !== '' && newData.child('lastKey').val() === data.child('lastKey').val() && newData.child('lastKind').val() === data.child('lastKind').val() && newData.child('lastDay').val() === data.child('lastDay').val() && newData.child('earned').val() === data.child('earned').val() && newData.child('adsToday').val() === data.child('adsToday').val() && newData.child('lastAdAt').val() === data.child('lastAdAt').val() && newData.child('dailyDay').val() === data.child('dailyDay').val() && newData.child('refundsToday').val() === data.child('refundsToday').val() + 1 && newData.child('refundsToday').val() <= 5 && ((data.child('lastKind').val() === 'coins' && newData.child('coins').val() === data.child('coins').val() + 20 && newData.child('freeUsed').val() === data.child('freeUsed').val()) || (data.child('lastKind').val() === 'free' && newData.child('coins').val() === data.child('coins').val() && newData.child('freeUsed').val() === data.child('freeUsed').val() - (data.child('lastDay').val() === data.child('day').val() ? 1 : 0)))))))",
+          "coins": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "earned": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "day": {
+            ".validate": "newData.isNumber()"
+          },
+          "freeUsed": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "adsToday": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "refundsToday": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "lastAdAt": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "dailyDay": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "lastDay": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "lastKey": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "lastKind": {
+            ".validate": "newData.isString() && (newData.val() === '' || newData.val() === 'free' || newData.val() === 'coins')"
+          },
+          "refunded": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "flags": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          "noAds": {
+            ".validate": "newData.isBoolean() && newData.val() === true"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "config": {
+      ".read": "auth != null",
+      ".write": false
     }
   }
 }
