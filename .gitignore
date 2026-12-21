@@ -1,0 +1,26 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/Screenshots/
+/.utmp/
+*.csproj
+*.sln
+*.slnx
+*.pidb
+*.suo
+*.user
+.vs/
+.idea/
+# Firebase local files (client config is in OnlineConfig.cs; keep the console file and logs out)
+google-services.json
+Assets/_Game28/Scripts/Game/Net/OnlineSecrets.cs
+Assets/_Game28/Scripts/Game/Net/OnlineSecrets.cs.meta
+firebase-debug.log
+# OS
+.DS_Store
+Thumbs.db

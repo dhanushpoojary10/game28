@@ -1,0 +1,691 @@
+<title>28 Table Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Josefin+Sans:wght@600;700&family=Limelight&family=Manrope:wght@400;500;600;700&family=Marcellus&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap">
+<style>
+/* Layout: a dark studio presentation board. Overview of four phones, then one concept at a time on a sticky tab rail, then the shared system and the verdict. Single dark look by choice: these tables are lit rooms. */
+:root{
+  --bg:#13110E; --panel:#1B1814; --panel2:#24201A; --line:#352E25; --fg:#EEE7DA; --dim:#A99F8C; --brass:#D2AA5E;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Manrope','Segoe UI',system-ui,sans-serif;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);text-wrap:balance;margin:0;line-height:1.08}
+h1{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:600;letter-spacing:-.005em}
+p{margin:0}
+.eyebrow{font:700 12px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.lede{font-size:18px;color:var(--dim);max-width:64ch}
+.muted{color:var(--dim)}
+section{padding-block:56px}
+.rule{border-top:1px solid var(--line)}
+
+/* hero */
+.hero{padding-block:72px 28px;display:grid;gap:18px}
+.hero h1 span{color:var(--brass)}
+
+/* overview */
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding-block:24px 56px}
+.ov{display:grid;gap:12px;text-align:left;background:none;border:0;color:inherit;padding:0;cursor:pointer;font:inherit}
+.ov:focus-visible{outline:2px solid var(--brass);outline-offset:6px;border-radius:30px}
+.ov .meta{display:grid;gap:2px}
+.ov .meta b{font:600 18px var(--head)}
+.ov .meta span{font-size:13px;color:var(--dim)}
+@media (max-width:900px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* diagnosis */
+.diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.diag ol,.diag ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.diag li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.diag li i{font-style:normal;font:700 13px/1.6 var(--head);color:var(--brass)}
+.diag li b{display:block;font-weight:700}
+.diag li span{color:var(--dim)}
+@media (max-width:820px){.diag{grid-template-columns:minmax(0,1fr)}}
+
+/* tabs */
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 14px var(--body);padding:9px 16px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tab[aria-selected="true"]{color:var(--fg);border-color:var(--brass);background:var(--panel2)}
+.tab:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* concept */
+.concept{padding-block:48px 24px;display:grid;gap:56px}
+.c-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+.c-head .txt{display:grid;gap:14px}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sw i{display:block;height:54px}
+.sw span{display:block;padding:6px 9px 8px;font-size:12px;line-height:1.35}
+.sw span b{display:block;font-weight:700;font-size:12px}
+.sw span em{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+.typespec{margin-top:12px;display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.typespec .big{font-size:40px;line-height:1;letter-spacing:.02em}
+.typespec small{color:var(--dim);font-size:12px}
+@media (max-width:860px){.c-head{grid-template-columns:minmax(0,1fr)}}
+
+.blk{display:grid;gap:18px}
+.blk>header{display:grid;gap:6px;max-width:70ch}
+.ranks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.rk{display:grid;gap:6px;justify-items:center}
+.rk .cw{width:100%}
+.rk small{font-size:12px;color:var(--dim);text-align:center;line-height:1.3;font-variant-numeric:tabular-nums}
+.rk small b{color:var(--fg)}
+@media (max-width:860px){.ranks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cw svg{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)) drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.split.ph{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+@media (max-width:860px){.split,.split.ph{grid-template-columns:minmax(0,1fr)}}
+.anat{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:620px){.anat{grid-template-columns:minmax(0,1fr)}.anat .bigcard{max-width:240px}}
+.bigcard{position:relative}
+.mk{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--brass);color:#1a1307;font:800 12px/24px var(--body);text-align:center;box-shadow:0 0 0 3px rgba(0,0,0,.45)}
+.legend{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.legend li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start}
+.legend li i{width:24px;height:24px;border-radius:50%;background:var(--brass);color:#1a1307;font:800 12px/24px var(--body);text-align:center;font-style:normal}
+.legend b{display:block}
+.legend span{color:var(--dim);font-size:14px}
+.jacks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:620px}
+
+.notes{display:grid;gap:18px}
+.note{display:grid;gap:4px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.note:last-child{border-bottom:0}
+.note b{font:600 15px var(--head);color:var(--brass);letter-spacing:.01em}
+.note span{color:var(--fg)}
+
+.assets{width:100%;border-collapse:collapse;font-size:14px}
+.assets th,.assets td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.assets th{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.assets td:first-child{font-weight:700;white-space:nowrap}
+.assets td:nth-child(2){color:var(--brass);white-space:nowrap}
+.assets td:nth-child(3){color:var(--dim)}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.bul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.bul li{padding-left:18px;position:relative}
+.bul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;transform:rotate(45deg);background:var(--brass)}
+.bul li b{color:var(--fg)}
+
+/* ---------- phone mockup ---------- */
+.phone{background:#050505;border-radius:40px;padding:9px;box-shadow:0 0 0 1px #2c2a26,0 30px 60px -20px rgba(0,0,0,.8)}
+.screen{position:relative;width:100%;aspect-ratio:9/19.5;container-type:inline-size;overflow:hidden;border-radius:32px;background:var(--room);isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.18;mix-blend-mode:overlay;z-index:0}
+.felt{position:absolute;left:-14cqw;right:-14cqw;top:15cqw;height:137cqw;border-radius:50%/24%;background:var(--felt);box-shadow:var(--rail);z-index:0}
+.felt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--noise);opacity:var(--grain,.28);mix-blend-mode:overlay}
+.cart{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.notch{position:absolute;top:2.2cqw;left:50%;width:26cqw;height:6.4cqw;margin-left:-13cqw;border-radius:4cqw;background:#000;z-index:9}
+.sbar-t{position:absolute;top:2.6cqw;left:7cqw;right:7cqw;display:flex;justify-content:space-between;font:700 3.2cqw var(--body);color:rgba(255,255,255,.85);z-index:9}
+.homeind{position:absolute;bottom:1.6cqw;left:50%;width:34cqw;height:1.1cqw;margin-left:-17cqw;border-radius:1cqw;background:rgba(255,255,255,.55);z-index:9}
+
+.hud{position:absolute;top:10cqw;left:4cqw;right:4cqw;height:10cqw;display:flex;align-items:stretch;gap:2cqw;z-index:4}
+.hbtn{flex:0 0 10cqw;display:grid;place-content:center;gap:.9cqw;background:var(--hud-bg);border:.25cqw solid var(--hud-line);border-radius:var(--rad-btn)}
+.hbtn i{display:block;width:4cqw;height:.45cqw;background:var(--hud-fg);border-radius:.3cqw}
+.plq{background:var(--hud-bg);color:var(--hud-fg);border:.25cqw solid var(--hud-line);border-radius:var(--rad)}
+.screen .plq{--ch:1.8cqw}
+.hud .plq{display:flex;align-items:center;gap:1.6cqw;padding:0 2.4cqw}
+.hud small{display:block;font:700 2.1cqw/1.15 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--hud-dim)}
+.hud .bidp{flex:1 1 0;justify-content:center}
+.hud .bidp b{font:var(--num-w) 6.4cqw/1 var(--disp);color:var(--acc)}
+.hud .trp{flex:1 1 0}
+.hud .trp img{width:4.4cqw;border-radius:.5cqw;transform:rotate(-8deg)}
+.hud .trp em{font:700 2.9cqw/1.1 var(--ui);font-style:normal;display:block}
+.hud .tally{flex:1.1 1 0;flex-direction:column;align-items:stretch;justify-content:center;gap:.8cqw}
+.tally div{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+.dots{display:flex;gap:.8cqw}
+.dots i{width:1.7cqw;height:1.7cqw;border-radius:var(--dot-r);border:.25cqw solid var(--hud-dim);display:block}
+.dots i.on{background:var(--c);border-color:var(--c)}
+
+.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1cqw;z-index:3}
+.avw{position:relative}
+.av{width:12cqw;height:12cqw;border-radius:50%;overflow:hidden;background:#0a0a0a;box-shadow:0 0 0 .55cqw var(--tc),0 0 0 1cqw rgba(0,0,0,.45),0 1.5cqw 3cqw rgba(0,0,0,.55);position:relative;z-index:2}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.sm{width:9cqw;height:9cqw}
+.fanb{position:absolute;top:-3cqw;width:5cqw;z-index:1}
+.fanb img{position:absolute;width:5cqw;left:0;top:0;border-radius:.5cqw;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.5)}
+.nm{font:700 2.9cqw/1 var(--ui);color:var(--hud-fg);background:var(--chip);padding:.9cqw 2cqw;border-radius:var(--rad-chip);white-space:nowrap;letter-spacing:.02em}
+.bidtag{font:700 2.4cqw/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--acc-fg);background:var(--acc);padding:.8cqw 1.6cqw;border-radius:var(--rad-chip);white-space:nowrap}
+.tc,.hc{position:absolute;z-index:3}
+.tc{width:18cqw;transform:translate(-50%,-50%) rotate(var(--r))}
+.tc svg,.hc svg{display:block;width:100%;height:auto;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.45)) drop-shadow(0 1.4cqw 2cqw rgba(0,0,0,.4))}
+.tc.win svg{filter:drop-shadow(0 0 .45cqw var(--acc)) drop-shadow(0 0 1.6cqw var(--acc)) drop-shadow(0 1.4cqw 2cqw rgba(0,0,0,.4))}
+.slot{position:absolute;width:18cqw;aspect-ratio:5/7;transform:translate(-50%,-50%);border:.4cqw dashed var(--slot);border-radius:1.6cqw;display:grid;place-items:center;z-index:2}
+.slot span{font:700 2.4cqw var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--slot);text-align:center}
+.tcard{position:absolute;width:10cqw;transform:translate(-50%,-50%) rotate(14deg);z-index:3}
+.tcard img{display:block;width:100%;border-radius:.9cqw;box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.6)}
+.tlabel{position:absolute;transform:translate(-50%,-50%);font:700 2.2cqw var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);z-index:3}
+.you{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2.4cqw;z-index:4;background:var(--chip);padding:1.2cqw 3.6cqw 1.2cqw 1.2cqw;border-radius:var(--rad-chip);border:.25cqw solid var(--hud-line);white-space:nowrap}
+.you .av{box-shadow:0 0 0 .55cqw var(--tc);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 .55cqw var(--tc),0 0 0 2cqw color-mix(in srgb,var(--tc) 0%,transparent)}0%,100%{box-shadow:0 0 0 .55cqw var(--tc),0 0 0 .6cqw color-mix(in srgb,var(--tc) 60%,transparent)}}
+.you b{display:block;font:var(--num-w) 3.6cqw/1.1 var(--disp);color:var(--acc)}
+.you span{display:block;font:600 2.7cqw/1.2 var(--ui);color:var(--hud-fg)}
+.hc{width:23cqw}
+.hc.dim svg{filter:brightness(.55) saturate(.6) drop-shadow(0 1.4cqw 2cqw rgba(0,0,0,.4))}
+.hc.legal svg{filter:drop-shadow(0 0 .5cqw var(--acc)) drop-shadow(0 1.6cqw 2.2cqw rgba(0,0,0,.5))}
+.ptchip{position:absolute;transform:translate(-50%,-50%);z-index:4;font:700 2.6cqw/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--hud-dim);background:var(--chip);padding:1.1cqw 2.6cqw;border-radius:var(--rad-chip);border:.25cqw solid var(--hud-line);white-space:nowrap}
+.ptchip b{font:var(--num-w) 3.8cqw/1 var(--disp);color:var(--acc);letter-spacing:0;margin:0 .4cqw}
+
+/* tournament scoreboard */
+.sbar{position:absolute;top:22.5cqw;left:4cqw;right:4cqw;display:flex;align-items:center;gap:2cqw;z-index:4;background:var(--hud-bg);border:.25cqw solid var(--hud-line);border-radius:var(--rad);padding:1.3cqw 2.4cqw}
+.sbar span{font:800 2.6cqw/1 var(--ui);color:var(--hud-fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sbar span em{font-style:normal;color:var(--hud-dim);font-weight:600}
+.segs{flex:1;display:grid;grid-template-columns:repeat(28,1fr);gap:.35cqw;position:relative;height:2.6cqw}
+.segs i{background:rgba(255,255,255,.12);border-radius:.3cqw}
+.segs i.on{background:var(--teamB)}
+.segs i.tg{box-shadow:inset 0 0 0 .3cqw var(--acc)}
+.segs b{position:absolute;top:-1cqw;bottom:-1cqw;width:.5cqw;background:var(--acc);border-radius:.3cqw}
+
+/* heirloom peg rail */
+.pegrail{position:absolute;top:22cqw;left:5cqw;right:5cqw;z-index:4;border-radius:1.6cqw;padding:1.1cqw 2.4cqw;background:linear-gradient(180deg,#6A4326,#4A2C17 55%,#3A2211);box-shadow:inset 0 .3cqw 0 rgba(255,220,170,.18),0 1cqw 2cqw rgba(0,0,0,.55);display:grid;gap:.9cqw}
+.prow{display:flex;align-items:center;gap:1.8cqw}
+.prow small{font:700 2.1cqw/1 var(--ui);letter-spacing:.12em;color:#E8D6B0;width:8cqw;white-space:nowrap}
+.holes{display:flex;gap:2.2cqw;flex:1}
+.grp{display:flex;gap:.62cqw;flex:1;justify-content:space-between}
+.grp i{width:1.45cqw;height:1.45cqw;border-radius:50%;background:#1C0F06;box-shadow:inset 0 .25cqw .3cqw rgba(0,0,0,.8),0 .15cqw 0 rgba(255,220,170,.15);display:block;position:relative}
+.grp i.peg{background:var(--c);box-shadow:0 .5cqw .6cqw rgba(0,0,0,.6),inset 0 -.3cqw .3cqw rgba(0,0,0,.3)}
+.grp i.pin{box-shadow:0 0 0 .4cqw #D8B15F,inset 0 .25cqw .3cqw rgba(0,0,0,.8)}
+.prow b{font:var(--num-w) 3cqw/1 var(--disp);color:#F3E6C8;width:5cqw;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- states ---------- */
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.states{grid-template-columns:minmax(0,1fr)}}
+.st{margin:0;display:grid;gap:10px;align-content:start}
+.stage{position:relative;min-height:220px;border-radius:16px;overflow:hidden;background:var(--felt);display:grid;place-items:center;padding:18px;gap:10px;--ch:9px;isolation:isolate}
+.stage::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.3;mix-blend-mode:overlay;z-index:-1}
+.stage.col{grid-auto-flow:row;align-content:center}
+.st figcaption{font-size:13.5px;color:var(--dim);line-height:1.45}
+.st figcaption b{display:block;color:var(--fg);font:600 15px var(--head);margin-bottom:2px}
+.panel{padding:14px 16px;display:grid;gap:8px;justify-items:center;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.45);border-width:1px}
+.panel small,.chip small{font:700 10.5px/1.1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--hud-dim);display:block}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper b{font:var(--num-w) 44px/1 var(--disp);color:var(--acc);min-width:62px;font-variant-numeric:tabular-nums}
+.rb{width:34px;height:34px;border-radius:var(--rad-btn);border:1px solid var(--hud-line);display:grid;place-items:center;font:700 20px/1 var(--ui);color:var(--hud-fg)}
+.brow{display:flex;gap:8px}
+.btn{font:700 13px/1 var(--ui);padding:10px 16px;border-radius:var(--rad-btn);background:var(--acc);color:var(--acc-fg);letter-spacing:.04em}
+.btn.ghost{background:transparent;color:var(--hud-fg);box-shadow:inset 0 0 0 1px var(--hud-line)}
+.chip{display:flex;align-items:center;gap:10px;padding:9px 14px 9px 10px;border-width:1px;font:700 13px/1.25 var(--ui);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.chip img{width:24px;border-radius:3px;transform:rotate(-8deg)}
+.chip svg{width:24px;height:24px}
+.toast{grid-auto-flow:column;align-items:center;gap:14px}
+.toast span{font:700 14px var(--ui)}
+.toast b{font:var(--num-w) 30px/1 var(--disp);color:var(--acc)}
+.result b{font:var(--num-w) 19px/1.2 var(--disp);color:var(--hud-fg)}
+.result .big{font:var(--num-w) 38px/1 var(--disp);color:var(--acc)}
+.result .big i{font-style:normal;font-size:15px;color:var(--hud-dim)}
+.result span{font:700 13px var(--ui)}
+.th-deco .plq{clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch))}
+.th-heir .plq{box-shadow:inset 0 0 0 2px var(--hud-bg),inset 0 0 0 3px var(--hud-line)}
+.th-heir .panel{box-shadow:inset 0 0 0 3px var(--hud-bg),inset 0 0 0 4px var(--hud-line),0 12px 28px rgba(0,0,0,.45)}
+
+/* ---------- theme tokens ---------- */
+.th-deco{--room:radial-gradient(120% 70% at 50% 40%,#2A0A10,#120306 70%);--felt:radial-gradient(62% 48% at 50% 48%,#8A1E2E,#5A0F1C 55%,#320711 100%);
+  --rail:0 0 0 .45cqw #F0CF7E,0 0 0 1cqw #7A5420,0 0 0 1.45cqw #D8B15F,0 0 0 5.4cqw #0E0305,0 0 0 5.8cqw #8A6427,0 2cqw 8cqw 6cqw rgba(0,0,0,.75);
+  --hud-bg:linear-gradient(180deg,#22080D,#140407);--hud-line:#B8893A;--hud-fg:#F3E3C0;--hud-dim:#C7A774;--acc:#E2B65A;--acc-fg:#2A0A10;
+  --disp:'Limelight',serif;--ui:'Josefin Sans',sans-serif;--num-w:400;--rad:0px;--rad-btn:0px;--rad-chip:0px;--dot-r:0;
+  --teamA:#E2B65A;--teamB:#66B9A3;--chip:rgba(14,3,5,.78);--slot:rgba(242,214,150,.45);--grain:.32}
+.th-heir{--room:repeating-linear-gradient(91deg,#3B2414 0 .9cqw,#45291A .9cqw 2.1cqw,#331E10 2.1cqw 2.6cqw,#40261A 2.6cqw 4.2cqw),#3B2414;
+  --felt:radial-gradient(70% 50% at 42% 42%,#27412F,#18291F 55%,#0D1711 100%);
+  --rail:0 0 0 .4cqw #0A0E0B,0 0 0 4.6cqw #5A381F,0 0 0 5cqw #2A170B,0 2cqw 7cqw 6cqw rgba(0,0,0,.6);
+  --hud-bg:#1E150D;--hud-line:#B8944F;--hud-fg:#F1E6CC;--hud-dim:#BFA779;--acc:#D6B46A;--acc-fg:#1E150D;
+  --disp:'Playfair Display',serif;--ui:'Manrope',sans-serif;--num-w:italic 900;--rad:1.4cqw;--rad-btn:999px;--rad-chip:999px;--dot-r:50%;
+  --teamA:#EDE2C6;--teamB:#C0483A;--chip:rgba(22,15,9,.8);--slot:rgba(214,180,106,.45);--grain:.22}
+.th-heir .stage{--rad:10px}
+.th-tour{--room:#0A0D0B;--felt:radial-gradient(70% 50% at 50% 46%,#26915F,#1C7049 55%,#114F31 100%);
+  --rail:0 0 0 4.2cqw #121513,0 0 0 4.5cqw #303532,0 1.5cqw 6cqw 5cqw rgba(0,0,0,.6);
+  --hud-bg:#0F1512;--hud-line:#2F3C35;--hud-fg:#F4F6F2;--hud-dim:#93A39A;--acc:#F0BF48;--acc-fg:#111;
+  --disp:'Archivo',sans-serif;--ui:'Archivo',sans-serif;--num-w:800;--rad:1.4cqw;--rad-btn:.9cqw;--rad-chip:.9cqw;--dot-r:.4cqw;
+  --teamA:#F0BF48;--teamB:#7FB2FF;--chip:rgba(10,14,12,.82);--slot:rgba(255,255,255,.4);--grain:.4}
+.th-tour .stage{--rad:8px;--rad-btn:6px;--rad-chip:6px}
+.th-obs{--room:radial-gradient(1px 1px at 20% 8%,#fff8,transparent),radial-gradient(1px 1px at 78% 5%,#fff6,transparent),radial-gradient(1px 1px at 88% 96%,#fff5,transparent),radial-gradient(1px 1px at 8% 92%,#fff6,transparent),#050913;
+  --felt:radial-gradient(60% 46% at 50% 47%,#1E3266,#12204A 50%,#0A1430 80%,#070E22 100%);
+  --rail:0 0 0 .3cqw #D2B068,0 0 0 3.6cqw #0A1026,0 0 0 3.9cqw rgba(210,176,104,.7),0 0 0 4.4cqw #050913,0 2cqw 8cqw 6cqw rgba(0,0,0,.75);
+  --hud-bg:rgba(9,16,38,.92);--hud-line:rgba(214,182,110,.7);--hud-fg:#EEE4C8;--hud-dim:#A9A07F;--acc:#E6C677;--acc-fg:#0B1430;
+  --disp:'Marcellus',serif;--ui:'Manrope',sans-serif;--num-w:400;--rad:999px;--rad-btn:999px;--rad-chip:999px;--dot-r:50%;
+  --teamA:#E6C677;--teamB:#9DB7FF;--chip:rgba(6,11,28,.8);--slot:rgba(230,198,119,.45);--grain:.2}
+.th-obs .stage,.th-tour .stage,.th-deco .stage{}
+.th-obs .stage .panel{border-radius:22px}
+.th-obs .stage .chip{border-radius:999px}
+.th-deco .stage{--rad:0;--rad-btn:0;--rad-chip:0}
+.felt-tool{position:absolute;left:-14cqw;right:-14cqw;top:15cqw;height:137cqw;border-radius:50%/24%;z-index:0;pointer-events:none}
+.th-heir .felt-tool{box-shadow:inset 0 0 0 3cqw transparent;}
+.th-heir .felt-tool::before,.th-heir .felt-tool::after{content:"";position:absolute;border-radius:50%/24%;border:.3cqw solid rgba(201,164,92,.7)}
+.th-heir .felt-tool::before{inset:2.4cqw}
+.th-heir .felt-tool::after{inset:3.4cqw;border-width:.15cqw}
+.th-tour .felt-tool::before{content:"";position:absolute;inset:-2.4cqw;border-radius:50%/24.5%;border:.3cqw dashed rgba(255,255,255,.22)}
+
+/* parity mode: #parity renders only the Velvet phone at 1080 x 2340 for pixel comparison with the Unity build */
+html.parity body>*:not(#parityroot):not(svg){display:none!important}
+html.parity body{margin:0;padding:0;background:#000}
+html.parity body::before{display:none}
+html.parity #parityroot{width:1080px;height:2340px}
+html.parity .phone{padding:0;border-radius:0;width:1080px;box-shadow:none}
+html.parity .screen{border-radius:0;width:1080px;height:2340px;aspect-ratio:auto}
+html.parity .notch,html.parity .sbar-t,html.parity .homeind{display:none}
+html.parity .you .av{animation:none;box-shadow:0 0 0 .55cqw var(--tc),0 0 0 .6cqw color-mix(in srgb,var(--tc) 60%,transparent)}
+
+html.export body>*:not(#exportroot):not(svg){display:none!important}
+html.export,html.export body{margin:0;padding:0;background:transparent!important}
+html.export body::before{display:none}
+html.export #exportroot{display:grid;grid-template-columns:repeat(8,500px);grid-auto-rows:700px}
+html.export #exportroot svg{width:500px;height:700px;display:block}
+
+/* system & verdict */
+.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:8px}
+@media (max-width:900px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.layer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.layer i{font:800 12px var(--head);color:var(--brass);font-style:normal;letter-spacing:.08em}
+.layer b{font:600 16px var(--head)}
+.layer span{font-size:13.5px;color:var(--dim)}
+.readrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.readrow:last-child{border-bottom:0}
+.readrow .lab b{display:block;font:600 16px var(--head)}
+.readrow .lab span{font-size:12.5px;color:var(--dim)}
+.handline{display:flex;padding:18px 12px 12px;border-radius:14px;overflow-x:auto;background:var(--felt)}
+.handline .cw{flex:0 0 78px;width:78px}
+.handline .cw+.cw{margin-left:-46px}
+@media (max-width:620px){.readrow{grid-template-columns:minmax(0,1fr)}}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+.cmp th,.cmp td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.cmp td:first-child{font:600 16px var(--head);white-space:nowrap}
+.meter{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}
+.meter i{width:14px;height:6px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--brass)}
+.verdict-box{background:linear-gradient(135deg,#2A2116,#1B1712);border:1px solid #4A3C27;border-radius:18px;padding:28px;display:grid;gap:14px}
+.verdict-box p{max-width:72ch}
+footer{padding-block:32px 56px;color:var(--dim);font-size:13px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="s-H" viewBox="0 0 100 100"><path d="M50 91C47 86 38 78 26 67C12 54 4 44 4 30C4 16 14 6 27 6C37 6 45 12 50 21C55 12 63 6 73 6C86 6 96 16 96 30C96 44 88 54 74 67C62 78 53 86 50 91Z"/></symbol>
+    <symbol id="s-D" viewBox="0 0 100 100"><path d="M50 3C58 20 71 37 88 50C71 63 58 80 50 97C42 80 29 63 12 50C29 37 42 20 50 3Z"/></symbol>
+    <symbol id="s-S" viewBox="0 0 100 100"><path d="M50 4C56 16 68 27 80 38C90 47 96 55 96 65C96 77 87 85 76 85C67 85 60 81 55 74C56 84 60 90 68 96L32 96C40 90 44 84 45 74C40 81 33 85 24 85C13 85 4 77 4 65C4 55 10 47 20 38C32 27 44 16 50 4Z"/></symbol>
+    <symbol id="s-C" viewBox="0 0 100 100"><circle cx="50" cy="27" r="20"/><circle cx="26" cy="57" r="20"/><circle cx="74" cy="57" r="20"/><circle cx="50" cy="52" r="13"/><path d="M45 55C45 75 40 87 31 96L69 96C60 87 55 75 55 55Z"/></symbol>
+    <linearGradient id="g-deco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCF6E8"/><stop offset="1" stop-color="#F0E2C3"/></linearGradient>
+    <linearGradient id="g-heir" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FBF6EA"/><stop offset="1" stop-color="#EFE4CC"/></linearGradient>
+    <linearGradient id="g-tour" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFD"/><stop offset="1" stop-color="#F3F5EF"/></linearGradient>
+    <linearGradient id="g-obs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9F3E5"/><stop offset="1" stop-color="#EDE3CB"/></linearGradient>
+    <pattern id="p-grid" width="10" height="10" patternUnits="userSpaceOnUse" x="60" y="24"><path d="M10 0H0V10" fill="none" stroke="#E0E7DE" stroke-width=".8"/></pattern>
+    <pattern id="h-r" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="#A3242B" stroke-opacity=".2" stroke-width="1.3"/></pattern>
+    <pattern id="h-b" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="#15201A" stroke-opacity=".17" stroke-width="1.3"/></pattern>
+    <clipPath id="cp-in"><rect x="22" y="22" width="206" height="306" rx="6"/></clipPath>
+    <clipPath id="cp-portal"><path d="M68 284V152H80V134H94V118Q125 82 156 118V134H170V152H182V284Z"/></clipPath>
+  </defs>
+</svg>
+
+<header class="wrap hero">
+  <p class="eyebrow">28 · Visual redesign · four directions</p>
+  <h1>Four tables for <span>28</span></h1>
+  <p class="lede">A full rethink of the cards, the table and the in-game layout. Each direction grows out of one of the four card backs already in the game, so the back, the face and the table belong to the same world. Every card on this page is drawn live by one shared card component with four skins.</p>
+</header>
+
+<div class="wrap overview" id="overview"></div>
+
+<section class="wrap rule">
+  <div class="diag">
+    <div>
+      <p class="eyebrow">Where the current build falls short</p>
+      <ol>
+        <li><i>01</i><div><b>The cards are placeholders.</b><span>A letter and a small suit on a white rectangle. No frame, no stock, no craft, and nothing tells you which four cards are worth points.</span></div></li>
+        <li><i>02</i><div><b>There is no table.</b><span>A gradient and a ring. Cards float in space instead of landing on a surface, so nothing feels physical.</span></div></li>
+        <li><i>03</i><div><b>"28" is decoration.</b><span>The number sits inside a circle and does no work. It is the name of the game and the total points in the deck; it should be the score instrument.</span></div></li>
+        <li><i>04</i><div><b>Flat hierarchy.</b><span>Chips, score bar, seats and the hand all compete. Your hand and the trick should win; everything else should recede.</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <p class="eyebrow">Rules every direction follows</p>
+      <ul>
+        <li><i>A</i><div><b>One card component, four skins.</b><span>Same anatomy and hit areas; only stock, frame, type and court art change.</span></div></li>
+        <li><i>B</i><div><b>Points live on the card.</b><span>J, 9, A and 10 carry 3, 2, 1 and 1 point marks under the corner suit. Unique to 28, and it teaches new players without a tutorial.</span></div></li>
+        <li><i>C</i><div><b>The number 28 becomes the score track.</b><span>28 rays, 28 peg holes, 28 segments or 28 moons: one per point in the deck, with the bid marked.</span></div></li>
+        <li><i>D</i><div><b>The hidden trump is a real card.</b><span>It lies face down beside the bidder, which is why each direction keeps its card back.</span></div></li>
+        <li><i>E</i><div><b>Index first.</b><span>In a fanned hand only the left third of a card shows, so the corner index is the largest type on the card.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="tabbar"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div></div>
+<main class="wrap" id="detail"></main>
+
+<section class="wrap rule" id="readability">
+  <div class="blk">
+    <header><p class="eyebrow">Readability check</p><h2>The hand at real size</h2>
+      <p class="muted">Each row is a full 28 hand drawn about as large as it appears on a 6.1-inch phone, overlapped the way the fan overlaps. Only the corner index is visible, and it has to carry rank, suit and points alone.</p></header>
+    <div id="readrows"></div>
+  </div>
+</section>
+
+<section class="wrap rule">
+  <div class="blk">
+    <header><p class="eyebrow">The shared card component</p><h2>Five layers, four skins</h2>
+      <p class="muted">Build the card once in Unity as a prefab with these layers. A direction swaps sprites, colours and fonts; the layout data (pip positions, index box, hit area) never changes, so the bots, animations and hand fan work the same in every skin.</p></header>
+    <div class="layers">
+      <div class="layer"><i>LAYER 1</i><b>Stock</b><span>9-slice face sprite: paper colour, gradient and edge line. 5:7 ratio, corner radius 7% of width.</span></div>
+      <div class="layer"><i>LAYER 2</i><b>Frame</b><span>One sprite per skin for borders, corner ornaments and background pattern. Shared by all 32 cards.</span></div>
+      <div class="layer"><i>LAYER 3</i><b>Index</b><span>TextMeshPro rank + suit sprite + point marks, top left and rotated bottom right. Never below 14 dp tall on screen.</span></div>
+      <div class="layer"><i>LAYER 4</i><b>Centre</b><span>Pips from a shared layout table (7 to 10), one ace emblem, three court emblems. Tinted by suit colour.</span></div>
+      <div class="layer"><i>LAYER 5</i><b>State</b><span>Playable lift and glow, dimmed when not legal, winner glow in the trick, face-down flip to the skin's back.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rule">
+  <div class="split">
+    <div class="blk">
+      <header><p class="eyebrow">Across game states</p><h3>Same slots, every round</h3></header>
+      <ul class="bul">
+        <li><b>Bidding:</b> the bid sheet rises from the bottom in the skin's panel style; the table dims to 60% and the first four cards stay readable behind it.</li>
+        <li><b>Hidden trump:</b> the chosen card lies face down at the bidder's seat; the top-bar chip shows a tiny card back.</li>
+        <li><b>Ask for trump:</b> the face-down card flips in place, then the chip turns into the trump suit and names who asked.</li>
+        <li><b>Trick won:</b> the winning card gets the accent glow, the four cards slide to the winner and the score track advances.</li>
+        <li><b>Round result:</b> the track freezes at the final count; the result panel shows points against the bid and the game-point tally.</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <header><p class="eyebrow">Across screens</p><h3>Anchored to the table</h3></header>
+      <ul class="bul">
+        <li><b>Designed at 1080 × 2340</b> (19.5:9). Seats and the trick anchor to the felt oval, not to the screen edges.</li>
+        <li><b>Taller phones (20:9 and up)</b> add felt between the North seat and the trick; nothing else moves.</li>
+        <li><b>16:9 phones</b> shrink the score track radius by 10% and lift the hand fan so it never covers the trick.</li>
+        <li><b>Small phones (360 dp wide)</b> overlap the fan more instead of shrinking cards, so the index stays the same size.</li>
+        <li><b>Tablets</b> cap the table at 1.3× phone width and fill the sides with the room material.</li>
+        <li><b>Accessibility:</b> four-colour suits as a setting in every skin, points as numbers on long press, and the score track fills without the sweep when reduced motion is on.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rule" id="verdict">
+  <div class="blk">
+    <header><p class="eyebrow">Recommendation</p><h2>Ship one identity, sell the rest as tables</h2></header>
+    <div class="tbl-scroll"><table class="cmp">
+      <thead><tr><th>Direction</th><th>Feel</th><th>Readability</th><th>Art cost</th><th>Best role</th></tr></thead>
+      <tbody id="cmpbody"></tbody>
+    </table></div>
+    <div class="verdict-box">
+      <p class="eyebrow">My pick</p>
+      <h3>Make Velvet Room the face of 28</h3>
+      <p>It is the most distinctive of the four, it photographs well for store screenshots, and its geometry stays crisp at small sizes where ornament turns to mush. The 28-ray sunburst gives the game a signature image that belongs to no other card game.</p>
+      <p>Ship <b>Tournament</b> alongside it as the "Classic" table: the clearest option for competitive and older players, and the source of the four-colour suit setting. Keep <b>Heirloom</b> and <b>Observatory</b> as unlockable tables. Because all four share the card component, layout grid and top-bar slots, each extra table is a set of tokens and sprites, not a new screen.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">Cards, tables and controls on this page are drawn in code from the same data, using the card backs and avatars already in the project. Fonts are from Google Fonts and are free for commercial use in a game build.</footer>
+
+<script src="img.js"></script>
+<script>
+(function(){
+/* turn the embedded images into short blob: URLs so each phone does not repeat the full data */
+try{for(const k in IMG){const [h,b]=IMG[k].split(',');const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);IMG[k]=URL.createObjectURL(new Blob([u],{type:h.slice(5,h.indexOf(';'))}));}}catch(e){}
+const NAME={S:'Spades',H:'Hearts',C:'Clubs',D:'Diamonds'};
+const SYM={S:'♠',H:'♥',C:'♣',D:'♦'};
+const PTS={J:3,'9':2,A:1,'10':1};
+const ORDER=['J','9','A','10','K','Q','8','7'];
+const COURT={J:'Jack',Q:'Queen',K:'King'};
+const RNAME={J:'Jack',Q:'Queen',K:'King',A:'Ace','10':'Ten','9':'Nine','8':'Eight','7':'Seven'};
+const red=s=>s==='H'||s==='D';
+const n2=v=>Math.round(v*100)/100;
+const rad=d=>d*Math.PI/180;
+const use=(s,x,y,sz,fill,flip)=>`<use href="#s-${s}" x="${n2(x-sz/2)}" y="${n2(y-sz/2)}" width="${sz}" height="${sz}" fill="${fill}"${flip?` transform="rotate(180 ${x} ${y})"`:''}/>`;
+function star(cx,cy,r,ri,rot){rot=rot||0;const p=[];for(let i=0;i<8;i++){const a=rad(-90+rot+i*45),rr=i%2?ri:r;p.push(n2(cx+rr*Math.cos(a))+','+n2(cy+rr*Math.sin(a)));}return p.join(' ');}
+function chamfer(i,c,col,w){const a=250-i,b=350-i;return `<path d="M${i+c} ${i}H${a-c}L${a} ${i+c}V${b-c}L${a-c} ${b}H${i+c}L${i} ${b-c}V${i+c}Z" fill="none" stroke="${col}" stroke-width="${w}"/>`;}
+function pipLayout(r,ox){const L=125-ox,R=125+ox,C=125;return({
+ '7':[[L,88],[R,88],[C,131],[L,175],[R,175],[L,262,1],[R,262,1]],
+ '8':[[L,88],[R,88],[C,131],[L,175],[R,175],[C,219,1],[L,262,1],[R,262,1]],
+ '9':[[L,88],[R,88],[L,146],[R,146],[C,175],[L,204,1],[R,204,1],[L,262,1],[R,262,1]],
+ '10':[[L,88],[R,88],[C,117],[L,146],[R,146],[L,204,1],[R,204,1],[C,233,1],[L,262,1],[R,262,1]]})[r];}
+
+/* ---------------- skins ---------------- */
+const TH={};
+const DG='#B48C3F';
+function decoFan(){const cx=226,cy=24;let h=`<path d="M${cx} ${cy+6}A6 6 0 0 1 ${cx-6} ${cy}L${cx} ${cy}Z" fill="${DG}"/>`;
+ for(const r of [12,19])h+=`<path d="M${cx} ${cy+r}A${r} ${r} 0 0 1 ${cx-r} ${cy}" fill="none" stroke="${DG}" stroke-width=".9"/>`;
+ for(const a of [105,120,135,150,165]){const c=Math.cos(rad(a)),s=Math.sin(rad(a));h+=`<line x1="${n2(cx+8*c)}" y1="${n2(cy+8*s)}" x2="${n2(cx+19*c)}" y2="${n2(cy+19*s)}" stroke="${DG}" stroke-width=".8"/>`;}
+ return h;}
+TH.deco={key:'deco',hash:'velvet-room',name:'Velvet Room',from:'Art Deco back',back:'back_artdeco',dot:'#8A1E2E',
+ edge:'#CDB273',ox:40,ps:38,col:s=>red(s)?'#9A1C2C':'#1B1920',
+ idx:{x:34,y:60,size:44,font:'Josefin Sans',w:700,sy:80,ss:24,py:100,tl:42},
+ frame(){return chamfer(11,12,DG,1.6)+chamfer(16,9,DG,.7)+decoFan()+`<g transform="rotate(180 125 175)">${decoFan()}</g>`;},
+ pts(n,x,y){let h='';for(let i=0;i<n;i++){const yy=y+i*11;h+=`<rect x="${x-3.6}" y="${yy-3.6}" width="7.2" height="7.2" transform="rotate(45 ${x} ${yy})" fill="${DG}"/>`;}return h;},
+ ace(s,c){let h='<g clip-path="url(#cp-in)">';for(let i=0;i<24;i++){const a=rad(i*15);h+=`<line x1="125" y1="175" x2="${n2(125+150*Math.cos(a))}" y2="${n2(175+150*Math.sin(a))}" stroke="${DG}" stroke-opacity=".42" stroke-width=".7"/>`;}h+='</g>';
+  h+=`<polygon points="125,90 192,175 125,260 58,175" fill="#F7EDD6" stroke="${DG}" stroke-width="1.8"/><polygon points="125,103 181,175 125,247 69,175" fill="none" stroke="${DG}" stroke-width=".7"/>`;
+  h+=`<rect x="121" y="73" width="8" height="8" transform="rotate(45 125 77)" fill="${DG}"/><rect x="121" y="269" width="8" height="8" transform="rotate(45 125 273)" fill="${DG}"/>`;
+  return h+use(s,125,175,60,c);},
+ court(r,s,c){const P='M68 284V152H80V134H94V118Q125 82 156 118V134H170V152H182V284Z';
+  let h=`<path d="${P}" fill="${c}" fill-opacity=".07"/><g clip-path="url(#cp-portal)">`;
+  for(let a=190;a<=350;a+=8){const t=rad(a);h+=`<line x1="125" y1="284" x2="${n2(125+240*Math.cos(t))}" y2="${n2(284+240*Math.sin(t))}" stroke="${DG}" stroke-opacity=".38" stroke-width=".8"/>`;}
+  h+=`</g><path d="${P}" fill="none" stroke="${DG}" stroke-width="1.8"/><path d="${P}" transform="translate(125 210) scale(.9) translate(-125 -210)" fill="none" stroke="${DG}" stroke-width=".8"/>`;
+  h+=`<text x="125" y="229" text-anchor="middle" font-family="Limelight, serif" font-size="98" fill="${c}">${r}</text>`;
+  h+=use(s,125,252,26,c);
+  h+=`<text x="127" y="276" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="4" fill="${DG}">${COURT[r].toUpperCase()}</text>`;
+  return h;},
+ palette:[['Oxblood velvet','#6E1424'],['Lacquer','#140407'],['Brass','#D2AA5E'],['Ivory stock','#F6ECD5'],['Card red','#9A1C2C'],['Ink','#1B1920']],
+ type:{big:'Josefin Sans',bigW:700,disp:'Limelight',note:'Index in Josefin Sans Bold: geometric, wide numerals that stay open at small sizes. Courts, numbers and headings in Limelight.'},
+ line:'A 1920s members’ card room: oxblood velvet, a brass-inlaid rail and black lacquer. Geometry does the decorating, so it stays crisp on a small screen.',
+ why:'Built from the Art Deco back: the same burgundy, the same gold line work, the same lozenge and sunburst.',
+ anat:[['Index','Josefin Sans Bold rank and suit, 18% of card width. Bottom-right copy rotated 180°.'],['Point marks','Gold lozenges under the suit, one per point: three on a Jack, two on a Nine.'],['Frame','Chamfered double rule in gold foil, quarter sunbursts in the two free corners.'],['Court','A stepped deco portal with sunburst rays behind a Limelight monogram and the court name.'],['Stock','Ivory board with a soft top-to-bottom gradient, like coated card under warm light.']],
+ table:[['Material','Oxblood velvet oval with a double brass rail and a black lacquer rim; the room around it falls away to near black.'],['Lighting','One warm pool from above. The trick area is the brightest point on screen, the edges sink into shadow.'],['Centre','28 brass rays fan around the trick, one per point in the deck. They light up as the bidding team takes points, and a brass tick marks their bid. A plaque at the top reads the count.'],['Players','Avatars sit on the rail with a team ring: brass for your side, jade for theirs. The bidder carries a brass bid tag and their face-down trump card.'],['Top bar','Three chamfered lacquer plaques with brass hairlines: bid, trump, and the match tally to 6 as lozenges.']],
+ assets:[['Card stock + frame','9-slice sprite, 512×716','Ivory stock, chamfered gold frame, corner fans'],['Court portal','SVG → sprite','Stepped arch with sunburst; one sprite, tinted per suit'],['Ace lozenge','SVG → sprite','Lozenge with 24 rays and tip ornaments'],['Suit set','4 SVG','Shared shapes, oxblood and ink fills'],['Point mark','SVG','Gold lozenge, stacked 1 to 3'],['Velvet felt','1024 tileable PNG','Plus a radial light overlay sprite'],['Brass rail','9-slice ring','Two brass lines and a lacquer band'],['Sunburst track','Built in code','28 ray sprites: lit, unlit, bid tick'],['HUD plaque','9-slice, chamfered','Lacquer fill, brass hairline'],['Fonts','TMP SDF','Josefin Sans Bold, Limelight'],['Card back','Existing','back_artdeco.png']],
+ cons:['The chamfered plaque shape repeats on every panel (bid sheet, toasts, result) so the HUD reads as one family.','The sunburst is drawn in code from 28 sprites, so its radius adapts to any aspect ratio without new art.','Deep reds lose contrast at low brightness; the rail and the plaques carry brass hairlines so edges survive dim screens.'],
+ cmp:['Glamorous, warm, iconic',4,3,'Default identity, store art']
+};
+
+const HG='#A8823A';
+function fleuron(x,y,rot){return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-17" y="-4.5" width="34" height="9" fill="#F7F0E0"/><path d="M-3.5 0L0-4L3.5 0L0 4Z" fill="${HG}"/><path d="M-6 0C-9-5-16-5-16 0C-16 3-13 4-11 2M6 0C9-5 16-5 16 0C16 3 13 4 11 2" fill="none" stroke="${HG}" stroke-width="1.1"/></g>`;}
+function wreath(){const cx=125,cy=178,R=60;let h='';
+ for(const side of [-1,1]){
+  const P=(phi)=>[cx+side*-R*Math.cos(rad(phi)),cy+R*Math.sin(rad(phi))];
+  const a=P(78),b=P(-68);h+=`<path d="M${n2(a[0])} ${n2(a[1])}A${R} ${R} 0 0 ${side<0?1:0} ${n2(b[0])} ${n2(b[1])}" fill="none" stroke="${HG}" stroke-width="1.3"/>`;
+  for(let phi=70,k=0;phi>=-62;phi-=12,k++){const p=P(phi);const nx=side*-Math.cos(rad(phi)),ny=Math.sin(rad(phi));
+   let ang=Math.atan2(-Math.cos(rad(phi)),-Math.sin(rad(phi)))*180/Math.PI; if(side>0)ang=180-ang;
+   for(const o of [1,-1]){const x=p[0]+o*4.5*nx,y=p[1]+o*4.5*ny;h+=`<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="8.5" ry="3.3" transform="rotate(${n2(ang+o*side*-28)} ${n2(x)} ${n2(y)})" fill="${HG}"/>`;}}
+ }
+ return h+`<circle cx="120" cy="241" r="3" fill="${HG}"/><circle cx="130" cy="241" r="3" fill="${HG}"/>`;}
+const HEMB={
+ K:`<path d="M101 132L97 106L111 118L125 98L139 118L153 106L149 132Z"/><rect x="100" y="132" width="50" height="6" rx="1"/><circle cx="97" cy="104" r="3"/><circle cx="125" cy="96" r="3.4"/><circle cx="153" cy="104" r="3"/>`,
+ Q:`<path d="M103 134C103 120 110 112 118 116C119 106 131 106 132 116C140 112 147 120 147 134Z"/><rect x="102" y="134" width="46" height="5" rx="1"/><circle cx="125" cy="103" r="3.5"/><circle cx="110" cy="112" r="2.2"/><circle cx="140" cy="112" r="2.2"/>`,
+ J:`<path d="M125 94C134 106 134 120 125 132C116 120 116 106 125 94Z"/><path d="M121 130C107 131 99 118 107 107C109 118 114 124 122 126Z"/><path d="M129 130C143 131 151 118 143 107C141 118 136 124 128 126Z"/><rect x="111" y="131" width="28" height="5" rx="1"/>`};
+TH.heir={key:'heir',hash:'heirloom',name:'Heirloom',from:'Scrollwork back',back:'back_scrollwork',dot:'#27412F',
+ edge:'#CDBB92',ox:40,ps:38,col:s=>red(s)?'#A3242B':'#15201A',
+ idx:{x:34,y:61,size:45,font:'Playfair Display',w:900,sy:81,ss:24,py:101,tl:44},
+ frame(){return `<rect x="11" y="11" width="228" height="328" rx="10" fill="none" stroke="${HG}" stroke-width="1.5"/><rect x="16" y="16" width="218" height="318" rx="7" fill="none" stroke="${HG}" stroke-width=".7"/>`+fleuron(125,11,0)+fleuron(125,339,180)+fleuron(11,175,90)+fleuron(239,175,-90);},
+ pts(n,x,y){let h='';for(let i=0;i<n;i++)h+=`<circle cx="${x}" cy="${y+i*10}" r="3.3" fill="${HG}"/>`;return h;},
+ ace(s,c){return wreath()+use(s,125,178,64,c);},
+ court(r,s,c){return `<ellipse cx="125" cy="176" rx="66" ry="98" fill="url(#h-${red(s)?'r':'b'})" stroke="${HG}" stroke-width="1.8"/><ellipse cx="125" cy="176" rx="60" ry="92" fill="none" stroke="${HG}" stroke-width=".7"/><g fill="${HG}">${HEMB[r]}</g>`+
+  `<text x="125" y="226" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="900" font-size="94" fill="${c}">${r}</text>`+use(s,125,252,26,c);},
+ palette:[['Walnut','#4A2D18'],['Desk leather','#18291F'],['Gilt','#C9A45C'],['Parchment','#F6EEDC'],['Vermilion','#A3242B'],['Green-black','#15201A']],
+ type:{big:'Playfair Display',bigW:900,disp:'Playfair Display',dispStyle:'italic',note:'Index in Playfair Display Black: high-contrast engraved serif with sturdy numerals. Court letters in Black Italic. Interface text in Manrope.'},
+ line:'A family games table handed down for generations: walnut, green leather tooled in gold, and cards that look engraved.',
+ why:'Built from the Scrollwork back: green-black ground, gilt line work and classical ornament, used only at the frame so the face stays calm.',
+ anat:[['Index','Playfair Display Black rank and an engraved suit. Bottom-right copy rotated 180°.'],['Point marks','Gilt dots under the suit, one per point.'],['Frame','Double engraved rule with a fleuron at each of the four midpoints, kept clear of the index corners.'],['Court','Oval cartouche with fine hatching, topped by a crown (King), coronet (Queen) or plume (Jack).'],['Stock','Parchment board with a faint diagonal gradient.']],
+ table:[['Material','A walnut table with a green leather inset tooled in two gold lines, like an old writing desk.'],['Lighting','Lamp light from the upper left; the leather catches a soft sheen, the wood stays warm and dark.'],['Centre','A tooled oval with four fleurons marks where tricks land, so the trick has a home instead of floating.'],['Score','A walnut cribbage-style peg rail: 28 holes per team in four groups of seven. Pegs move as points are taken and a brass pin marks the bid.'],['Top bar','Double-ruled leather plaques. The match tally to 6 uses round ivory and red tokens.']],
+ assets:[['Card stock + frame','9-slice sprite, 512×716','Parchment, double rule, fleurons'],['Court cartouche','SVG → sprite','Hatched oval, tinted per suit'],['Court emblems','3 SVG','Crown, coronet, plume in gilt'],['Ace wreath','SVG → sprite','Laurel wreath with bow'],['Suit set','4 SVG','Shared shapes, vermilion and green-black'],['Point mark','SVG','Gilt dot'],['Leather inset','1024 tileable PNG','Plus tooled border 9-slice'],['Walnut rail','Tileable PNG','Wood grain, used for room and peg rail'],['Peg rail','Prefab','Hole and peg sprites, laid out in code'],['Fonts','TMP SDF','Playfair Display Black + Black Italic, Manrope'],['Card back','Existing','back_scrollwork.png']],
+ cons:['Ornament sits only on the frame and the court cartouche; pips and indices stay clean so the hand reads at a glance.','The peg rail is a horizontal strip, so it works on any aspect ratio and doubles as the round-result graphic.','Fine hatching is drawn as a sprite at 2× and kept above 4 px spacing on screen so it never shimmers.'],
+ cmp:['Traditional, warm, heritage',3,4,'Unlockable table, family audience']
+};
+
+const TC={S:'#16181A',H:'#D2283A',C:'#127A4B',D:'#1F5FBF'};
+TH.tour={key:'tour',hash:'tournament',name:'Tournament',from:'Grid back',back:'back_grid',dot:'#1C7049',
+ edge:'#D3D9CF',ox:33,ps:32,col:s=>TC[s],
+ idx:{x:33,y:63,size:52,font:'Archivo',w:800,sy:86,ss:26,py:107,tl:44},
+ frame(){return `<rect x="60" y="24" width="130" height="302" rx="5" fill="url(#p-grid)" stroke="#CCD4C8" stroke-width="1"/>`;},
+ pts(n,x,y){return `<rect x="${x-13}" y="${y-8}" width="26" height="16" rx="8" fill="#1F5C3E"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="11.5" fill="#fff">${n}</text>`;},
+ ace(s,c){return `<circle cx="125" cy="175" r="44" fill="#FDFDFB" stroke="${c}" stroke-width="3"/><circle cx="125" cy="175" r="37" fill="none" stroke="${c}" stroke-opacity=".35" stroke-width=".8"/>`+use(s,125,175,50,c);},
+ court(r,s,c){return `<text x="125" y="232" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="128" fill="${c}">${r}</text><line x1="82" y1="252" x2="168" y2="252" stroke="${c}" stroke-opacity=".35" stroke-width="1"/>`+use(s,125,276,28,c)+`<text x="126" y="308" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="#5D6A63">${COURT[r].toUpperCase()}</text>`;},
+ palette:[['Baize','#1C7049'],['Leather edge','#121513'],['Signal gold','#F0BF48'],['Card white','#FBFBF7'],['Hearts / Diamonds','#D2283A / #1F5FBF'],['Spades / Clubs','#16181A / #127A4B']],
+ type:{big:'Archivo',bigW:800,disp:'Archivo',note:'Archivo ExtraBold everywhere: a grotesque with tall, tight numerals. The index is the largest of the four directions.'},
+ line:'The serious player’s table: green baize, bridge-club order and Swiss typography. Built for speed and clarity first.',
+ why:'Built from the Grid back: dark green, gold hairlines and a strict grid, turned into graph paper on the face.',
+ anat:[['Index','Archivo ExtraBold at 21% of card width, the biggest of the four. Bottom-right copy rotated 180°.'],['Point marks','A green tab with the number, readable even in the fan.'],['Frame','No ornament: a graph-paper panel that every pip snaps to.'],['Court','The letter itself, set huge, with the suit and court name under a hairline.'],['Stock','Bright white board, the cleanest contrast of the four.']],
+ table:[['Material','Classic green baize with a padded black leather edge and a pale stitch line.'],['Lighting','Even and flat, like a club room. No vignette, so nothing is hidden at the edges.'],['Centre','A printed bridge mat: a slot and compass letter for each seat, so you always know who played which card.'],['Score','A 28-segment scoreboard under the top bar. Segments fill in the bidding team’s colour and a gold line marks the bid.'],['Top bar','Flat dark tiles with square-ish corners and tabular numbers.']],
+ assets:[['Card stock + panel','9-slice sprite, 512×716','White stock, graph-paper panel'],['Ace ring','SVG','Double ring, tinted per suit'],['Suit set','4 SVG','Four-colour fills'],['Point tab','SVG','Green pill, number in TMP'],['Baize felt','1024 tileable PNG','Fine cloth noise'],['Leather edge','9-slice ring','With stitch line'],['Bridge mat','SVG → sprite','Cross, slots, compass letters'],['Scoreboard','Built in code','28 segment sprites and bid line'],['Fonts','TMP SDF','Archivo ExtraBold and Bold'],['Card back','Existing','back_grid.png']],
+ cons:['Four-colour suits are the default here, and the same suit colours become the four-colour setting for the other tables.','No ornament means no detail to lose, so this table reads best on the smallest and cheapest phones.','The bridge mat labels make the order of play obvious, which helps new players more than any tutorial.'],
+ cmp:['Precise, modern, competitive',5,2,'Classic table, ranked play, accessibility']
+};
+
+const OG='#B0904C',NAVY='#1A2747';
+const OSTARS=[[70,120,1.4],[182,108,1.6],[160,252,1.3],[88,238,1.5],[196,204,1.2],[58,192,1.3],[142,92,1.2],[110,284,1.4],[184,152,1.1],[66,150,1.2],[200,262,1.2],[52,252,1.1]];
+const OEMB={
+ K:()=>{let h=`<circle cx="125" cy="150" r="14" fill="${OG}"/>`;for(let i=0;i<12;i++){const a=i*30,t=rad(a),l=rad(a-7),r2=rad(a+7);h+=`<polygon points="${n2(125+18*Math.cos(l))},${n2(150+18*Math.sin(l))} ${n2(125+31*Math.cos(t))},${n2(150+31*Math.sin(t))} ${n2(125+18*Math.cos(r2))},${n2(150+18*Math.sin(r2))}" fill="${OG}"/>`;}return h;},
+ Q:()=>`<circle cx="125" cy="150" r="24" fill="${OG}"/><circle cx="134" cy="143" r="21" fill="${NAVY}"/>`,
+ J:()=>`<polygon points="${star(125,150,31,7)}" fill="${OG}"/><polygon points="${star(125,150,18,5,45)}" fill="${OG}"/>`};
+TH.obs={key:'obs',hash:'observatory',name:'Observatory',from:'Night Sky back',back:'back_nightsky',dot:'#1E3266',
+ edge:'#CDB98A',ox:40,ps:38,col:s=>red(s)?'#A3263C':NAVY,
+ idx:{x:34,y:60,size:45,font:'Marcellus',w:400,sy:80,ss:24,py:101,tl:44},
+ frame(){let h=`<circle cx="125" cy="175" r="88" fill="none" stroke="${OG}" stroke-opacity=".4" stroke-width=".8"/><circle cx="125" cy="175" r="66" fill="none" stroke="${OG}" stroke-opacity=".45" stroke-width=".8" stroke-dasharray="1.5 3.5"/>`;
+  for(let a=0;a<360;a+=15){const t=rad(a);h+=`<line x1="${n2(125+84*Math.cos(t))}" y1="${n2(175+84*Math.sin(t))}" x2="${n2(125+88*Math.cos(t))}" y2="${n2(175+88*Math.sin(t))}" stroke="${OG}" stroke-opacity=".45" stroke-width=".7"/>`;}
+  h+=`<polyline points="160,252 196,204 184,152" fill="none" stroke="${OG}" stroke-opacity=".25" stroke-width=".6"/>`;
+  for(const [x,y,r] of OSTARS)h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${OG}" fill-opacity=".55"/>`;
+  return h+`<rect x="11" y="11" width="228" height="328" rx="14" fill="none" stroke="${OG}" stroke-width="1.4"/><rect x="15.5" y="15.5" width="219" height="319" rx="11" fill="none" stroke="${OG}" stroke-width=".6"/>`;},
+ pts(n,x,y){let h='';for(let i=0;i<n;i++)h+=`<polygon points="${star(x,y+i*12,5.6,1.7)}" fill="${OG}"/>`;return h;},
+ ace(s,c){let h=`<circle cx="125" cy="175" r="58" fill="none" stroke="${OG}" stroke-width="1.2"/><circle cx="125" cy="175" r="44" fill="#F4EDDC"/>`;
+  const t=rad(-50);h+=`<circle cx="${n2(125+58*Math.cos(t))}" cy="${n2(175+58*Math.sin(t))}" r="3.6" fill="${OG}"/>`;
+  for(const [x,y] of [[125,103],[197,175],[125,247],[53,175]])h+=`<polygon points="${star(x,y,7,2)}" fill="${OG}"/>`;
+  return h+use(s,125,175,60,c);},
+ court(r,s,c){return `<circle cx="125" cy="150" r="56" fill="${NAVY}" stroke="${OG}" stroke-width="2.2"/><circle cx="125" cy="150" r="50" fill="none" stroke="${OG}" stroke-width=".7"/>`+OEMB[r]()+
+  `<text x="127" y="238" text-anchor="middle" font-family="Marcellus, serif" font-size="16" letter-spacing="5" fill="${c}">${COURT[r].toUpperCase()}</text>`+
+  `<polygon points="${star(74,233,5,1.5)}" fill="${OG}"/><polygon points="${star(176,233,5,1.5)}" fill="${OG}"/>`+use(s,125,264,30,c);},
+ palette:[['Midnight felt','#12204A'],['Deep space','#060B18'],['Brass','#E6C677'],['Cream stock','#F6EFDF'],['Rose red','#A3263C'],['Navy ink','#1A2747']],
+ type:{big:'Marcellus',bigW:400,disp:'Marcellus',note:'Marcellus for the index and headings: a flared, engraved-looking serif inspired by classical inscriptions. Interface text in Manrope.'},
+ line:'A reading room after dark: midnight felt, brass instruments and star charts. Calm, cool and quietly luxurious.',
+ why:'Built from the Night Sky back: navy ground, brass stars, the crescent and the concentric rings.',
+ anat:[['Index','Marcellus rank and suit. Navy replaces black as the dark suit colour. Bottom-right copy rotated 180°.'],['Point marks','Small brass stars under the suit, one per point.'],['Frame','Rounded double rule over a faint star chart: two rings, degree ticks and scattered stars.'],['Court','A brass-ringed navy medallion: a sun for the King, a crescent for the Queen, an eight-point star for the Jack.'],['Stock','Cream board, warmer than white so it glows against the navy felt.']],
+ table:[['Material','Midnight felt engraved with an astrolabe: rings, degree ticks and four guide stars.'],['Lighting','Cool and low, with the trick lit like a reading lamp in a dark room.'],['Centre','28 moons ring the trick, one per point in the deck (a lunar month is about 28 days). They fill as the bidding team takes points; the bid moon wears a ring.'],['Players','Avatars on a thin brass rail; your team in brass, theirs in silver-blue.'],['Top bar','Pill-shaped glass plaques with brass edges and round tally dots.']],
+ assets:[['Card stock + chart','9-slice sprite, 512×716','Cream stock, star chart, rounded rule'],['Court medallion','SVG → sprite','Navy disc and brass rings'],['Court emblems','3 SVG','Sun, crescent, eight-point star'],['Ace orbit','SVG','Ring, orbiting star, four guide stars'],['Suit set','4 SVG','Shared shapes, rose and navy'],['Point mark','SVG','Four-point brass star'],['Midnight felt','1024 tileable PNG','With a radial light overlay'],['Astrolabe inlay','SVG → sprite','Rings and ticks at 30% opacity'],['Moon track','Built in code','28 moon sprites: empty, full, bid ring'],['Fonts','TMP SDF','Marcellus, Manrope'],['Card back','Existing','back_nightsky.png']],
+ cons:['Navy suits on cream keep a 10:1 contrast ratio while feeling softer than black in a dark room.','The moon ring is generated in code, so it scales with the table and animates point by point when a trick lands.','A low-light look suits night play; the star chart on the face stays under 45% opacity so pips always lead.'],
+ cmp:['Calm, atmospheric, distinctive',4,3,'Unlockable table, night or seasonal theme']
+};
+const KEYS=['deco','heir','tour','obs'];
+
+/* ---------------- card ---------------- */
+function card(k,rank,s){const t=TH[k],c=t.col(s),i=t.idx,ten=rank==='10';
+ let idx=`<text x="${i.x}" y="${i.y}" text-anchor="middle" font-family="${i.font}, serif" font-weight="${i.w}" font-size="${ten?n2(i.size*.86):i.size}" fill="${c}"${ten?` textLength="${i.tl}" lengthAdjust="spacingAndGlyphs"`:''}>${rank}</text>`+use(s,i.x,i.sy,i.ss,c);
+ if(PTS[rank])idx+=t.pts(PTS[rank],i.x,i.py);
+ const body=COURT[rank]?t.court(rank,s,c):rank==='A'?t.ace(s,c):pipLayout(rank,t.ox).map(p=>use(s,p[0],p[1],t.ps,c,p[2])).join('');
+ return `<svg viewBox="0 0 250 350" role="img" aria-label="${RNAME[rank]} of ${NAME[s]}"><rect x="1.5" y="1.5" width="247" height="347" rx="17" fill="url(#g-${k})" stroke="${t.edge}" stroke-width="1.5"/>${t.frame()}${body}${idx}<g transform="rotate(180 125 175)">${idx}</g></svg>`;}
+const cw=(k,r,s)=>`<div class="cw">${card(k,r,s)}</div>`;
+
+/* ---------------- table centre art (viewBox in cqw) ---------------- */
+const CX=50,CY=97;
+function centreArt(k){let h=`<svg class="cart" viewBox="0 0 100 216.67" preserveAspectRatio="none" aria-hidden="true">`;
+ const won=11,bid=20;
+ if(k==='deco'){
+  h+=`<polygon points="50,49 92,97 50,145 8,97" fill="none" stroke="#E2B65A" stroke-opacity=".12" stroke-width=".25"/>`;
+  h+=`<circle cx="${CX}" cy="${CY}" r="27.5" fill="none" stroke="#E2B65A" stroke-opacity=".3" stroke-width=".18"/><circle cx="${CX}" cy="${CY}" r="40" fill="none" stroke="#E2B65A" stroke-opacity=".3" stroke-width=".18"/>`;
+  for(let i=0;i<28;i++){const a=-90+(i+.5)*360/28,ai=rad(a);const p=(r,d)=>{const t=rad(a+d);return n2(CX+r*Math.cos(t))+','+n2(CY+r*Math.sin(t));};
+   h+=`<polygon points="${p(29,-1.7)} ${p(38.6,-3.9)} ${p(38.6,3.9)} ${p(29,1.7)}" fill="#E2B65A" fill-opacity="${i<won?.95:.15}"/>`;
+   if(i===bid-1)h+=`<line x1="${n2(CX+40.5*Math.cos(ai))}" y1="${n2(CY+40.5*Math.sin(ai))}" x2="${n2(CX+44*Math.cos(ai))}" y2="${n2(CY+44*Math.sin(ai))}" stroke="#F6DA92" stroke-width=".8"/><rect x="${n2(CX+45.5*Math.cos(ai)-1)}" y="${n2(CY+45.5*Math.sin(ai)-1)}" width="2" height="2" transform="rotate(45 ${n2(CX+45.5*Math.cos(ai))} ${n2(CY+45.5*Math.sin(ai))})" fill="#F6DA92"/>`;}
+ }
+ if(k==='obs'){
+  h+=`<circle cx="${CX}" cy="${CY}" r="25" fill="none" stroke="#E6C677" stroke-opacity=".3" stroke-width=".18" stroke-dasharray=".6 1.2"/><circle cx="${CX}" cy="${CY}" r="41" fill="none" stroke="#E6C677" stroke-opacity=".35" stroke-width=".18"/><circle cx="${CX}" cy="${CY}" r="43.5" fill="none" stroke="#E6C677" stroke-opacity=".2" stroke-width=".12"/>`;
+  for(let a=0;a<360;a+=6){const t=rad(a),l=a%30===0?2.2:1;h+=`<line x1="${n2(CX+41*Math.cos(t))}" y1="${n2(CY+41*Math.sin(t))}" x2="${n2(CX+(41+l)*Math.cos(t))}" y2="${n2(CY+(41+l)*Math.sin(t))}" stroke="#E6C677" stroke-opacity=".35" stroke-width=".14"/>`;}
+  for(let i=0;i<28;i++){const t=rad(-90+(i+.5)*360/28),x=n2(CX+33*Math.cos(t)),y=n2(CY+33*Math.sin(t));
+   if(i<won)h+=`<circle cx="${x}" cy="${y}" r="1.45" fill="#E6C677"/>`;else h+=`<circle cx="${x}" cy="${y}" r="1.35" fill="#0B1534" stroke="#E6C677" stroke-opacity=".5" stroke-width=".2"/><path d="M${x} ${n2(y-1.35)}A1.35 1.35 0 0 1 ${x} ${n2(+y+1.35)}A.7 1.35 0 0 0 ${x} ${n2(y-1.35)}Z" fill="#E6C677" fill-opacity=".22"/>`;
+   if(i===bid-1)h+=`<circle cx="${x}" cy="${y}" r="2.5" fill="none" stroke="#F3DDA0" stroke-width=".35"/>`;}
+  for(const [x,y] of [[82,65],[82,129],[18,65],[18,129]])h+=`<polygon points="${star(x,y,2,.5)}" fill="#E6C677" fill-opacity=".7"/>`;
+ }
+ if(k==='heir'){
+  h+=`<ellipse cx="${CX}" cy="${CY}" rx="36" ry="40" fill="none" stroke="#C9A45C" stroke-opacity=".6" stroke-width=".3"/><ellipse cx="${CX}" cy="${CY}" rx="34.4" ry="38.4" fill="none" stroke="#C9A45C" stroke-opacity=".5" stroke-width=".12"/>`;
+  for(const [x,y] of [[CX,CY-40],[CX,CY+40],[CX-36,CY],[CX+36,CY]])h+=`<rect x="${x-1.3}" y="${y-1.3}" width="2.6" height="2.6" transform="rotate(45 ${x} ${y})" fill="#C9A45C" fill-opacity=".8"/>`;
+ }
+ if(k==='tour'){
+  const sl=(x,y,l,lx,ly)=>`<rect x="${x-9}" y="${y-12.6}" width="18" height="25.2" rx="1.4" fill="rgba(0,0,0,.08)" stroke="#fff" stroke-opacity=".22" stroke-width=".2"/><text x="${lx}" y="${ly}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="3" fill="#fff" fill-opacity=".38">${l}</text>`;
+  h+=`<line x1="${CX}" y1="56" x2="${CX}" y2="138" stroke="#fff" stroke-opacity=".12" stroke-width=".18"/><line x1="12" y1="${CY}" x2="88" y2="${CY}" stroke="#fff" stroke-opacity=".12" stroke-width=".18"/><circle cx="${CX}" cy="${CY}" r="5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width=".18"/>`;
+  h+=sl(50,80,'N',50,64.5)+sl(31,97,'W',18.5,98)+sl(69,97,'E',81.5,98)+sl(50,114,'S',50,131.5);
+ }
+ return h+'</svg>';}
+
+/* ---------------- phone ---------------- */
+const dots=(n,c)=>{let h=`<span class="dots" style="--c:${c}">`;for(let i=0;i<6;i++)h+=`<i class="${i<n?'on':''}"></i>`;return h+'</span>';};
+function phone(k,big){const t=TH[k],back=IMG[t.back];
+ let h=`<div class="phone th-${k}"><div class="screen"><div class="felt"></div><div class="felt-tool"></div>${centreArt(k)}`;
+ h+=`<div class="notch"></div><div class="sbar-t"><span>9:41</span><span>5G</span></div><div class="homeind"></div>`;
+ h+=`<div class="hud"><div class="hbtn" aria-label="Menu"><i></i><i></i><i></i></div>
+  <div class="plq bidp"><div><small>Bid</small><small>Lena</small></div><b>20</b></div>
+  <div class="plq trp"><img src="${back}" alt=""><div><small>Trump</small><em>Hidden</em></div></div>
+  <div class="plq tally"><div><small>N–S</small>${dots(2,'var(--teamA)')}</div><div><small>E–W</small>${dots(3,'var(--teamB)')}</div></div></div>`;
+ if(k==='tour'){let s='';for(let i=0;i<28;i++)s+=`<i class="${i<11?'on':''}${i===19?' tg':''}"></i>`;
+  h+=`<div class="sbar"><span><em>E–W</em> 11</span><div class="segs">${s}<b style="left:calc(${20/28*100}% - .45cqw)"></b></div><span><em>bid</em> 20</span></div>`;}
+ if(k==='heir'){const row=(lab,n,col,pin)=>{let g='';for(let gI=0;gI<4;gI++){g+='<span class="grp">';for(let j=0;j<7;j++){const i=gI*7+j;g+=`<i class="${i===n-1?'peg':''}${pin&&i===19?' pin':''}" style="--c:${col}"></i>`;}g+='</span>';}return `<div class="prow"><small>${lab}</small><span class="holes">${g}</span><b>${n}</b></div>`;};
+  h+=`<div class="pegrail">${row('E–W',11,'var(--teamB)',1)}${row('N–S',6,'var(--teamA)',0)}</div>`;}
+ if(k==='deco'||k==='obs')h+=`<div class="ptchip" style="left:50cqw;top:57cqw">E–W <b>11</b> of 20</div>`;
+ const fan=(rot)=>`<div class="fanb" style="left:${rot}cqw">`+[-14,0,14].map((r,i)=>`<img src="${back}" alt="" style="transform:translate(${i*1.2}cqw,0) rotate(${r}deg)">`).join('')+'</div>';
+ const seat=(nm,av,team,x,y,extra,fx)=>`<div class="seat" style="left:${x}cqw;top:${y}cqw;--tc:var(--team${team})"><div class="avw">${fan(fx)}<div class="av"><img src="${IMG[av]}" alt=""></div></div><span class="nm">${nm}</span>${extra||''}</div>`;
+ h+=seat('Asha','av04','A',50,35,'',9);
+ h+=seat('Marco','av03','B',9.5,93,'',8);
+ h+=seat('Lena','av05','B',90.5,93,'<span class="bidtag">Bid 20</span>',-3);
+ const R=k==='tour'?[0,0,0]:[-6,4,-3];
+ const tc=(r,s,x,y,rot,cls)=>`<div class="tc ${cls||''}" style="left:${x}cqw;top:${y}cqw;--r:${rot}deg">${card(k,r,s)}</div>`;
+ h+=tc('K','S',50,80,R[1])+tc('10','S',31,97,R[0])+tc('9','S',69,97,R[2],'win');
+ h+=`<div class="slot" style="left:50cqw;top:114cqw"><span>Your<br>card</span></div>`;
+ h+=`<div class="tcard" style="left:83cqw;top:117cqw"><img src="${back}" alt="Lena's face-down trump card"></div><span class="tlabel" style="left:83cqw;top:126.5cqw">Trump</span>`;
+ h+=`<div class="you" style="top:143cqw;--tc:var(--teamA)"><div class="av sm"><img src="${IMG.av01}" alt=""></div><div><b>Your turn</b><span>Follow spades · J♠ takes it</span></div></div>`;
+ const hand=[['J','S',1],['7','S',1],['A','H'],['Q','H'],['8','C'],['9','D']];
+ hand.forEach(([r,s,l],i)=>{const o=i-2.5,x=n2(50+o*12.6),y=n2(184+o*o*.75-(l?5:0));h+=`<div class="hc ${l?'legal':'dim'}" style="left:${x}cqw;top:${y}cqw;transform:translate(-50%,-50%) rotate(${n2(o*5)}deg)">${card(k,r,s)}</div>`;});
+ return h+'</div></div>';}
+
+/* ---------------- states ---------------- */
+function states(k){const t=TH[k],back=IMG[t.back];const hc=t.col('H');
+ return `<div class="states">
+ <figure class="st"><div class="stage"><div class="plq panel"><small>Your bid · min 14</small><div class="stepper"><span class="rb">−</span><b>20</b><span class="rb">+</span></div><div class="brow"><span class="btn ghost">Pass</span><span class="btn">Bid 20</span></div></div></div><figcaption><b>Bidding</b>The sheet rises over a dimmed table, in the same plaque style as the top bar.</figcaption></figure>
+ <figure class="st"><div class="stage col"><div class="plq chip"><img src="${back}" alt=""><span><small>Trump</small>Hidden</span></div><div class="plq chip"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-H" fill="${k==='deco'||k==='obs'?'#E07A84':hc}"/></svg><span><small>Trump</small>Hearts · asked by Marco</span></div></div><figcaption><b>Hidden, then revealed</b>The chip flips when a player asks for trump; the card on the table flips with it.</figcaption></figure>
+ <figure class="st"><div class="stage"><div class="plq panel toast"><span>Lena takes the trick</span><b>+3</b></div></div><figcaption><b>Trick won</b>Cards slide to the winner while the score track advances three steps.</figcaption></figure>
+ <figure class="st"><div class="stage"><div class="plq panel result"><small>Round 6</small><b>East–West made it</b><span class="big">23 <i>of</i> 20</span><span>+1 game point</span><div class="hud" style="position:static;height:auto"><div class="tally" style="display:grid;gap:6px"><div style="display:flex;gap:10px;align-items:center"><small style="font-size:10px">E–W</small>${dots(4,'var(--teamB)').replace(/cqw/g,'px')}</div></div></div></div></div><figcaption><b>Round result</b>Points against the bid, then the tally toward 6.</figcaption></figure>
+ </div>`;}
+
+/* ---------------- concept section ---------------- */
+function concept(k,n){const t=TH[k];
+ const sw=t.palette.map(([nm,hx])=>{const parts=hx.split(' / ');const bg=parts.length>1?`linear-gradient(90deg,${parts[0]} 50%,${parts[1]} 50%)`:hx;return `<div class="sw"><i style="background:${bg}"></i><span><b>${nm}</b><em>${hx}</em></span></div>`;}).join('');
+ const ranks=ORDER.map((r,i)=>`<div class="rk">${cw(k,r,i%2?'H':'S')}<small><b>${RNAME[r]}</b><br>${PTS[r]?PTS[r]+(PTS[r]>1?' points':' point'):'no points'}</small></div>`).join('');
+ const jacks=['S','H','C','D'].map(s=>cw(k,'J',s)).join('');
+ const mk=[[13.6,13],[13.6,30],[50,3.2],[50,47],[50,90]];
+ const big=`<div class="bigcard cw">${card(k,'J','H')}${mk.map((p,i)=>`<span class="mk" style="left:${p[0]}%;top:${p[1]}%">${i+1}</span>`).join('')}</div>`;
+ return `<section class="concept th-${k}" id="sec-${k}" role="tabpanel" aria-labelledby="tab-${k}" ${n?'hidden':''}>
+ <div class="c-head"><div class="txt"><p class="eyebrow">Direction ${n+1} of 4 · from the ${t.from}</p><h2>${t.name}</h2><p class="lede">${t.line}</p><p class="muted">${t.why}</p></div>
+  <div><div class="swatches">${sw}</div><div class="typespec"><span class="big" style="font-family:'${t.type.big}';font-weight:${t.type.bigW}">J 9 A 10 K Q 8 7</span><span style="font-family:'${t.type.disp}';font-size:24px;${t.type.dispStyle?'font-style:italic;font-weight:900':''}">Bid twenty. Hide the trump.</span><small>${t.type.note}</small></div></div></div>
+ <div class="blk"><header><p class="eyebrow">Card faces</p><h3>All eight ranks, in 28 order from strongest to weakest</h3></header><div class="ranks">${ranks}</div></div>
+ <div class="blk"><header><p class="eyebrow">Anatomy</p><h3>The Jack, highest card in the game</h3></header><div class="anat">${big}<ol class="legend">${t.anat.map((a,i)=>`<li><i>${i+1}</i><div><b>${a[0]}</b><span>${a[1]}</span></div></li>`).join('')}</ol></div>
+  <div class="jacks">${jacks}</div></div>
+ <div class="blk"><header><p class="eyebrow">Table and gameplay layout</p><h3>Trick in progress, your turn</h3><p class="muted">Lena (East) bid 20 and her trump lies face down beside her. Marco led the 10♠, Asha played the K♠ and Lena's 9♠ is winning. You must follow spades, so only J♠ and 7♠ are lifted.</p></header>
+  <div class="split ph"><div>${phone(k,true)}</div><div class="notes">${t.table.map(([a,b])=>`<div class="note"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div></div>
+ <div class="blk"><header><p class="eyebrow">Game states</p><h3>The same components through a round</h3></header>${states(k)}</div>
+ <div class="split"><div class="blk"><header><p class="eyebrow">Assets to make</p><h3>What this direction needs in Unity</h3></header><div class="tbl-scroll"><table class="assets"><thead><tr><th>Asset</th><th>Format</th><th>Notes</th></tr></thead><tbody>${t.assets.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="blk"><header><p class="eyebrow">Consistency</p><h3>How it holds up</h3></header><ul class="bul">${t.cons.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>
+ </section>`;}
+
+/* ---------------- render ---------------- */
+document.getElementById('overview').innerHTML=KEYS.map(k=>{const t=TH[k];return `<button class="ov" data-k="${k}" aria-label="Open ${t.name}">${phone(k)}<span class="meta"><b>${t.name}</b><span>From the ${t.from}</span></span></button>`;}).join('');
+document.getElementById('tabs').innerHTML=KEYS.map((k,i)=>`<button class="tab" role="tab" id="tab-${k}" data-k="${k}" aria-selected="${i===0}" aria-controls="sec-${k}"><i style="background:${TH[k].dot}"></i>${i+1} · ${TH[k].name}</button>`).join('');
+document.getElementById('detail').innerHTML=KEYS.map((k,i)=>concept(k,i)).join('');
+const hand8=[['J','S'],['9','H'],['A','C'],['10','D'],['K','S'],['Q','H'],['8','C'],['7','D']];
+document.getElementById('readrows').innerHTML=KEYS.map(k=>`<div class="readrow"><div class="lab"><b>${TH[k].name}</b><span>${k==='tour'?'Four-colour suits':'Two-colour suits'}</span></div><div class="handline th-${k}">${hand8.map(([r,s])=>cw(k,r,s)).join('')}</div></div>`).join('');
+const meter=n=>`<span class="meter">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+document.getElementById('cmpbody').innerHTML=KEYS.map(k=>{const c=TH[k].cmp;return `<tr><td>${TH[k].name}</td><td>${c[0]}</td><td>${meter(c[1])}</td><td>${meter(c[2])}</td><td>${c[3]}</td></tr>`;}).join('');
+
+function show(k,scroll){if(!TH[k])k='deco';
+ KEYS.forEach(x=>{document.getElementById('sec-'+x).hidden=x!==k;document.getElementById('tab-'+x).setAttribute('aria-selected',x===k);});
+ if(scroll)document.querySelector('.tabbar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+const byHash=h=>KEYS.find(k=>TH[k].hash===h);
+function go(k,scroll){try{history.replaceState(null,'','#'+TH[k].hash);}catch(e){}show(k,scroll);}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.k,false);});
+document.getElementById('overview').addEventListener('click',e=>{const b=e.target.closest('.ov');if(b)go(b.dataset.k,true);});
+window.addEventListener('hashchange',()=>show(byHash(location.hash.slice(1))));
+show(byHash(location.hash.slice(1))||'deco');
+if((location.hash||'').indexOf('#parity')===0){document.documentElement.classList.add('parity');const pk=(location.hash.split('=')[1]||'deco');const pr=document.createElement('div');pr.id='parityroot';pr.innerHTML=phone(TH[pk]?pk:'deco',true);document.body.appendChild(pr);}
+/* export mode: #export=<theme> lays the 32 cards of a theme out in a grid of 500 x 700 tiles (8 ranks across, spades, hearts, clubs, diamonds down) for slicing into PNGs */
+if((location.hash||'').indexOf('#export=')===0){document.documentElement.classList.add('export');const ek=location.hash.split('=')[1];const er=document.createElement('div');er.id='exportroot';let eh='';for(const su of ['S','H','C','D'])for(const rk of ORDER)eh+=card(ek,rk,su);er.innerHTML=eh;document.body.appendChild(er);}
+})();
+</script>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bid Royale 28 – Play with friends: Same Wi-Fi or Online</title>
+<meta name="claude:search" content="Design mockups for a card game lobby on phones. Shows how a player chooses between playing on the same Wi-Fi or online, then hosts a table with a 4-letter code, joins by code, and what happens when the internet fails. Four themed phone screens can be tried by tapping.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Limelight&family=Manrope:wght@600;700;800&family=Playfair+Display:ital,wght@1,900&family=Archivo:wght@700;800&family=Marcellus&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: page chrome on top, three live phones (menu, your bid, trump) side by side, notes underneath.
+   The phones are themed by --t-* tokens set from the four game themes; the page itself uses its own tokens. */
+:root {
+  --bg: #F3F1EE; --card: #FFFFFF; --ink: #1D1A1B; --mute: #6B6264; --rule: #DDD7D3; --pick: #7A1F2E; --pickfg: #FFFFFF;
+  --ui: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #151112; --card: #201A1C; --ink: #F1E9E6; --mute: #A89C9E; --rule: #382F31; --pick: #E2B65A; --pickfg: #2A0A10; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #151112; --card: #201A1C; --ink: #F1E9E6; --mute: #A89C9E; --rule: #382F31; --pick: #E2B65A; --pickfg: #2A0A10; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui); padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); line-height: 1.5; font-size: 15px }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px }
+h1 { font-size: 26px; margin: 0; letter-spacing: -.01em; text-wrap: balance }
+.lede { color: var(--mute); margin: 6px 0 0; max-width: 62ch }
+.bar { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between }
+.seg { display: flex; flex-wrap: wrap; gap: 6px }
+.seg button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--pick); color: var(--pickfg); border-color: var(--pick) }
+.seg button:focus-visible, .reset:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px }
+.phones { display: flex; flex-wrap: wrap; gap: 32px 28px; justify-content: center }
+figure { margin: 0; width: min(340px, 100%); display: grid; gap: 10px }
+figcaption { font-size: 13px; color: var(--mute); display: flex; justify-content: space-between; gap: 10px }
+figcaption b { color: var(--ink); font-weight: 600 }
+.reset { font: inherit; font-size: 13px; background: none; border: 0; color: var(--pick); cursor: pointer; padding: 0; text-decoration: underline }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px }
+.notes div { background: var(--card); border: 1px solid var(--rule); padding: 16px 18px; border-radius: 10px }
+.notes h2 { font-size: 15px; margin: 0 0 6px }
+.notes p { margin: 0; color: var(--mute); font-size: 14px }
+
+body.par { padding: 0; background: #000 }
+body.par .wrap { max-width: none; gap: 0 }
+body.par .wrap > :not(.phones) { display: none }
+body.par .phones { display: block }
+body.par figure:not(.on) { display: none }
+body.par figure { width: 1080px }
+body.par figcaption { display: none }
+body.par .phone { width: 1080px; height: 2340px; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none }
+body.par #dump { position: absolute; left: 0; top: 2340px; color: #fff; font-size: 9px }
+/* ------------------------------------------------------------ the phone */
+.stage { --k: 0 }
+.phone { width: 100%; aspect-ratio: 1080/2340; border-radius: 34px; border: 7px solid #0b0809; background: #0b0809; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.28) }
+.screen { position: relative; width: 100%; height: 100%; container-type: inline-size; overflow: hidden; font-family: var(--t-ui); color: var(--t-fg);
+  background: radial-gradient(120% 70% at 50% 45%, color-mix(in srgb, var(--t-room) 85%, #fff 8%), var(--t-room)) }
+.hud { position: absolute; inset: 0 0 auto 0; height: 11cqw; background: var(--t-hud); border-bottom: .3cqw solid var(--t-line); opacity: .9 }
+.hud i { position: absolute; top: 3cqw; height: 5cqw; background: color-mix(in srgb, var(--t-fg) 16%, transparent); border-radius: 1cqw }
+.felt { position: absolute; left: 6cqw; right: 6cqw; top: 22cqw; bottom: 38cqw; border-radius: 50%; border: 1.6cqw solid var(--t-rail); background: radial-gradient(closest-side, color-mix(in srgb, var(--t-felt) 100%, #fff 10%), var(--t-felt)) }
+.hand { position: absolute; left: 6cqw; right: 6cqw; bottom: 3cqw; height: 30cqw; display: flex; justify-content: center }
+.hand i { width: 17cqw; height: 25cqw; margin: 0 -1.6cqw; background: #F3ECDC; border-radius: 1.4cqw; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.4); transform-origin: 50% 120% }
+.scrim { position: absolute; inset: 0; background: rgb(var(--t-scrim) / .7) }
+
+/* ------------------------------------------------------------ plaques: chamfered in Velvet Room, rounded elsewhere */
+.box { position: relative; isolation: isolate; background: var(--bd, var(--t-line)); border-radius: var(--rad, 0) }
+.box::before { content: ""; position: absolute; inset: var(--bw, .3cqw); background: var(--fill, transparent); border-radius: calc(var(--rad, 0) - var(--bw, .3cqw)); z-index: -1 }
+.stage.chamfer .box { border-radius: 0; clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)) }
+.stage.chamfer .box::before { border-radius: 0; clip-path: polygon(calc(var(--cut) - .2cqw) 0, calc(100% - var(--cut) + .2cqw) 0, 100% calc(var(--cut) - .2cqw), 100% calc(100% - var(--cut) + .2cqw), calc(100% - var(--cut) + .2cqw) 100%, calc(var(--cut) - .2cqw) 100%, 0 calc(100% - var(--cut) + .2cqw), 0 calc(var(--cut) - .2cqw)) }
+.panel { --fill: var(--t-sheet); --cut: 3.6cqw; --rad: var(--t-rp); --bw: .45cqw; position: absolute; left: 5cqw; right: 5cqw; top: 50%; transform: translateY(-50%); padding: 5.5cqw 5.5cqw 5cqw; display: grid; gap: 3.6cqw }
+.panel::after { content: ""; position: absolute; inset: 1.5cqw; border: .25cqw solid color-mix(in srgb, var(--t-line) 55%, transparent); pointer-events: none; border-radius: calc(var(--t-rp) - 1cqw) }
+.stage.chamfer .panel::after { border-radius: 0; inset: 1.6cqw; clip-path: polygon(2.4cqw 0, calc(100% - 2.4cqw) 0, 100% 2.4cqw, 100% calc(100% - 2.4cqw), calc(100% - 2.4cqw) 100%, 2.4cqw 100%, 0 calc(100% - 2.4cqw), 0 2.4cqw) }
+
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 3cqw }
+.eyebrow { font-size: 2.7cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--t-dim); font-weight: 600 }
+.title { font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 8.4cqw; line-height: 1.1; color: var(--t-fg); margin: .6cqw 0 0 }
+.x { flex: none; --fill: color-mix(in srgb, var(--t-fg) 10%, var(--t-sheet)); --cut: 1.4cqw; --rad: var(--t-rb); width: 9.5cqw; height: 9.5cqw; border: 0; padding: 0; cursor: pointer; color: var(--t-fg); display: grid; place-items: center; font: inherit }
+.x svg { width: 4.4cqw; height: 4.4cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+.lab { font-size: 2.6cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--t-dim); font-weight: 700; margin: 0 0 1.6cqw 1cqw }
+
+/* match strip */
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; padding: 2.6cqw 3.4cqw; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 1.8cqw; --rad: var(--t-rc) }
+.team { display: grid; gap: 1.2cqw }
+.team .n { display: flex; align-items: baseline; justify-content: space-between; font-size: 2.6cqw; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--t-dim) }
+.team .n b { font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 6.4cqw; letter-spacing: 0; line-height: 1 }
+.trk { height: 1.3cqw; border-radius: 9cqw; background: color-mix(in srgb, var(--t-fg) 14%, transparent); overflow: hidden }
+.trk i { display: block; height: 100%; border-radius: inherit }
+.of { grid-column: 1/-1; font-size: 2.5cqw; color: var(--t-dim); margin: -.4cqw 0 0; text-align: center; letter-spacing: .08em }
+
+/* grouped rows with switches */
+.group { --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 2.4cqw; --rad: var(--t-rc); display: grid }
+.row { display: flex; align-items: center; gap: 3.2cqw; padding: 2.6cqw 3.4cqw; min-height: 14cqw; width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer }
+.row + .row { border-top: .25cqw solid color-mix(in srgb, var(--t-line) 35%, transparent) }
+.ico { width: 8.4cqw; height: 8.4cqw; flex: none; display: grid; place-items: center; border-radius: var(--t-ri); background: color-mix(in srgb, var(--t-acc) 16%, transparent); color: var(--t-acc); transition: opacity .2s, background .2s }
+.ico svg { width: 4.6cqw; height: 4.6cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.txt { flex: 1; min-width: 0 }
+.txt b { display: block; font-size: 4cqw; font-weight: 700; color: var(--t-fg); line-height: 1.2 }
+.txt span { display: block; font-size: 2.9cqw; color: var(--t-dim); line-height: 1.25; margin-top: .4cqw }
+.row[data-off="1"] .ico { opacity: .45; background: color-mix(in srgb, var(--t-fg) 10%, transparent); color: var(--t-dim) }
+.chev { width: 3.4cqw; height: 3.4cqw; stroke: var(--t-dim); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.sw { flex: none; position: relative; width: 12.6cqw; height: 7cqw; border-radius: var(--t-rs); border: 0; cursor: pointer; padding: 0; background: color-mix(in srgb, var(--t-fg) 20%, transparent); box-shadow: inset 0 0 0 .3cqw color-mix(in srgb, var(--t-line) 60%, transparent); transition: background .22s, box-shadow .22s }
+.sw i { position: absolute; top: .9cqw; left: .9cqw; width: 5.2cqw; height: 5.2cqw; border-radius: var(--t-rk); background: var(--t-fg); box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.45); transition: transform .26s cubic-bezier(.3,1.4,.5,1), background .22s }
+.sw[aria-checked="true"] { background: var(--t-acc); box-shadow: inset 0 0 0 .3cqw color-mix(in srgb, var(--t-accfg) 25%, transparent) }
+.sw[aria-checked="true"] i { transform: translateX(5.6cqw); background: var(--t-accfg) }
+.sw:focus-visible, .btn:focus-visible, .row:focus-visible, .x:focus-visible, .cell:focus-visible, .tile:focus-visible, .rd:focus-visible { outline: .5cqw solid var(--t-acc); outline-offset: .4cqw }
+
+/* buttons */
+.foot { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3cqw }
+.btn { --cut: 2cqw; --rad: var(--t-rb); --fill: color-mix(in srgb, var(--t-fg) 9%, var(--t-sheet)); min-height: 13.4cqw; border: 0; padding: 0 3cqw; font: inherit; font-weight: 700; font-size: 4.1cqw; color: var(--t-fg); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 2cqw; transition: transform .12s }
+.btn:active:not(:disabled) { transform: scale(.96) }
+.btn.gold { --fill: var(--t-acc); --bd: var(--t-acc); color: var(--t-accfg) }
+.btn.warn { --fill: var(--t-sheet); --bd: color-mix(in srgb, var(--t-coral) 65%, transparent); color: var(--t-coral) }
+.btn:disabled { opacity: .38; cursor: default }
+.btn svg { width: 4.6cqw; height: 4.6cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.ask { grid-column: 1/-1; font-size: 3.2cqw; color: var(--t-fg); text-align: center; margin: 0 }
+.ask small { display: block; color: var(--t-dim); font-size: 2.8cqw; margin-top: .6cqw }
+
+/* bid */
+.seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8cqw }
+.seat { display: grid; justify-items: center; gap: 1cqw; padding: 2.2cqw 1cqw 2cqw; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 45%, transparent); --cut: 1.6cqw; --rad: var(--t-rc); min-width: 0 }
+.seat[data-now="1"] { --fill: color-mix(in srgb, var(--t-acc) 20%, var(--t-sheet)); --bd: var(--t-acc) }
+.av { width: 10cqw; height: 10cqw; border-radius: 50%; display: grid; place-items: center; font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 4.6cqw; color: var(--t-sheet); background: var(--tc); box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc) }
+.seat[data-now="1"] .av { animation: ring 1.6s ease-in-out infinite }
+@keyframes ring { 0%,100% { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc), 0 0 0 1cqw color-mix(in srgb, var(--tc) 0%, transparent) } 60% { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc), 0 0 0 2.4cqw color-mix(in srgb, var(--tc) 0%, transparent) } 30% { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc), 0 0 0 1.8cqw color-mix(in srgb, var(--tc) 45%, transparent) } }
+.seat .nm { font-size: 2.9cqw; font-weight: 700; color: var(--t-fg); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.st { font-size: 2.8cqw; font-weight: 700; min-width: 9cqw; text-align: center; padding: .6cqw 1.4cqw; border-radius: var(--t-rb); background: color-mix(in srgb, var(--t-fg) 10%, transparent); color: var(--t-dim); max-width: 100% }
+.st[data-top="1"] { background: var(--t-acc); color: var(--t-accfg) }
+.st[data-n="1"] { color: var(--t-fg) }
+.dial { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2cqw }
+.round { --rad: 99cqw; --cut: 0cqw; width: 13cqw; height: 13cqw; min-height: 0; padding: 0; font-size: 7cqw; font-weight: 600 }
+.stage.chamfer .round { clip-path: none; border-radius: 50% }
+.stage.chamfer .round::before { clip-path: none; border-radius: 50% }
+.big { text-align: center; line-height: 1 }
+.big b { font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 23cqw; color: var(--t-acc); display: block; line-height: 1 }
+.big span { font-size: 2.9cqw; letter-spacing: .2em; text-transform: uppercase; color: var(--t-dim); font-weight: 700 }
+.scale { display: grid; gap: 1cqw }
+.cells { display: grid; grid-template-columns: repeat(15, 1fr); gap: .5cqw }
+.cell { height: 8cqw; border: 0; padding: 0; font: inherit; font-weight: 700; font-size: 2.8cqw; color: var(--t-fg); background: color-mix(in srgb, var(--t-fg) 9%, transparent); border-radius: var(--t-rcell); cursor: pointer; transition: background .15s, transform .15s }
+.cell[aria-pressed="true"] { background: var(--t-acc); color: var(--t-accfg); transform: translateY(-.8cqw) }
+.cell:disabled { opacity: .3; cursor: default }
+.span { display: grid; grid-template-columns: repeat(15, 1fr) }
+.span u { grid-column: 7/16; text-decoration: none; border-top: .35cqw solid var(--t-acc); text-align: center; font-size: 2.5cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--t-acc); font-weight: 700; padding-top: .8cqw }
+.span s { grid-column: 1/7; text-decoration: none; border-top: .35cqw solid color-mix(in srgb, var(--t-fg) 25%, transparent); text-align: center; font-size: 2.5cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--t-dim); font-weight: 700; padding-top: .8cqw }
+.hint { font-size: 3.2cqw; color: var(--t-dim); text-align: center; margin: 0; line-height: 1.35 }
+.hint b { color: var(--t-fg) }
+.stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw }
+.stake { padding: 2.4cqw 2cqw; text-align: center; --cut: 1.6cqw; --rad: var(--t-rc) }
+.stake.mk { --fill: color-mix(in srgb, var(--t-mint) 14%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-mint) 45%, transparent); color: var(--t-mint) }
+.stake.ms { --fill: color-mix(in srgb, var(--t-coral) 14%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-coral) 45%, transparent); color: var(--t-coral) }
+.stake small { display: block; font-size: 2.5cqw; letter-spacing: .2em; text-transform: uppercase; font-weight: 700 }
+.stake b { display: block; font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 7.4cqw; line-height: 1.15 }
+.stake span { display: block; font-size: 2.8cqw; color: var(--t-dim) }
+
+/* trump */
+.you { display: flex; align-items: center; gap: 2.4cqw; font-size: 3.2cqw; color: var(--t-dim); margin: 0 }
+.you b { color: var(--t-acc); font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 5cqw }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw }
+.tile { --cut: 2.4cqw; --rad: var(--t-rc); --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 45%, transparent); border: 0; padding: 0; font: inherit; color: var(--t-fg); cursor: pointer; text-align: left; transition: transform .15s }
+.tile > span:first-child { display: flex; align-items: center; gap: 2.2cqw; padding: 3cqw 3cqw; min-height: 19cqw }
+.tile .g { font-size: 10cqw; line-height: 1; width: 9cqw; text-align: center; flex: none; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif }
+.tile b { display: block; font-size: 3.7cqw; font-weight: 700; line-height: 1.2 }
+.tile em { display: block; font-style: normal; font-size: 2.8cqw; color: var(--t-dim) }
+.tile[aria-pressed="true"] { --fill: color-mix(in srgb, var(--t-acc) 22%, var(--t-sheet)); --bd: var(--t-acc); --bw: .55cqw }
+.tile:disabled { opacity: .35; cursor: default }
+.tile .ck { position: absolute; right: 3cqw; top: 50%; margin-top: -2.5cqw; width: 5cqw; height: 5cqw; border-radius: 50%; background: var(--t-acc); color: var(--t-accfg); display: none; place-items: center; flex: none }
+.tile[aria-pressed="true"] .ck { display: grid }
+.tile .ck svg { width: 3cqw; height: 3cqw; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+.rd { font: inherit; background: none; border: 0; color: var(--t-acc); font-size: 3cqw; text-decoration: underline; cursor: pointer; padding: 0 }
+@media (prefers-reduced-motion: reduce) { .sw i, .cell, .btn, .tile { transition: none } .seat[data-now="1"] .av { animation: none } }
+h2.sec { font-size: 17px; margin: 6px 0 -10px; letter-spacing: -.005em }
+/* ------------------------------------------------------------ lobby */
+.panel.top { top: auto; bottom: auto; transform: none }
+.namebox { display: grid; gap: 2.4cqw; padding: 3cqw 3.4cqw; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 2.4cqw; --rad: var(--t-rc) }
+.namebox label { font-size: 2.6cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--t-dim); font-weight: 700 }
+.namefield { font: inherit; font-size: 4.4cqw; font-weight: 700; color: var(--t-fg); background: color-mix(in srgb, var(--t-fg) 8%, transparent); border: .3cqw solid color-mix(in srgb, var(--t-line) 60%, transparent); border-radius: var(--t-rc); padding: 2cqw 2.6cqw; width: 100%; outline: none }
+.namefield:focus { border-color: var(--t-acc) }
+.faces { display: flex; gap: 1.8cqw; flex-wrap: wrap }
+.face { width: 9.6cqw; height: 9.6cqw; border-radius: 50%; border: 0; padding: 0; cursor: pointer; font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 4.6cqw; color: var(--t-sheet); background: var(--fc); box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 .8cqw color-mix(in srgb, var(--t-line) 40%, transparent) }
+.face[aria-pressed="true"] { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1.1cqw var(--t-acc) }
+.face:focus-visible, .namefield:focus-visible, .choice:focus-visible, .codein:focus-visible, .room:focus-visible { outline: .5cqw solid var(--t-acc); outline-offset: .4cqw }
+.choice { --cut: 2.4cqw; --rad: var(--t-rc); --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); border: 0; padding: 3.4cqw; font: inherit; color: var(--t-fg); cursor: pointer; text-align: left; display: flex; align-items: center; gap: 3.2cqw; width: 100% }
+.choice.main { --fill: color-mix(in srgb, var(--t-acc) 16%, var(--t-sheet)); --bd: var(--t-acc) }
+.choice .ico { width: 11cqw; height: 11cqw }
+.choice .ico svg { width: 6cqw; height: 6cqw }
+.choice b { display: block; font-size: 4.4cqw; font-weight: 700 }
+.choice span.s { display: block; font-size: 2.9cqw; color: var(--t-dim); margin-top: .5cqw; line-height: 1.3 }
+
+.code { display: grid; gap: 1.6cqw; justify-items: center; padding: 3.4cqw 3cqw 3cqw; --fill: color-mix(in srgb, var(--t-acc) 10%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-acc) 60%, transparent); --cut: 2.4cqw; --rad: var(--t-rc) }
+.code small { font-size: 2.6cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--t-dim); font-weight: 700 }
+.letters { display: flex; gap: 2.2cqw }
+.letters i { font-style: normal; width: 14cqw; height: 17cqw; display: grid; place-items: center; font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 11cqw; color: var(--t-acc); background: color-mix(in srgb, var(--t-sheet) 70%, #000 30%); border: .3cqw solid color-mix(in srgb, var(--t-acc) 45%, transparent); border-radius: var(--t-rc) }
+.code p { margin: 0; font-size: 2.9cqw; color: var(--t-dim); text-align: center; line-height: 1.35 }
+.net { font-size: 2.6cqw; color: var(--t-dim); letter-spacing: .06em; display: flex; align-items: center; gap: 1.4cqw }
+.net i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--t-mint); box-shadow: 0 0 0 .8cqw color-mix(in srgb, var(--t-mint) 25%, transparent) }
+
+/* the table seen from above: you at the bottom, your partner opposite */
+.tbl { position: relative; height: 54cqw; margin: 0 1cqw }
+.tbl .oval { position: absolute; left: 14cqw; right: 14cqw; top: 8cqw; bottom: 8cqw; border-radius: 50%; border: 1cqw solid var(--t-rail); background: radial-gradient(closest-side, color-mix(in srgb, var(--t-felt) 100%, #fff 10%), var(--t-felt)) }
+.tbl .tm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: .6cqw; text-align: center; font-size: 2.4cqw; letter-spacing: .16em; text-transform: uppercase; font-weight: 700 }
+.tbl .tm span:first-child { color: var(--t-ta) }
+.tbl .tm span:last-child { color: var(--t-tb) }
+.spot { position: absolute; display: grid; justify-items: center; gap: .6cqw; width: 26cqw; transform: translate(-50%, -50%) }
+.spot[data-p="0"] { left: 50%; top: 84% }
+.spot[data-p="1"] { left: 86%; top: 50% }
+.spot[data-p="2"] { left: 50%; top: 16% }
+.spot[data-p="3"] { left: 14%; top: 50% }
+.spot .av { width: 10cqw; height: 10cqw; font-size: 4.4cqw }
+.spot .nm { font-size: 3cqw; font-weight: 700; color: var(--t-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; background: color-mix(in srgb, var(--t-sheet) 80%, transparent); padding: 0 1.2cqw; border-radius: var(--t-rb) }
+.spot .tag { background: color-mix(in srgb, var(--t-sheet) 80%, transparent); padding: 0 1cqw; border-radius: var(--t-rb); font-size: 2.2cqw; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--t-dim) }
+.spot[data-k="bot"] .av { background: color-mix(in srgb, var(--t-fg) 16%, var(--t-sheet)); color: var(--t-dim); box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 .8cqw color-mix(in srgb, var(--t-fg) 25%, transparent) }
+.spot[data-k="bot"] .av svg { width: 5cqw; height: 5cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.spot[data-k="me"] .av { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc), 0 0 0 1.6cqw color-mix(in srgb, var(--t-acc) 45%, transparent) }
+.spot[data-k="new"] .av { animation: pop .5s cubic-bezier(.3,1.5,.5,1) }
+@keyframes pop { from { transform: scale(.3); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.rules { display: flex; align-items: center; gap: 2.4cqw; padding: 2.4cqw 3.4cqw; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 1.8cqw; --rad: var(--t-rc); font-size: 3cqw; color: var(--t-dim) }
+.rules b { color: var(--t-fg) }
+.rules .rd { margin-left: auto }
+
+/* join */
+.scan { display: flex; align-items: center; gap: 2cqw; font-size: 2.9cqw; color: var(--t-dim); margin: 0 0 1.6cqw 1cqw }
+.scan i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; border: .4cqw solid var(--t-acc); animation: scan 1.6s ease-out infinite }
+@keyframes scan { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--t-acc) 60%, transparent) } 100% { box-shadow: 0 0 0 2.4cqw color-mix(in srgb, var(--t-acc) 0%, transparent) } }
+.room { display: flex; align-items: center; gap: 3cqw; padding: 2.6cqw 3.4cqw; width: 100%; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 15cqw }
+.room + .room { border-top: .25cqw solid color-mix(in srgb, var(--t-line) 35%, transparent) }
+.room .av { width: 9.4cqw; height: 9.4cqw; font-size: 4.2cqw; flex: none }
+.room .go { margin-left: auto; font-size: 3.4cqw; font-weight: 700; color: var(--t-accfg); background: var(--t-acc); padding: 1.6cqw 3.4cqw; border-radius: var(--t-rb) }
+.room .full { margin-left: auto; font-size: 2.8cqw; color: var(--t-dim) }
+.codein { font: inherit; font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 9cqw; letter-spacing: .5em; text-align: center; text-transform: uppercase; color: var(--t-acc); background: color-mix(in srgb, var(--t-sheet) 70%, #000 30%); border: .3cqw solid color-mix(in srgb, var(--t-acc) 45%, transparent); border-radius: var(--t-rc); padding: 2cqw 0 2cqw .5em; width: 100%; outline: none }
+.codein::placeholder { color: color-mix(in srgb, var(--t-fg) 22%, transparent) }
+.err { font-size: 3cqw; color: var(--t-coral); text-align: center; margin: 0 }
+.ok { font-size: 3cqw; color: var(--t-mint); text-align: center; margin: 0 }
+
+/* during the match */
+.toast { position: absolute; left: 6cqw; right: 6cqw; top: 15cqw; display: flex; gap: 2.6cqw; align-items: center; padding: 2.6cqw 3.2cqw; --fill: color-mix(in srgb, var(--t-sheet) 92%, transparent); --bd: color-mix(in srgb, var(--t-coral) 60%, transparent); --cut: 1.8cqw; --rad: var(--t-rc); font-size: 3cqw; line-height: 1.35 }
+.toast .ico { background: color-mix(in srgb, var(--t-coral) 18%, transparent); color: var(--t-coral) }
+.toast b { color: var(--t-fg) }
+.readies { display: flex; justify-content: center; gap: 4cqw }
+.rdy { display: grid; justify-items: center; gap: .8cqw; font-size: 2.6cqw; color: var(--t-dim); font-weight: 700 }
+.rdy .av { width: 9cqw; height: 9cqw; font-size: 4cqw; opacity: .45 }
+.rdy[data-r="1"] .av { opacity: 1 }
+.rdy[data-r="1"] { color: var(--t-mint) }
+.scorebig { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center }
+.scorebig b { font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 15cqw; line-height: 1 }
+.scorebig span { display: block; font-size: 2.8cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--t-dim); font-weight: 700; margin-top: 1cqw }
+.scorebig em { font-style: normal; font-size: 3cqw; color: var(--t-dim) }
+.home { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--t-felt) 80%, #000), var(--t-room)) }
+.mode { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; padding: 1.2cqw; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 2cqw; --rad: var(--t-rc) }
+.mode button { font: inherit; border: 0; cursor: pointer; min-height: 11.5cqw; font-weight: 700; font-size: 3.5cqw; color: var(--t-dim); background: transparent; border-radius: var(--t-rb); display: flex; gap: 1.8cqw; align-items: center; justify-content: center }
+.mode button[aria-pressed="true"] { background: var(--t-acc); color: var(--t-accfg) }
+.mode svg { width: 4.8cqw; height: 4.8cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.mode button:focus-visible { outline: .5cqw solid var(--t-acc); outline-offset: .3cqw }
+.notice { display: flex; gap: 2.4cqw; align-items: flex-start; padding: 2.6cqw 3.4cqw; font-size: 2.9cqw; color: var(--t-dim); line-height: 1.35; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 1.8cqw; --rad: var(--t-rc) }
+.notice b { color: var(--t-fg) }
+.notice svg { flex: none; width: 5cqw; height: 5cqw; fill: none; stroke: var(--t-acc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: .3cqw }
+.net.off i { background: var(--t-coral); box-shadow: 0 0 0 .8cqw color-mix(in srgb, var(--t-coral) 25%, transparent) }
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="bar">
+    <div>
+      <h1>Playing with friends: Same Wi-Fi or Online</h1>
+      <p class="lede">The lobby from before, now with a switch for how you connect. Tap <b>Same Wi-Fi</b> or <b>Online</b> on screen 1 and the other screens follow. Everything on the phones works: switch the mode, type a name, add friends to the host's table, type a code (KQPM joins). Nothing here is built in the app yet.</p>
+    </div>
+    <div class="seg" id="themes" role="group" aria-label="Table theme"></div>
+  </div>
+
+  <h2 class="sec">Getting to the table</h2>
+  <div class="phones">
+    <figure><div class="phone stage" data-s="start"><div class="screen" id="s-start"></div></div>
+      <figcaption><span><b>1. Play with friends</b> choose Wi-Fi or Online</span></figcaption></figure>
+    <figure><div class="phone stage" data-s="host"><div class="screen" id="s-host"></div></div>
+      <figcaption><span><b>2. Your table</b> the host waits</span><span class="acts"><button class="reset" data-demo="add">Friend joins</button> · <button class="reset" data-demo="drop">Leaves</button></span></figcaption></figure>
+    <figure><div class="phone stage" data-s="join"><div class="screen" id="s-join"></div></div>
+      <figcaption><span><b>3. Join a table</b> nearby list or code (Online: code only)</span><button class="reset" data-reset="join">Reset</button></figcaption></figure>
+    <figure><div class="phone stage" data-s="net"><div class="screen" id="s-net"></div></div>
+      <figcaption><span><b>3b. Online problems</b> no internet</span></figcaption></figure>
+    <figure><div class="phone stage" data-s="wait"><div class="screen" id="s-wait"></div></div>
+      <figcaption><span><b>4. You're in</b> waiting for the host</span></figcaption></figure>
+  </div>
+
+  <h2 class="sec">During the match</h2>
+  <div class="phones">
+    <figure><div class="phone stage" data-s="drop"><div class="screen" id="s-drop"></div></div>
+      <figcaption><span><b>5. Someone drops out</b> the computer steps in</span></figcaption></figure>
+    <figure><div class="phone stage" data-s="ready"><div class="screen" id="s-ready"></div></div>
+      <figcaption><span><b>6. Next round</b> when everyone is ready</span><button class="reset" data-reset="ready">Reset</button></figcaption></figure>
+    <figure><div class="phone stage" data-s="closed"><div class="screen" id="s-closed"></div></div>
+      <figcaption><span><b>7. The host leaves</b> the match ends</span></figcaption></figure>
+  </div>
+
+  <div class="notes">
+    <div><h2>Where it starts</h2><p>One "Play with friends" tile. Inside it a two-way switch chooses Same Wi-Fi or Online, and the game remembers your last choice. Your name and face are asked once and remembered.</p></div>
+    <div><h2>Wi-Fi or online</h2><p>On Wi-Fi nothing leaves your network and it is the fastest. Online works from anywhere: the host's table is opened through the internet and friends type the 4-letter code. Everything after joining (seats, rules, matches, drop-outs) is identical.</p></div>
+    <div><h2>What online costs</h2><p>Each move takes about half a second to reach the others, which is fine for cards. The host's phone still runs the match, so the host keeps the app open and the screen on. If the host's internet drops, the match ends as on screen 7. Data use is tiny.</p></div>
+    <div><h2>Seats</h2><p>The table drawing shows where everyone will sit as people join. Two people sit on opposite teams; with three, the host and the first friend are partners and the third gets a computer partner. Empty seats say Computer.</p></div>
+    <div><h2>Joining</h2><p>Android phones list tables on the same Wi-Fi, so most people just tap Join. The 4-letter code always works, and is the only way on an iPhone. A wrong code says so in plain words.</p></div>
+    <div><h2>During the match</h2><p>If a phone drops out, the computer plays that seat and a notice says so. The next round starts when every person taps Ready. If the host leaves, everyone sees why the match ended and goes home.</p></div>
+  </div>
+</div>
+
+<script>
+const THEMES = {
+  deco: { name: 'Velvet Room', k: 1, rp: '0', rb: '0', rc: '0', ri: '0', rs: '0', rk: '0', rcell: '0', ui: "'Josefin Sans'", disp: "'Limelight'", dw: 400, di: 'normal',
+    hud: '#22080D', line: '#B8893A', fg: '#F3E3C0', dim: '#C7A774', acc: '#E2B65A', accfg: '#2A0A10', sheet: '#1A060B', ta: '#E2B65A', tb: '#66B9A3', room: '#2A0A10', felt: '#8A1E2E', rail: '#D8B15F', scrim: '18 3 5', suit: ['#F3E3C0', '#E07A84', '#F3E3C0', '#E07A84'] },
+  heir: { name: 'Heirloom', k: 0, rp: '2.6cqw', rb: '99cqw', rc: '2cqw', ri: '50%', rs: '99cqw', rk: '50%', rcell: '1.2cqw', ui: "'Manrope'", disp: "'Playfair Display'", dw: 900, di: 'italic',
+    hud: '#1E150D', line: '#B8944F', fg: '#F1E6CC', dim: '#BFA779', acc: '#D6B46A', accfg: '#1E150D', sheet: '#1E150D', ta: '#EDE2C6', tb: '#C0483A', room: '#3B2414', felt: '#27412F', rail: '#5A381F', scrim: '18 10 5', suit: ['#F1E6CC', '#E4695F', '#F1E6CC', '#E4695F'] },
+  tour: { name: 'Tournament', k: 0, rp: '1.7cqw', rb: '1.5cqw', rc: '1.2cqw', ri: '1cqw', rs: '1.2cqw', rk: '.8cqw', rcell: '.8cqw', ui: "'Archivo'", disp: "'Archivo'", dw: 800, di: 'normal',
+    hud: '#0F1512', line: '#46574D', fg: '#F4F6F2', dim: '#93A39A', acc: '#F0BF48', accfg: '#111111', sheet: '#0F1512', ta: '#F0BF48', tb: '#7FB2FF', room: '#0A0D0B', felt: '#26915F', rail: '#303532', scrim: '4 10 7', suit: ['#F4F6F2', '#FF5468', '#4CC38A', '#6FA8FF'] },
+  obs: { name: 'Observatory', k: 0, rp: '2.4cqw', rb: '99cqw', rc: '2cqw', ri: '50%', rs: '99cqw', rk: '50%', rcell: '1.2cqw', ui: "'Manrope'", disp: "'Marcellus'", dw: 400, di: 'normal',
+    hud: '#091026', line: '#8E7C52', fg: '#EEE4C8', dim: '#A9A07F', acc: '#E6C677', accfg: '#0B1430', sheet: '#091026', ta: '#E6C677', tb: '#9DB7FF', room: '#050913', felt: '#1E3266', rail: '#D2B068', scrim: '5 8 20', suit: ['#EEE4C8', '#E07A84', '#EEE4C8', '#E07A84'] }
+};
+const SUITS = [['Spades', '♠︎'], ['Hearts', '♥︎'], ['Clubs', '♣︎'], ['Diamonds', '♦︎']];
+const HAND = [2, 1, 1, 0];
+const ORDER = ['Asha', 'Dev', 'Meera', 'You'];
+const TEAM = { You: 'a', Dev: 'a', Asha: 'b', Meera: 'b' };
+const ICON = {
+  sound: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/>',
+  music: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',
+  haptics: '<rect x="8" y="3" width="8" height="18" rx="1.6"/><path d="M4 8v8M20 8v8"/>',
+  book: '<path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/>',
+  door: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+  play: '<path d="M7 5l12 7-12 7z"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const svg = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+const chev = '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let themeKey = 'deco';
+const ICON2 = {
+  host: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/>',
+  join: '<path d="M5 12h11M12 7l5 5-5 5"/><path d="M19 4v16"/>',
+  wifi: '<path d="M3 9a14 14 0 0118 0M6.5 12.5a9 9 0 0111 0M10 16a4 4 0 014 0"/><circle cx="12" cy="19" r=".8"/>',
+  bot: '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  plug: '<path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 01-10 0V7zM12 16v5"/>'
+};
+Object.assign(ICON, ICON2);
+const FACES = ['#E2B65A', '#66B9A3', '#E07A84', '#9DB7FF', '#C9A0E8', '#F09A5B'];
+const L = {
+  mode: 'wifi',
+  start: { name: 'Dhanya', face: 0, picked: '' },
+  host: { people: [{ n: 'Dhanya', f: 0 }, { n: 'Asha', f: 2 }], fresh: '' },
+  join: { code: '', state: '' },
+  ready: { me: false }
+};
+const online = () => L.mode === 'online';
+Object.assign(ICON, { globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>', warn: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>' });
+const POOL = [{ n: 'Asha', f: 2 }, { n: 'Dev', f: 3 }, { n: 'Meera', f: 1 }];
+
+// the seat rule: in join order, the host first. Seats 0 and 2 are partners.
+const PLAN = { 1: [0], 2: [0, 1], 3: [0, 2, 1], 4: [0, 1, 2, 3] };
+function tableHtml(people, mineIdx, freshName) {
+  const plan = PLAN[people.length];
+  const seats = [null, null, null, null];
+  people.forEach((p, i) => seats[plan[i]] = { ...p, idx: i });
+  const meSeat = plan[mineIdx];
+  let h = '<div class="tbl"><div class="oval"></div><div class="tm"><span>Your team</span><span>Them</span></div>';
+  for (let s = 0; s < 4; s++) {
+    const pos = (s - meSeat + 4) % 4;            // where this seat sits on this phone: you at the bottom
+    const mine = (s % 2) === (meSeat % 2);
+    const tc = mine ? 'var(--t-ta)' : 'var(--t-tb)';
+    const p = seats[s];
+    if (!p) { h += `<div class="spot" data-p="${pos}" data-k="bot" style="--tc:${tc}"><div class="av">${svg('bot')}</div><div class="nm">Computer</div><div class="tag">${mine ? 'Your partner' : 'Opponent'}</div></div>`; continue; }
+    const tag = p.idx === mineIdx ? 'You' : (p.idx === 0 ? 'Host' : (mine ? 'Your partner' : 'Opponent'));
+    const k = p.idx === mineIdx ? 'me' : (p.n === freshName ? 'new' : 'p');
+    h += `<div class="spot" data-p="${pos}" data-k="${k}" style="--tc:${tc}"><div class="av" style="background:${FACES[p.f]};--tc:${tc};box-shadow:0 0 0 .5cqw var(--t-sheet),0 0 0 1cqw ${tc}">${p.n[0]}</div><div class="nm">${p.n}</div><div class="tag">${tag}</div></div>`;
+  }
+  return h + '</div>';
+}
+
+function startHtml() {
+  const s = L.start;
+  const faces = FACES.map((c, i) => `<button class="face" style="--fc:${c}" aria-pressed="${i === s.face}" data-face="${i}" aria-label="Face ${i + 1}">${(s.name || '?')[0].toUpperCase()}</button>`).join('');
+  return `<div class="home"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Play with friends">
+    <div class="head"><div><div class="eyebrow">With friends · ${online() ? 'online' : 'same Wi-Fi'}</div><h3 class="title">Play together</h3></div>
+      <button class="x box" aria-label="Close">${svg('close')}</button></div>
+    <div class="namebox box"><label for="nm-${themeKey}">Your name</label>
+      <input class="namefield" id="nm-${themeKey}" maxlength="12" value="${s.name}" data-name autocomplete="off">
+      <div class="faces" role="group" aria-label="Your face">${faces}</div></div>
+    <div class="mode box" role="group" aria-label="How to connect"><button data-mode="wifi" aria-pressed="${!online()}">${svg('wifi')}Same Wi-Fi</button><button data-mode="online" aria-pressed="${online()}">${svg('globe')}Online</button></div>
+    <button class="choice main box" data-pick="host"><span class="ico">${svg('host')}</span><span><b>Host a table</b><span class="s">${online() ? "Your phone runs the match over the internet. Friends join from anywhere with the code." : "Your phone runs the match. Friends join with a code."}</span></span></button>
+    <button class="choice box" data-pick="join"><span class="ico">${svg('join')}</span><span><b>Join a table</b><span class="s">${online() ? "Type the 4-letter code your friend sent you." : "Find a table nearby, or type its 4-letter code."}</span></span></button>
+    ${s.picked ? `<p class="ok">${s.picked === 'host' ? 'Opens your table (screen 2).' : 'Opens Join a table (screen 3).'}</p>` : ''}
+  </section>`;
+}
+
+function hostHtml() {
+  const h = L.host, n = h.people.length;
+  return `<div class="home"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Your table">
+    <div class="head"><div><div class="eyebrow">${online() ? "Online table" : "Your table"} · ${n} of 4 people</div><h3 class="title">${n < 2 ? 'Waiting for friends' : 'Ready to play'}</h3></div>
+      <button class="x box" aria-label="Close the table">${svg('close')}</button></div>
+    <div class="code box"><small>Room code</small><div class="letters"><i>K</i><i>Q</i><i>P</i><i>M</i></div>
+      ${online() ? `<p>Send this code to your friends.<br>They tap <b>Online</b>, then <b>Join a table</b>, and type it.</p>
+      <div class="net"><i></i>Online · connected</div>` : `<p>On the same Wi-Fi, friends tap <b>Join a table</b>.<br>Their phone lists yours, or they type this code.</p>
+      <div class="net"><i></i>On Wi-Fi · 192.168.1.23</div>`}</div>
+    ${online() ? `<div class="notice box">${svg('warn')}<span><b>Keep this screen open.</b> Your phone runs the match, so it needs the app open and a working internet connection.</span></div>` : ''}
+    ${tableHtml(h.people, 0, h.fresh)}
+    <div class="rules box"><span>House rules: <b>Standard</b> · first to 15</span><button class="rd">Change</button></div>
+    <div class="foot"><button class="btn box warn" data-a="cancel">${svg('close')}Close</button><button class="btn box gold" ${n < 2 ? 'disabled' : ''}>${svg('play')}Start</button></div>
+  </section>`;
+}
+
+function joinHtml() {
+  const j = L.join;
+  const room = (name, f, people, code, full) => `<button class="room" ${full ? 'disabled' : ''} data-room="${code}"><span class="av" style="background:${FACES[f]};--tc:${FACES[f]};box-shadow:0 0 0 .5cqw var(--t-sheet),0 0 0 .9cqw ${FACES[f]}">${name[0]}</span>
+     <span class="txt"><b>${name}'s table</b><span>${people} of 4 people · ${code}</span></span>${full ? '<span class="full">Full</span>' : '<span class="go">Join</span>'}</button>`;
+  let status = '';
+  if (j.state === 'bad') status = `<p class="err">${online() ? 'No table has that code. Check the letters with the host, and that they have opened their table.' : 'No table with that code on this Wi-Fi. Check the letters with the host.'}</p>`;
+  else if (j.state === 'joining') status = '<p class="ok">Joining Meera\'s table…</p>';
+  else if (j.state === 'short') status = '<p class="err">The code has 4 letters.</p>';
+  return `<div class="home"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Join a table">
+    <div class="head"><div><div class="eyebrow">${online() ? "Online" : "Same Wi-Fi"}</div><h3 class="title">Join a table</h3></div>
+      <button class="x box" aria-label="Back">${svg('close')}</button></div>
+    ${online() ? `<p class="hint" style="text-align:left">Ask the host for their 4-letter code. It works from anywhere with an internet connection.</p>` : `<div><p class="scan"><i></i>Looking for tables on this Wi-Fi…</p>
+      <div class="group box">${room('Meera', 1, 2, 'KQPM', false)}${room('Ravi', 3, 4, 'BTRW', true)}</div></div>`}
+    <div><div class="lab">${online() ? 'The code' : 'Or type the code'}</div>
+      <input class="codein" id="code-${themeKey}" maxlength="4" placeholder="····" value="${j.code}" data-code autocomplete="off" aria-label="Room code"></div>
+    ${status}
+    <div class="foot"><button class="btn box" data-a="back">${svg('back')}Back</button><button class="btn box gold" data-a="join" ${j.code.length === 4 ? '' : 'disabled'}>Join</button></div>
+  </section>`;
+}
+
+function waitHtml() {
+  const people = [{ n: 'Meera', f: 1 }, { n: 'Dhanya', f: 0 }, { n: 'Dev', f: 3 }];
+  return `<div class="home"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="You're in">
+    <div class="head"><div><div class="eyebrow">Meera's table · KQPM${online() ? ' · online' : ''}</div><h3 class="title">You're in</h3></div></div>
+    ${tableHtml(people, 1, '')}
+    <p class="hint">Waiting for <b>Meera</b> to start the match. More friends can still join.</p>
+    <div class="rules box"><span>House rules: <b>Meera's</b> · Standard · first to 15</span></div>
+    <div class="foot" style="grid-template-columns:1fr"><button class="btn box warn" data-a="leave">${svg('door')}Leave the table</button></div>
+  </section>`;
+}
+
+function netHtml() {
+  return `<div class="home"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Online problem">
+    <div class="head"><div><div class="eyebrow">Online</div><h3 class="title">No internet</h3></div></div>
+    <div class="notice box">${svg('warn')}<span><b>This phone can't reach the server.</b> Check the Wi-Fi or mobile data, then try again. Playing on the same Wi-Fi still works without internet.</span></div>
+    <div class="foot"><button class="btn box" data-a="back">${svg('back')}Back</button><button class="btn box gold">Try again</button></div>
+  </section>`;
+}
+
+function dropHtml() {
+  return `<div class="hud"><i style="left:4cqw;width:8cqw"></i><i style="left:16cqw;width:22cqw"></i><i style="right:4cqw;width:22cqw"></i></div><div class="felt"></div>
+  <div class="hand"><i style="transform:rotate(-12deg)"></i><i style="transform:rotate(-6deg)"></i><i></i><i style="transform:rotate(6deg)"></i><i style="transform:rotate(12deg)"></i></div>
+  <div class="toast box" role="status"><span class="ico">${svg('plug')}</span><span><b>Dev lost the connection.</b> The computer plays that seat until Dev joins again with the code.</span></div>`;
+}
+
+function readyHtml() {
+  const r = L.ready;
+  const who = [{ n: 'Dhanya', f: 0, me: true, r: r.me }, { n: 'Asha', f: 2, r: true }, { n: 'Dev', f: 3, r: false }];
+  const count = who.filter(w => w.r).length;
+  const dots = who.map(w => `<div class="rdy" data-r="${w.r ? 1 : 0}"><span class="av" style="background:${FACES[w.f]};box-shadow:0 0 0 .5cqw var(--t-sheet),0 0 0 .9cqw ${w.r ? 'var(--t-mint)' : 'transparent'}">${w.n[0]}</span>${w.me ? 'You' : w.n}<span>${w.r ? 'Ready' : '…'}</span></div>`).join('');
+  return `<div class="felt"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Round complete">
+    <div><div class="eyebrow">Round 4 complete</div><h3 class="title" style="color:var(--t-mint)">Bid made</h3></div>
+    <div class="scorebig"><div><b style="color:var(--t-ta)">19</b><span>Your team</span></div><em>of 28</em><div><b style="color:var(--t-tb)">9</b><span>Them</span></div></div>
+    <p class="hint">Game points: <b>+1</b> for your team · match <b>7 – 5</b> of 15</p>
+    <div><div class="lab" style="text-align:center;margin-left:0">${count} of ${who.length} ready</div><div class="readies">${dots}</div></div>
+    <div class="foot"><button class="btn box" data-a="home">Home</button><button class="btn box gold" data-a="ready" ${r.me ? 'disabled' : ''}>${r.me ? 'Waiting for Dev…' : 'Ready'}</button></div>
+  </section>`;
+}
+
+function closedHtml() {
+  return `<div class="felt"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="The table closed">
+    <div><div class="eyebrow">Meera's table</div><h3 class="title">The table closed</h3></div>
+    <p class="hint" style="text-align:left">Meera left, so the match has ended. The score was <b>7 – 5</b> to your team.</p>
+    <div class="foot" style="grid-template-columns:1fr"><button class="btn box gold" data-a="home">${svg('play')}Back to the start</button></div>
+  </section>`;
+}
+
+const SCREENS = { start: startHtml, host: hostHtml, join: joinHtml, net: netHtml, wait: waitHtml, drop: dropHtml, ready: readyHtml, closed: closedHtml };
+
+function paint(which) {
+  const el = document.getElementById('s-' + which);
+  const a = document.activeElement;
+  const keep = a && el.contains(a) && (a.dataset.name !== undefined || a.dataset.code !== undefined) ? [a.dataset.name !== undefined ? 'data-name' : 'data-code', a.selectionStart] : null;
+  el.innerHTML = SCREENS[which]();
+  if (keep) { const n = el.querySelector(`[${keep[0]}]`); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(keep[1], keep[1]); } catch (e) {} } }
+}
+const paintAll = () => Object.keys(SCREENS).forEach(paint);
+
+function theme(key) {
+  themeKey = key; const t = THEMES[key];
+  document.querySelectorAll('.stage').forEach(s => {
+    const set = (n, v) => s.style.setProperty('--t-' + n, v);
+    Object.entries({ ui: t.ui + ', sans-serif', disp: t.disp + ', serif', dispw: t.dw, dispi: t.di, hud: t.hud, line: t.line, fg: t.fg, dim: t.dim, acc: t.acc, accfg: t.accfg, sheet: t.sheet,
+      ta: t.ta, tb: t.tb, room: t.room, felt: t.felt, rail: t.rail, scrim: t.scrim, rp: t.rp, rb: t.rb, rc: t.rc, ri: t.ri, rs: t.rs, rk: t.rk, rcell: t.rcell, mint: '#7ED6A8', coral: '#E8694C' }).forEach(([n, v]) => set(n, v));
+    s.classList.toggle('chamfer', !!t.k);
+  });
+  document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === key)));
+  paintAll();
+}
+document.getElementById('themes').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}" aria-pressed="false">${t.name}</button>`).join('');
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.name !== undefined) { L.start.name = t.value.replace(/[^\p{L}\p{N} .'-]/gu, ''); paint('start'); }
+  if (t.dataset.code !== undefined) { L.join.code = t.value.toUpperCase().replace(/[^A-HJ-NP-Z]/g, '').slice(0, 4); L.join.state = ''; paint('join'); }
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('button'); if (!c) return;
+  const d = c.dataset, scr = c.closest('.stage');
+  if (d.t) return theme(d.t);
+  if (d.demo === 'add') { const h = L.host; if (h.people.length < 4) { const p = POOL.find(p => !h.people.some(q => q.n === p.n)); h.people.push(p); h.fresh = p.n; } return paint('host'); }
+  if (d.demo === 'drop') { const h = L.host; if (h.people.length > 1) h.people.pop(); h.fresh = ''; return paint('host'); }
+  if (d.reset === 'join') { L.join = { code: '', state: '' }; return paint('join'); }
+  if (d.reset === 'ready') { L.ready.me = false; return paint('ready'); }
+  if (d.mode) { L.mode = d.mode; return paintAll(); }
+  if (d.face) { L.start.face = +d.face; return paint('start'); }
+  if (d.pick) { L.start.picked = d.pick; return paint('start'); }
+  if (d.room) { L.join.code = d.room; L.join.state = 'joining'; return paint('join'); }
+  if (d.a === 'join') { L.join.state = L.join.code === 'KQPM' ? 'joining' : 'bad'; return paint('join'); }
+  if (d.a === 'ready') { L.ready.me = true; return paint('ready'); }
+});
+theme('deco');
+
+// Parity mode for the Unity comparison: #parity=<screen>-<theme> shows one screen at 1080 x 2340 and lists element rects in #dump.
+(function () {
+  const m = /^#parity=(start|host|join|net|wait|drop|ready|closed)-(deco|heir|tour|obs)$/.exec(location.hash);
+  if (!m) return;
+  document.body.classList.add('par');
+  document.querySelectorAll('figure').forEach(f => f.classList.toggle('on', f.querySelector('.stage').dataset.s === m[1]));
+  document.querySelectorAll('.wrap > .sec').forEach(s => s.hidden = true);
+  if (m[1] === 'host') { L.host.people = [{ n: 'Dhanya', f: 0 }, { n: 'Asha', f: 2 }, { n: 'Dev', f: 3 }]; L.host.fresh = ''; }
+  theme(m[2]);
+  const dump = () => {
+    const scr = document.getElementById('s-' + m[1]), r0 = scr.getBoundingClientRect(), out = [];
+    scr.querySelectorAll('.panel, .panel *, .toast, .toast *').forEach(n => {
+      const r = n.getBoundingClientRect();
+      const own = [...n.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent.trim()).join(' ');
+      out.push([n.tagName.toLowerCase() + (n.className && n.className.baseVal === undefined ? '.' + String(n.className).replace(/ /g, '.') : ''), (r.left - r0.left).toFixed(1), (r.top - r0.top).toFixed(1), r.width.toFixed(1), r.height.toFixed(1), own].join('|'));
+    });
+    const pre = document.createElement('pre'); pre.id = 'dump'; pre.textContent = 'DUMP\n' + out.join('\n') + '\nENDDUMP'; document.body.appendChild(pre);
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(dump, 300));
+})();
+</script>
+</body></html>

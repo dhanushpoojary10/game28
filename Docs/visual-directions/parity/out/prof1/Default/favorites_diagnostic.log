@@ -1,0 +1,16 @@
+2026-12-02 09:04:33.125: [INFO] CurrentProfilePath: D:\Unity\Projects\Game28\Docs\visual-directions\parity\out\prof1\Default
+2026-12-02 09:04:33.125: [INFO] Profiles total count: 1
+2026-12-02 09:04:33.125: [INFO] Profile: name=Profile 1 path=D:\Unity\Projects\Game28\Docs\visual-directions\parity\out\prof1\Default lastActive=2026-12-02T09:04:33.089Z
+2026-12-02 09:04:33.125: [INFO] LastUsedProfileDir: D:\Unity\Projects\Game28\Docs\visual-directions\parity\out\prof1\Default
+2026-12-02 09:04:33.125: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\Unity\Projects\Game28\Docs\visual-directions\parity\out\prof1\Default lastActive=2026-12-02T09:04:33.089Z
+2026-12-02 09:04:33.125: [INFO] OnDoneLoading sync enabled: 0
+2026-12-02 09:04:33.125: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-02 09:04:33.125: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-02 09:04:33.125: [INFO] BookmarksSnapshot Startup total=3 bar=3 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-02 09:04:33.128: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-02 09:04:34.215: [INFO] VisibilityChanged: 0
+2026-12-02 09:04:36.662: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-02 09:04:36.666: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-02 09:04:36.669: [INFO] Primary account changed.
+2026-12-02 09:04:36.669: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-12-02 09:04:36.861: [INFO] BookmarksSnapshot Shutdown total=3 bar=3 other=0 mobile=0 showBar=0 showBarNTP=1

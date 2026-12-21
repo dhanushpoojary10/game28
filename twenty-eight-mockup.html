@@ -1,0 +1,1750 @@
+<title>28 Table Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manjari:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: header with screen jumps on top; phone mockup left, design notes right (stacked on narrow widths).
+     Page chrome is themed light/dark; the phone is one committed visual world: deep green felt, gold trim, cream cards. */
+  :root {
+    --bg: #EDF1EE; --fg: #14201B; --muted: #586A61; --line: #D0DAD4; --surface: #FFFFFF; --link: #0E6A4D; --chip-on: #14201B; --chip-on-fg: #EDF1EE;
+    --bezel: #15211C;
+    --felt-1: #14503F; --felt-2: #0C3429; --felt-3: #071F18;
+    --paper: #F8F0DD; --paper-edge: #D9C9A0; --ink: #17211D; --suit-red: #C4362A; --suit-lite: #FF8A74;
+    --gold: #E2B24B; --gold-deep: #A87A22; --coral: #E8694C; --mint: #7ED6A8;
+    --txt: #EAF3EC; --txt-dim: #9DB8AB; --glass: rgba(255,255,255,.07); --glass-2: rgba(255,255,255,.13);
+    --back: #7A1F2A; --sheet: #0F2B23; --scrim: rgba(3,14,10,.58); --well: rgba(0,0,0,.25);
+    --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --f-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --f-ml: 'Manjari', 'Noto Sans Malayalam', 'Nirmala UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0C1411; --fg: #E6EFEA; --muted: #8FA399; --line: #22332B; --surface: #121D18; --link: #6FD3A8; --chip-on: #E6EFEA; --chip-on-fg: #0C1411; --bezel: #050A08; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #0C1411; --fg: #E6EFEA; --muted: #8FA399; --line: #22332B; --surface: #121D18; --link: #6FD3A8; --chip-on: #E6EFEA; --chip-on-fg: #0C1411; --bezel: #050A08; color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .page { max-width: 1120px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .head { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+  .head > div { min-width: 0; }
+  h1 { font: 800 clamp(1.7rem, 4vw, 2.4rem)/1.05 var(--f-display); letter-spacing: -.02em; margin: 0 0 6px; text-wrap: balance; }
+  .lead { margin: 0; color: var(--muted); max-width: 56ch; }
+  .jumps { display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
+  .jump { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 13px; }
+  .jump:hover { border-color: var(--muted); }
+  .jump[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-fg); border-color: var(--chip-on); }
+  .jump:focus-visible, .btn:focus-visible, .icon:focus-visible, .hc:focus-visible, .suit-btn:focus-visible, .seg button:focus-visible, .tile:focus-visible, .daily:focus-visible, .av:focus-visible, .chip:focus-visible, .switch:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+  .stage { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 940px) { .stage { grid-template-columns: 400px minmax(0, 1fr); } }
+
+  .notes { min-width: 0; display: grid; gap: 22px; }
+  .notes h2 { font: 700 1.05rem/1.2 var(--f-display); margin: 0 0 4px; }
+  .notes p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .notes .try { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; color: var(--fg); }
+  .notes .try b { font-family: var(--f-display); }
+  .notes ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; max-width: 62ch; }
+  .note-grid { display: grid; gap: 18px 28px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .note-grid > div { min-width: 0; }
+  .simp { border-top: 1px solid var(--line); padding-top: 18px; }
+
+  /* ---------- phone ---------- */
+  .phone { width: min(100%, 400px); height: 812px; margin: 0 auto; padding: 10px; border-radius: 48px; background: var(--bezel); box-shadow: 0 34px 60px -26px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.07); }
+  .screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: var(--felt-3); color: var(--txt); font-family: var(--f-body); -webkit-tap-highlight-color: transparent; }
+  .screen[data-lang="ml"] { font-family: var(--f-ml), var(--f-body); }
+  @media (max-width: 480px) { .phone { padding: 6px; border-radius: 34px; height: 790px; } .screen { border-radius: 28px; } }
+  .view { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .view.sub, #home { background: radial-gradient(120% 70% at 50% 22%, var(--felt-1), var(--felt-2) 58%, var(--felt-3)); }
+  .sv { width: 1em; height: 1em; fill: currentColor; flex: none; }
+  .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .sg-S, .sg-C { color: var(--txt); } .sg-H, .sg-D { color: var(--suit-lite); }
+
+  .btn { font-weight: 700; font-size: 15px; border-radius: 14px; padding: 12px 18px; border: 1px solid transparent; min-height: 46px; background: var(--glass); color: var(--txt); }
+  .btn.primary { background: linear-gradient(var(--gold), #CDA03F); color: #1D1606; box-shadow: 0 8px 18px -8px rgba(226,178,75,.8); }
+  .btn.ghost { background: var(--glass); border-color: var(--glass-2); }
+  .btn.pair { background: transparent; border-color: var(--gold); color: var(--gold); }
+  .btn.sm { min-height: 34px; padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+  .btn[disabled] { opacity: .4; cursor: not-allowed; box-shadow: none; }
+  .btn.pulse { animation: btnPulse 1.4s ease-in-out infinite; }
+  @keyframes btnPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(226,178,75,.55), 0 8px 18px -8px rgba(226,178,75,.8); } 50% { box-shadow: 0 0 0 8px rgba(226,178,75,0), 0 8px 18px -8px rgba(226,178,75,.8); } }
+  .icon { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--glass-2); background: var(--glass); display: grid; place-items: center; padding: 0; flex: none; }
+  .icon .wv.off, .icon .slash { display: none; } .icon.muted .wv { display: none; } .icon.muted .slash { display: inline; }
+  .mic .mslash { display: none; }
+  .mic[data-mode="off"] { color: var(--txt-dim); } .mic[data-mode="off"] .mslash { display: inline; }
+  .mic[data-mode="ptt"] { color: var(--gold); border-color: var(--gold); }
+  .mic[data-mode="open"] { color: var(--mint); border-color: var(--mint); }
+  .row { display: flex; gap: 10px; } .row > .btn { flex: 1; }
+  .seg { display: inline-flex; background: var(--glass); border: 1px solid var(--glass-2); border-radius: 999px; padding: 3px; flex: none; }
+  .seg button { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 12px; color: var(--txt-dim); }
+  .seg.sm button { padding: 5px 10px; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+  .seg button[disabled] { opacity: .5; cursor: not-allowed; }
+  .chip { border: 1px solid var(--glass-2); background: var(--glass); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; }
+  .chip[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .chip.ghosty { border-style: dashed; color: var(--txt-dim); background: transparent; }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pchip { display: inline-flex; }
+  .pchip .chip:first-child:not(:last-child) { border-radius: 999px 0 0 999px; }
+  .pchip .chip.x { border-radius: 0 999px 999px 0; border-left: 0; padding: 6px 10px; color: var(--txt-dim); }
+  .pchip .chip[aria-pressed="true"] + .chip.x { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .saverow { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--glass-2); }
+  .saverow input { flex: 1; min-width: 0; background: var(--well); border: 1px solid var(--glass-2); border-radius: 10px; padding: 7px 10px; color: var(--txt); }
+  .langsel { background: var(--glass); border: 1px solid var(--glass-2); border-radius: 999px; padding: 8px 12px; color: var(--txt); font-weight: 700; font-size: 12px; }
+  .langsel option { color: var(--ink); background: var(--paper); }
+  .switch { width: 46px; height: 26px; border-radius: 999px; border: 0; background: var(--glass-2); position: relative; flex: none; padding: 0; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--txt); transition: left .2s; }
+  .switch[aria-pressed="true"] { background: var(--mint); } .switch[aria-pressed="true"]::after { left: 23px; background: var(--felt-3); }
+  .err { margin: 0; color: var(--suit-lite); font-size: 13px; font-weight: 600; }
+  .eyebrow { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--txt-dim); }
+  .hintp { margin: 0; font-size: 13px; color: var(--txt-dim); }
+  .hintp b { color: var(--txt); }
+  .spacer { flex: 1; }
+
+  /* avatars */
+  .av { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 800 19px var(--f-display); color: #1D1606; background: var(--tc); box-shadow: 0 0 0 3px var(--felt-2), 0 0 0 5px var(--tc); border: 0; padding: 0; flex: none; }
+  button.av { cursor: pointer; }
+  .av.sm { width: 28px; height: 28px; font-size: 12px; box-shadow: none; }
+  .av.lg { width: 56px; height: 56px; font-size: 22px; box-shadow: 0 0 0 3px var(--sheet), 0 0 0 5px var(--tc); }
+  .av.xl { width: 88px; height: 88px; font-size: 36px; box-shadow: 0 0 0 4px var(--felt-2), 0 0 0 7px var(--tc); }
+  .av.ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--glass-2); }
+  .t0 { --tc: var(--gold); } .t1 { --tc: var(--coral); }
+
+  /* cards */
+  .card { --ch: calc(var(--cw) * 1.47); position: relative; flex: none; width: var(--cw); height: var(--ch); border-radius: calc(var(--cw) * .13); background: var(--paper); color: var(--ink); font-family: var(--f-display); user-select: none; box-shadow: inset 0 0 0 1px var(--paper-edge), 0 8px 14px -6px rgba(0,0,0,.6); }
+  .card.red { color: var(--suit-red); }
+  .card .cr { position: absolute; top: calc(var(--cw) * .09); left: calc(var(--cw) * .1); display: flex; flex-direction: column; align-items: center; line-height: 1; gap: 1px; }
+  .card .cr b { font-size: calc(var(--cw) * .34); font-weight: 800; letter-spacing: -.03em; }
+  .card .cr .sv { font-size: calc(var(--cw) * .22); }
+  .card .big { position: absolute; right: calc(var(--cw) * .09); bottom: calc(var(--cw) * .09); font-size: calc(var(--cw) * .5); }
+  .card .pt { position: absolute; top: calc(var(--cw) * .08); right: calc(var(--cw) * .08); min-width: calc(var(--cw) * .27); height: calc(var(--cw) * .27); border-radius: 999px; background: var(--ink); color: var(--gold); font: 700 calc(var(--cw) * .19)/calc(var(--cw) * .27) var(--f-body); text-align: center; }
+  .card.back { background: var(--back); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--gold-deep), 0 8px 14px -6px rgba(0,0,0,.6); }
+  .card.back::after { content: ""; position: absolute; inset: 6px; border-radius: 4px; background: repeating-linear-gradient(45deg, transparent 0 5px, rgba(226,178,75,.5) 5px 6px), repeating-linear-gradient(-45deg, transparent 0 5px, rgba(226,178,75,.5) 5px 6px); }
+
+  /* ---------- home ---------- */
+  #home { align-items: center; justify-content: space-between; text-align: center; padding: 0 18px 16px; }
+  .trim { align-self: stretch; height: 9px; flex: none; background: linear-gradient(var(--gold) 0 2px, transparent 2px 4px, var(--gold) 4px 6px, transparent 6px); }
+  #home .trim { margin: 0 -18px; }
+  .prof { align-self: stretch; display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 12px; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-2); text-align: left; }
+  .prof .av { width: 34px; height: 34px; font-size: 14px; box-shadow: none; }
+  .prof .pm { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.2; }
+  .xpbar { height: 5px; border-radius: 3px; background: var(--glass-2); overflow: hidden; margin-top: 5px; }
+  .xpbar i { display: block; height: 100%; background: var(--gold); border-radius: 3px; transition: width .6s; }
+  .rankchip { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(226,178,75,.15); color: var(--gold); white-space: nowrap; }
+  .home-fan { display: flex; justify-content: center; align-items: flex-end; height: 118px; margin-top: 6px; }
+  .home-fan .card { --cw: 64px; margin-left: -27px; transform-origin: 50% 130%; transform: translateY(var(--ty)) rotate(var(--rot)); animation: homeIn .7s cubic-bezier(.2,.9,.25,1) backwards; animation-delay: calc(var(--i) * 90ms); }
+  .home-fan .card:first-child { margin-left: 0; }
+  @keyframes homeIn { from { opacity: 0; transform: translateY(80px) rotate(0); } }
+  .logo28 { font: 800 86px/.9 var(--f-display); letter-spacing: -.05em; margin: 8px 0 0; background: linear-gradient(180deg, #F8DC8E, var(--gold) 55%, var(--gold-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .logo-ml { font: 700 24px/1.3 var(--f-ml); color: var(--paper); margin: 0; }
+  .tagline { margin: 2px 0 0; color: var(--txt-dim); font-size: 13px; }
+  .modes { display: grid; gap: 8px; width: 100%; }
+  .tile { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--glass); border: 1px solid var(--glass-2); border-radius: 16px; padding: 9px 14px; min-height: 56px; color: var(--txt); }
+  .tile .ti { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--glass-2); flex: none; }
+  .tile .tt { flex: 1; min-width: 0; line-height: 1.25; }
+  .tile b { display: block; font-size: 15px; }
+  .tile small { display: block; font-size: 12px; color: var(--txt-dim); font-weight: 500; }
+  .tile .chev { opacity: .55; }
+  .tile.primary { background: linear-gradient(var(--gold), #CDA03F); color: #1D1606; border-color: transparent; box-shadow: 0 8px 18px -8px rgba(226,178,75,.8); }
+  .tile.primary small { color: #5A4413; } .tile.primary .ti { background: rgba(0,0,0,.12); }
+  .daily { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 1px dashed rgba(226,178,75,.55); border-radius: 16px; padding: 8px 14px; background: transparent; color: var(--txt); min-height: 52px; }
+  .daily .num { font: 800 18px var(--f-display); color: var(--gold); min-width: 46px; }
+  .daily b { display: block; font-size: 14px; } .daily small { display: block; color: var(--txt-dim); font-size: 12px; }
+  .home-set { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 8px; }
+
+  /* ---------- sub screens ---------- */
+  .pagehead { display: flex; align-items: center; gap: 10px; padding: 12px 14px 6px; }
+  .pagehead h2 { font: 700 20px var(--f-display); margin: 0; flex: 1; min-width: 0; }
+  .pagehead small { color: var(--txt-dim); font-size: 12px; font-weight: 600; }
+  .body { flex: 1; min-height: 0; overflow: auto; padding: 6px 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .lede { margin: 0; color: var(--txt-dim); font-size: 13.5px; }
+  .teamblk { display: grid; gap: 8px; padding: 10px 12px; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-2); }
+  .teamblk h3, .teamcol h3 { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--tc); }
+  .srow { display: flex; align-items: center; gap: 8px; }
+  .srow input { flex: 1; min-width: 0; background: var(--well); border: 1px solid var(--glass-2); border-radius: 10px; padding: 7px 10px; color: var(--txt); font-weight: 600; }
+  .rulebox { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-2); }
+  .rulebox > div { flex: 1; min-width: 0; }
+  .rulebox small { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--txt-dim); font-weight: 700; }
+  .rulebox b { font-size: 13px; }
+  .joinbox label { font-size: 12px; font-weight: 700; color: var(--txt-dim); display: block; margin-bottom: 6px; }
+  .joinrow { display: flex; gap: 8px; }
+  .joinrow input { flex: 1; min-width: 0; background: var(--well); border: 1px solid var(--glass-2); border-radius: 12px; padding: 9px 12px; font: 700 17px var(--f-display); letter-spacing: .2em; text-transform: uppercase; color: var(--txt); }
+  .voicenote { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--txt-dim); padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--glass-2); }
+  .voicenote b { color: var(--txt); }
+  .mini-h { margin: 2px 0 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--txt-dim); }
+  .friends { list-style: none; margin: 0; padding: 0; }
+  .friends li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--glass-2); }
+  .friends .fn { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .friends small { display: block; color: var(--txt-dim); font-weight: 500; font-size: 12px; }
+  .st { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); flex: none; }
+  .st.busy { background: var(--gold); } .st.away { background: var(--txt-dim); }
+  .radar { width: 124px; height: 124px; border-radius: 50%; margin: 8px auto 0; border: 2px solid rgba(226,178,75,.3); position: relative; display: grid; place-items: center; flex: none; }
+  .radar::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(226,178,75,.5), transparent 30%); animation: spin 1.6s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .mm-status { text-align: center; margin: 0; font-weight: 700; }
+  .mm-time { text-align: center; margin: -8px 0 0; color: var(--txt-dim); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .teamcol { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .slot { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-2); min-height: 54px; min-width: 0; animation: fade .3s; }
+  .slot.empty { background: transparent; border-style: dashed; }
+  .slot .sn { min-width: 0; flex: 1; line-height: 1.2; }
+  .slot b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slot small { color: var(--txt-dim); font-size: 11px; }
+  .rd { width: 8px; height: 8px; border-radius: 50%; background: var(--txt-dim); flex: none; }
+  .rd.ok { background: var(--mint); }
+  .codebox { text-align: center; display: grid; gap: 6px; padding: 12px; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-2); }
+  .code { font: 800 34px/1 var(--f-display); letter-spacing: .14em; color: var(--gold); }
+  .rrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--glass-2); font-weight: 600; font-size: 14px; }
+  .rrow small { display: block; color: var(--txt-dim); font-size: 12px; font-weight: 500; }
+  .rrow.dis { opacity: .6; }
+
+  /* ---------- game ---------- */
+  #game { background: radial-gradient(130% 80% at 50% 36%, var(--felt-1) 0%, var(--felt-2) 55%, var(--felt-3) 100%); }
+  .topbar { display: flex; align-items: center; gap: 6px; padding: 12px 12px 6px; }
+  .chips { display: flex; gap: 6px; flex: 1; justify-content: center; min-width: 0; }
+  .stat { display: flex; flex-direction: column; gap: 1px; background: var(--glass); border: 1px solid var(--glass-2); border-radius: 12px; padding: 4px 10px; min-width: 64px; line-height: 1.1; }
+  .stat small { font: 700 9px var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--txt-dim); }
+  .stat b { font: 700 15px var(--f-display); display: flex; align-items: center; gap: 5px; min-height: 18px; }
+  .stat b .sv { font-size: 15px; } .stat b span { font-size: 13px; }
+  .stat b .lock { color: var(--gold); }
+  .topbar .acts { display: flex; gap: 6px; }
+
+  .score { display: flex; align-items: flex-end; gap: 10px; padding: 18px 14px 4px; }
+  .score .side { display: flex; align-items: baseline; gap: 5px; line-height: 1; }
+  .score .side b { font: 800 22px var(--f-display); font-variant-numeric: tabular-nums; }
+  .score .side small { font-size: 11px; font-weight: 700; color: var(--txt-dim); letter-spacing: .04em; white-space: nowrap; }
+  .score .side.r { flex-direction: row-reverse; }
+  .score .side.l b { color: var(--gold); } .score .side.r b { color: var(--coral); }
+  .pips { position: relative; flex: 1; min-width: 0; padding-bottom: 3px; }
+  .pipsrow { display: grid; grid-template-columns: repeat(28, 1fr); gap: 2px; height: 11px; }
+  .pip { background: var(--glass-2); border-radius: 2px; transition: background .4s; }
+  .pip.p0 { background: var(--gold); } .pip.p1 { background: var(--coral); }
+  .flag { position: absolute; bottom: calc(100% - 1px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; transition: left .4s; pointer-events: none; }
+  .flag b { font: 700 10px/1 var(--f-body); padding: 3px 6px; border-radius: 6px; background: var(--tc); color: #1D1606; }
+  .flag::after { content: ""; width: 2px; height: 8px; background: var(--tc); }
+
+  .table { position: relative; flex: 1; min-height: 0; }
+  .table::before { content: ""; position: absolute; left: 50%; top: 50%; width: 270px; height: 250px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(226,178,75,.2); box-shadow: inset 0 0 60px rgba(0,0,0,.25); }
+  .table::after { content: "28"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font: 800 130px var(--f-display); color: rgba(255,255,255,.045); pointer-events: none; letter-spacing: -.05em; }
+
+  .seat { position: absolute; width: 84px; display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 2; }
+  .pos-n { top: 6px; left: 50%; margin-left: -42px; }
+  .pos-w { left: 4px; top: 50%; margin-top: -54px; }
+  .pos-e { right: 4px; top: 50%; margin-top: -54px; }
+  .pos-s { left: 6px; bottom: 0; }
+  .seat.active .av { animation: ring 1.3s ease-in-out infinite; }
+  @keyframes ring { 0%,100% { box-shadow: 0 0 0 3px var(--felt-2), 0 0 0 5px var(--tc), 0 0 0 5px transparent; } 50% { box-shadow: 0 0 0 3px var(--felt-2), 0 0 0 5px var(--tc), 0 0 0 11px rgba(255,255,255,0); } }
+  .seat.active:not(.timed) .av::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--tc); opacity: 0; animation: ripple 1.3s ease-out infinite; }
+  @keyframes ripple { 0% { transform: scale(.85); opacity: .8; } 100% { transform: scale(1.25); opacity: 0; } }
+  .seat.speaking .av::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--mint); animation: talk .45s ease-in-out infinite alternate; }
+  @keyframes talk { to { inset: -10px; opacity: .35; } }
+  .av .tm { position: absolute; inset: -9px; border-radius: 50%; display: none; background: conic-gradient(var(--tmc, var(--mint)) calc(var(--p, 1) * 360deg), rgba(255,255,255,.08) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); }
+  .seat.timed .av .tm { display: block; } .seat.low { --tmc: var(--coral); }
+  .secs { position: absolute; left: 58px; top: 40px; font: 800 11px/1 var(--f-body); padding: 3px 6px; border-radius: 999px; background: var(--paper); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .seat.low .secs { background: var(--coral); color: #1D1606; }
+  .mutb { position: absolute; right: -6px; bottom: -6px; width: 19px; height: 19px; border-radius: 50%; background: var(--felt-3); color: var(--coral); display: grid; place-items: center; }
+  .mutb .ic { width: 12px; height: 12px; }
+  .seat.offline .av { filter: grayscale(.9) brightness(.6); }
+  .meta { display: flex; flex-direction: column; align-items: center; line-height: 1.15; margin-top: 3px; max-width: 84px; }
+  .meta b { font-size: 12.5px; font-weight: 700; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .role { font-style: normal; font-size: 10px; font-weight: 600; color: var(--txt-dim); white-space: nowrap; }
+  .role.bidtag { background: var(--gold); color: #1D1606; padding: 1px 7px; border-radius: 999px; font-weight: 800; }
+  .seat.offline .role { color: var(--coral); }
+  .cnt { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--txt-dim); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .mini { width: 9px; height: 13px; border-radius: 2px; background: var(--back); box-shadow: inset 0 0 0 1px var(--gold-deep); }
+  .tchip { position: absolute; top: 4px; left: 64px; width: 26px; height: 38px; perspective: 260px; }
+  .pos-e .tchip { left: auto; right: 64px; }
+  .tflip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.35,.5,1); }
+  .tchip.open .tflip { transform: rotateY(180deg); }
+  .tf { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 5px; display: grid; place-items: center; }
+  .tf.bk { background: var(--back); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--gold-deep); }
+  .tf.ft { transform: rotateY(180deg); background: var(--paper); font-size: 17px; box-shadow: inset 0 0 0 1px var(--paper-edge); }
+  .tf.ft.red { color: var(--suit-red); } .tf.ft.blk { color: var(--ink); }
+  .tchip .lk { position: absolute; right: -6px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); color: #1D1606; display: grid; place-items: center; font-size: 9px; transition: opacity .3s; }
+  .tchip.open .lk { opacity: 0; }
+  .tchip .peek { position: absolute; left: -5px; top: -5px; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); font-size: 9px; display: none; place-items: center; }
+  .tchip.mine:not(.open) .peek { display: grid; }
+  .peek.red { color: var(--suit-red); } .peek.blk { color: var(--ink); }
+  .bub { position: absolute; bottom: calc(100% - 2px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--paper); color: var(--ink); font: 700 12px var(--f-body); padding: 4px 10px; border-radius: 12px; box-shadow: 0 6px 12px -4px rgba(0,0,0,.5); animation: bubIn .25s cubic-bezier(.2,1.4,.4,1); z-index: 5; }
+  .pos-n .bub { bottom: auto; top: 6px; left: 80px; transform: none; }
+  .pos-w .bub { left: 0; transform: none; } .pos-e .bub { left: auto; right: 0; transform: none; } .pos-s .bub { left: 0; transform: none; }
+  @keyframes bubIn { from { opacity: 0; margin-bottom: -8px; } }
+  .pop { position: absolute; top: 0; left: 50%; font: 800 22px var(--f-display); color: var(--tc); text-shadow: 0 2px 8px rgba(0,0,0,.6); animation: pop 1.2s ease-out forwards; pointer-events: none; z-index: 6; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.7); } 25% { opacity: 1; transform: translate(-50%, -8px) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -44px) scale(1); } }
+
+  .trick { position: absolute; left: 50%; top: 50%; width: 200px; height: 170px; transform: translate(-50%, -50%); z-index: 3; }
+  .tcard { --cw: 52px; --sx: 0px; --sy: 0px; position: absolute; left: 50%; top: 50%; margin: -38px 0 0 -26px; transform: translate(var(--x), var(--y)) rotate(var(--r)); animation: fly .4s cubic-bezier(.2,.9,.25,1) backwards; transition: transform .5s cubic-bezier(.5,0,.8,.4), opacity .5s, box-shadow .3s; }
+  .tcard.s { --x: 0px; --y: 40px; --fx: 0px; --fy: 170px; }
+  .tcard.e { --x: 44px; --y: 0px; --fx: 190px; --fy: 0px; }
+  .tcard.n { --x: 0px; --y: -40px; --fx: 0px; --fy: -170px; }
+  .tcard.w { --x: -44px; --y: 0px; --fx: -190px; --fy: 0px; }
+  @keyframes fly { from { transform: translate(var(--fx), var(--fy)) rotate(0deg) scale(1.2); opacity: .25; } }
+  .tcard.win { box-shadow: 0 0 0 2px var(--gold), 0 0 26px 4px rgba(226,178,75,.65); z-index: 9 !important; }
+  .trick.sweep .tcard { transform: translate(var(--sx), var(--sy)) rotate(var(--r)) scale(.35); opacity: 0; }
+  .trick.sw-s .tcard { --sx: 0px; --sy: 210px; } .trick.sw-e .tcard { --sx: 200px; --sy: 0px; } .trick.sw-n .tcard { --sx: 0px; --sy: -210px; } .trick.sw-w .tcard { --sx: -200px; --sy: 0px; }
+
+  .banner { position: absolute; left: 50%; top: calc(50% + 104px); transform: translate(-50%, 14px); opacity: 0; pointer-events: none; z-index: 8; display: flex; align-items: center; gap: 8px; background: var(--paper); color: var(--ink); padding: 8px 14px; border-radius: 999px; font: 700 13px var(--f-body); white-space: nowrap; box-shadow: 0 12px 24px -8px rgba(0,0,0,.6); transition: opacity .25s, transform .35s cubic-bezier(.2,1.3,.4,1); max-width: 94%; overflow: hidden; text-overflow: ellipsis; }
+  .banner.show { opacity: 1; transform: translate(-50%, 0); }
+  .banner .sv { font-size: 15px; } .banner .red { color: var(--suit-red); }
+
+  .dock { flex: none; padding: 0 0 8px; }
+  .hint { min-height: 22px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--txt-dim); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 16px; }
+  .hint b { color: var(--txt); }
+  .hint .sv { font-size: 13px; }
+  .hint .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  .btns { min-height: 52px; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 4px 16px; }
+  .hand { position: relative; height: 126px; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 8px; }
+  .hc { --cw: 62px; margin-left: -27px; transform-origin: 50% 150%; transform: translateY(calc(var(--ty, 0px) + var(--lift, 0px) + var(--dy, 0px))) rotate(var(--rot, 0deg)); transition: transform .28s cubic-bezier(.2,.9,.25,1), filter .25s, box-shadow .25s; }
+  .hc:first-child { margin-left: 0; }
+  .hc.deal { animation: dealIn .5s cubic-bezier(.2,.9,.25,1) backwards; animation-delay: calc(var(--i) * 55ms); }
+  @keyframes dealIn { from { opacity: 0; transform: translateY(170px) rotate(0deg); } }
+  .hc.ok { --lift: -12px; cursor: grab; touch-action: none; box-shadow: inset 0 0 0 1px var(--paper-edge), 0 0 0 2px var(--gold), 0 10px 18px -6px rgba(0,0,0,.65); }
+  .hc.ok:hover { --lift: -24px; }
+  .hc.ok.drag { transition: none; cursor: grabbing; }
+  .hc.dim { filter: brightness(.52) saturate(.6); }
+
+  .tray { position: absolute; left: 12px; right: 12px; bottom: 200px; z-index: 15; background: var(--sheet); border: 1px solid var(--glass-2); border-radius: 18px; padding: 10px; display: grid; gap: 8px; box-shadow: 0 18px 30px -10px rgba(0,0,0,.6); animation: rise .25s cubic-bezier(.2,.9,.25,1); }
+  .phr { display: flex; flex-wrap: wrap; gap: 6px; }
+  .phr button { background: var(--glass); border: 1px solid var(--glass-2); border-radius: 999px; padding: 6px 11px; font-weight: 600; font-size: 13px; }
+  .emo { display: flex; justify-content: space-between; }
+  .emo button { font-size: 22px; background: transparent; border: 0; padding: 2px 6px; border-radius: 10px; }
+  .emo button:hover, .phr button:hover { background: var(--glass-2); }
+
+  .scrim { position: absolute; inset: 0; background: var(--scrim); animation: fade .25s; z-index: 20; }
+  @keyframes fade { from { opacity: 0; } }
+  .sheet { position: absolute; z-index: 21; background: var(--sheet); border: 1px solid var(--glass-2); box-shadow: 0 24px 44px -10px rgba(0,0,0,.65); padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow: auto; animation: rise .38s cubic-bezier(.2,.9,.25,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+  .sheet.bidp { left: 10px; right: 10px; top: 76px; bottom: 150px; border-radius: 22px; }
+  .sheet.rulesp { left: 0; right: 0; bottom: 0; top: 64px; border-radius: 26px 26px 0 0; }
+  .sheet.housep { left: 0; right: 0; bottom: 0; max-height: 90%; border-radius: 26px 26px 0 0; gap: 8px; }
+  .sheet.pcp { left: 10px; right: 10px; bottom: 10px; border-radius: 22px; }
+  .sheet h2 { font: 700 20px/1.1 var(--f-display); margin: 0; }
+  .s-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .s-sub { font-size: 12px; color: var(--txt-dim); }
+  .bids { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .bids li { display: flex; align-items: center; gap: 10px; background: var(--glass); border-radius: 12px; padding: 6px 10px; min-height: 38px; }
+  .bids li.now { box-shadow: inset 0 0 0 1px var(--gold); }
+  .bids .who { flex: 1; font-weight: 600; font-size: 14px; min-width: 0; }
+  .pill { font: 800 14px var(--f-display); padding: 2px 10px; border-radius: 999px; background: var(--glass-2); font-variant-numeric: tabular-nums; }
+  .pill.hi { background: var(--gold); color: #1D1606; } .pill.wait { color: var(--txt-dim); font-weight: 600; font-family: var(--f-body); }
+  .bignum { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+  .bignum span { font: 800 60px/1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--gold); letter-spacing: -.03em; }
+  .bignum small { color: var(--txt-dim); font-weight: 600; }
+  #bslider { width: 100%; accent-color: var(--gold); height: 28px; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--txt-dim); margin-top: -6px; font-variant-numeric: tabular-nums; }
+  .suits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .suit-btn { display: flex; align-items: center; gap: 10px; background: var(--glass); border: 1px solid var(--glass-2); border-radius: 14px; padding: 10px 12px; font-weight: 700; text-align: left; }
+  .suit-btn .sv { font-size: 24px; }
+  .suit-btn small { display: block; font-weight: 500; color: var(--txt-dim); font-size: 11px; }
+  .suit-btn[aria-pressed="true"] { border-color: var(--gold); background: rgba(226,178,75,.14); }
+  .suit-btn[disabled] { opacity: .35; cursor: not-allowed; }
+
+  .rules-body { display: grid; gap: 14px; font-size: 14px; }
+  .rules-body p { margin: 0; color: var(--txt-dim); } .rules-body b { color: var(--txt); }
+  .ptrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ptcell { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--txt-dim); font-weight: 600; }
+  .ptcell .card { --cw: 46px; }
+  .rules-body ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--txt-dim); }
+  .rules-body ol b { color: var(--txt); }
+  .mockrule { font-size: 12px; border-top: 1px solid var(--glass-2); padding-top: 10px; color: var(--txt-dim); }
+
+  .pc-top { display: flex; gap: 14px; align-items: center; }
+  .pc-top h2 { margin: 0 0 2px; }
+  .statgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .statgrid div { background: var(--glass); border-radius: 12px; padding: 8px 6px; text-align: center; min-width: 0; }
+  .statgrid b { display: block; font: 800 16px var(--f-display); }
+  .statgrid small { font-size: 10.5px; color: var(--txt-dim); }
+  .pcbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pcbtns .btn { padding: 8px; font-size: 13px; }
+
+  .handoff { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 28px; background: radial-gradient(120% 70% at 50% 40%, var(--felt-1), var(--felt-3)); animation: fade .25s; }
+  .handoff h2 { margin: 6px 0 0; font: 800 28px/1.1 var(--f-display); text-wrap: balance; }
+  .handoff .hintp { max-width: 30ch; }
+
+  .modal { position: absolute; inset: 0; z-index: 22; display: grid; place-items: center; padding: 18px; background: var(--scrim); animation: fade .3s; }
+  .sum-card { width: 100%; max-height: 100%; overflow: auto; background: var(--sheet); border: 1px solid var(--glass-2); border-radius: 26px; padding: 20px 18px 18px; display: grid; gap: 12px; text-align: center; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); animation: rise .45s cubic-bezier(.2,.9,.25,1); }
+  .sum-card h2 { margin: 0; font: 800 26px/1.1 var(--f-display); text-wrap: balance; }
+  .sum-card h2.good { color: var(--mint); } .sum-card h2.bad { color: var(--coral); }
+  .bigscore { display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+  .bigscore div { display: flex; flex-direction: column; align-items: center; line-height: 1; gap: 4px; min-width: 0; }
+  .bigscore b { font: 800 50px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+  .bigscore small { font-size: 12px; font-weight: 700; color: var(--txt-dim); }
+  .bigscore .of { font: 700 14px var(--f-body); color: var(--txt-dim); padding-bottom: 8px; }
+  .bigscore .a b { color: var(--gold); } .bigscore .b b { color: var(--coral); }
+  .sum-card .pips { padding: 14px 0 0; }
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; text-align: left; }
+  .facts li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 2px; border-top: 1px solid var(--glass-2); font-size: 13.5px; color: var(--txt-dim); }
+  .facts li b { color: var(--txt); font-variant-numeric: tabular-nums; text-align: right; }
+  .xpline { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--txt-dim); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .xpline .xpbar { flex: 1; margin: 0; }
+
+  .toast { position: absolute; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--paper); color: var(--ink); padding: 9px 14px; border-radius: 14px; font: 700 13px var(--f-body); box-shadow: 0 12px 24px -8px rgba(0,0,0,.6); transition: opacity .25s, transform .35s cubic-bezier(.2,1.3,.4,1); width: max-content; max-width: 88%; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .copybox { position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 61; background: var(--sheet); border: 1px solid var(--glass-2); border-radius: 18px; padding: 12px; display: grid; gap: 8px; box-shadow: 0 18px 30px -10px rgba(0,0,0,.6); }
+  .copybox p { margin: 0; font-size: 13px; font-weight: 700; }
+  .copybox textarea { width: 100%; background: var(--well); color: var(--txt); border: 1px solid var(--glass-2); border-radius: 10px; padding: 8px; font: 500 13px var(--f-body); resize: none; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sp" viewBox="0 0 24 24"><path d="M12 2c-1 4-8 7.5-8 12.2A4.3 4.3 0 0 0 11 17.6c-.1 1.7-.8 3-2 4.4h6c-1.2-1.4-1.9-2.7-2-4.4a4.3 4.3 0 0 0 7-3.4C20 9.5 13 6 12 2z"/></symbol>
+    <symbol id="he" viewBox="0 0 24 24"><path d="M12 21.5C5 16.4 2.5 12.8 2.5 9A5 5 0 0 1 12 6.6 5 5 0 0 1 21.5 9c0 3.8-2.5 7.4-9.5 12.5z"/></symbol>
+    <symbol id="di" viewBox="0 0 24 24"><path d="M12 1.5l7.5 10.5L12 22.5 4.5 12z"/></symbol>
+    <symbol id="cl" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.6"/><circle cx="6.6" cy="14.2" r="4.6"/><circle cx="17.4" cy="14.2" r="4.6"/><path d="M12 12c0 4.5-1 7.3-3.2 10h6.4C13 19.3 12 16.5 12 12z"/></symbol>
+    <symbol id="lk" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 10V8a5 5 0 0 1 10 0v2h1.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10H7zm2 0h6V8a3 3 0 0 0-6 0v2z"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <header class="head">
+    <div>
+      <h1>28 table mockup</h1>
+      <p class="lead">A playable sketch of 28, the trick-taking card game, for players anywhere. Play against the computer, pass one phone around the table, or try the online flow with matchmaking, private rooms, table voice and house-rule presets.</p>
+    </div>
+    <div class="jumps" role="group" aria-label="Jump to a screen">
+      <button class="jump" data-jump="home" aria-pressed="true">Home</button>
+      <button class="jump" data-jump="bid" aria-pressed="false">Bidding</button>
+      <button class="jump" data-jump="table" aria-pressed="false">Table</button>
+      <button class="jump" data-jump="local" aria-pressed="false">Pass and play</button>
+      <button class="jump" data-jump="online" aria-pressed="false">Online</button>
+      <button class="jump" data-jump="lobby" aria-pressed="false">Private room</button>
+      <button class="jump" data-jump="summary" aria-pressed="false">Round result</button>
+      <button class="jump" data-jump="house" aria-pressed="false">House rules</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="phone">
+      <div class="screen" id="scr" data-lang="en">
+
+        <!-- HOME -->
+        <section class="view" id="home">
+          <div class="trim"></div>
+          <div class="prof">
+            <span class="av t0">Y</span>
+            <div class="pm">You · <span id="prof-lvl">Lv 7</span><div class="xpbar"><i id="prof-xp" style="width:68%"></i></div></div>
+            <span class="rankchip" id="prof-rank">Ace league · Tier 2</span>
+          </div>
+          <div class="home-fan" id="home-fan" aria-hidden="true"></div>
+          <div>
+            <h2 class="logo28">28</h2>
+            <p class="tagline" data-i18n="tagline">Bid. Hide the trump. Take the points.</p>
+          </div>
+          <div class="modes">
+            <button class="tile primary" id="go-bots">
+              <span class="ti"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></svg></span>
+              <span class="tt"><b data-i18n="vsBots">Play vs computer</b><small data-i18n="vsBotsSub">Offline · three computer players</small></span>
+              <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button class="tile" id="go-local">
+              <span class="ti"><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+              <span class="tt"><b data-i18n="local">Pass and play</b><small data-i18n="localSub">2 to 4 players on this phone</small></span>
+              <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button class="tile" id="go-online">
+              <span class="ti"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>
+              <span class="tt"><b data-i18n="online">Play online</b><small data-i18n="onlineSub">Quick match, private rooms, table voice</small></span>
+              <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button class="daily" id="go-daily">
+              <span class="num">#<span id="daily-no">1</span></span>
+              <span><b data-i18n="daily">Daily deal</b><small>Same cards for everyone today · best so far 22</small></span>
+            </button>
+          </div>
+          <div class="home-set">
+            <label class="sr-only" for="lang-sel">Language</label>
+            <select class="langsel" id="lang-sel">
+              <option value="en">English</option>
+              <option value="ml">മലയാളം</option>
+              <option disabled>Español · planned</option>
+              <option disabled>Português · planned</option>
+              <option disabled>Français · planned</option>
+              <option disabled>Deutsch · planned</option>
+              <option disabled>日本語 · planned</option>
+              <option disabled>العربية · planned</option>
+              <option disabled>हिन्दी · planned</option>
+            </select>
+            <button class="icon" id="snd-home" aria-label="Sound"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wv" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+            <button class="icon" id="go-rules" aria-label="How to play"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17.2v.1"/></svg></button>
+          </div>
+        </section>
+
+        <!-- PASS AND PLAY SETUP -->
+        <section class="view sub" id="local" hidden>
+          <div class="trim"></div>
+          <div class="pagehead"><button class="icon" data-back="home" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Pass and play</h2></div>
+          <div class="body">
+            <p class="lede">One phone goes round the table. Before each human turn the screen asks the next player to take the phone, so nobody sees another hand. Set any seat to Bot to fill it.</p>
+            <div id="local-teams" style="display:grid;gap:10px"></div>
+            <div class="rulebox"><div><small>House rules</small><b class="rulechips"></b></div><button class="btn ghost sm" data-house>Edit</button></div>
+            <p class="err" id="local-err" hidden>Set at least one seat to Human.</p>
+            <div class="spacer"></div>
+            <button class="btn primary" id="local-start">Start game</button>
+          </div>
+        </section>
+
+        <!-- ONLINE HUB -->
+        <section class="view sub" id="online" hidden>
+          <div class="trim"></div>
+          <div class="pagehead"><button class="icon" data-back="home" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Play online</h2></div>
+          <div class="body">
+            <button class="tile primary" id="on-quick">
+              <span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <span class="tt"><b>Quick match</b><small id="on-quick-sub">Ranked · players near Ace league · Tier 2</small></span>
+            </button>
+            <button class="tile" id="on-create">
+              <span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              <span class="tt"><b>Create private room</b><small>Invite friends with a code and pick house rules</small></span>
+            </button>
+            <div class="joinbox">
+              <label for="join-code">Join a friend's room</label>
+              <div class="joinrow"><input id="join-code" maxlength="6" placeholder="ABC234" autocomplete="off" spellcheck="false"><button class="btn ghost" id="on-join">Join</button></div>
+              <p class="err" id="join-err" hidden style="margin-top:6px">Room codes have 6 letters or numbers.</p>
+            </div>
+            <div class="voicenote">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              <span><b>Table voice.</b> Everyone at the table hears everyone. There is no partner-only channel, so nobody can quietly signal their cards.</span>
+            </div>
+            <div><h3 class="mini-h">Friends</h3><ul class="friends" id="friends"></ul></div>
+          </div>
+        </section>
+
+        <!-- MATCHMAKING -->
+        <section class="view sub" id="mm" hidden>
+          <div class="trim"></div>
+          <div class="pagehead"><h2>Quick match</h2><small>Ranked</small></div>
+          <div class="body">
+            <div class="radar"><span class="av lg t0">Y</span></div>
+            <p class="mm-status" id="mm-status">Finding players near your rank…</p>
+            <p class="mm-time" id="mm-time">0:00</p>
+            <div class="slots" id="mm-slots"></div>
+            <div class="spacer"></div>
+            <button class="btn ghost" id="mm-cancel">Cancel</button>
+          </div>
+        </section>
+
+        <!-- LOBBY -->
+        <section class="view sub" id="lobby" hidden>
+          <div class="trim"></div>
+          <div class="pagehead"><button class="icon" data-back="online" aria-label="Leave room"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Private room</h2><small id="lob-role">You are the host</small></div>
+          <div class="body">
+            <div class="codebox">
+              <span class="eyebrow">Room code</span>
+              <div class="code" id="lob-code">KX7Q2M</div>
+              <div class="row"><button class="btn ghost sm" id="lob-copy">Copy code</button><button class="btn ghost sm" id="lob-share">Copy invite</button></div>
+            </div>
+            <div class="slots" id="lob-slots"></div>
+            <div class="rulebox"><div><small>House rules</small><b class="rulechips"></b></div><button class="btn ghost sm" id="lob-edit" data-house>Edit</button></div>
+            <div class="rrow" style="border-top:0;padding-top:0"><span>Table voice<small>All four players hear each other</small></span><button class="switch" id="lob-voice" aria-pressed="true" aria-label="Table voice"></button></div>
+            <div class="spacer"></div>
+            <p class="hintp" id="lob-wait" hidden>Waiting for the host to start the game…</p>
+            <button class="btn ghost" id="lob-fill">Fill empty seats with bots</button>
+            <button class="btn primary" id="lob-start" disabled>Start game</button>
+          </div>
+        </section>
+
+        <!-- GAME -->
+        <section class="view" id="game" hidden>
+          <div class="trim"></div>
+          <div class="topbar">
+            <button class="icon" id="btn-home" aria-label="Leave table"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="chips">
+              <div class="stat"><small data-i18n="bidL">Bid</small><b id="tb-bid">—</b></div>
+              <div class="stat"><small data-i18n="trumpL">Trump</small><b id="tb-trump"></b></div>
+            </div>
+            <div class="acts">
+              <button class="icon mic" id="btn-mic" data-mode="off" aria-label="Microphone" hidden><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="mslash" d="M4 4l16 16"/></svg></button>
+              <button class="icon" id="btn-chat" aria-label="Quick chat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+              <button class="icon" id="btn-rules" aria-label="Rules"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17.2v.1"/></svg></button>
+            </div>
+          </div>
+          <div class="score">
+            <div class="side l"><b id="s-you">0</b><small id="lbl-a">You</small></div>
+            <div class="pips"><div class="flag t0" id="flag" hidden><b></b></div><div class="pipsrow" id="pips"></div></div>
+            <div class="side r"><b id="s-them">0</b><small id="lbl-b">Them</small></div>
+          </div>
+          <div class="table" id="table">
+            <div class="trick" id="trick"></div>
+            <div class="banner" id="banner" role="status" aria-live="polite"></div>
+          </div>
+          <div class="dock">
+            <div class="hint" id="hint"></div>
+            <div class="btns">
+              <button class="btn primary pulse" id="btn-ask" hidden data-i18n="ask">Ask for trump</button>
+              <button class="btn pair" id="btn-pair" hidden data-i18n="pair">Declare pair</button>
+            </div>
+            <div class="hand" id="hand"></div>
+          </div>
+          <div class="tray" id="tray" hidden></div>
+        </section>
+
+        <!-- BID SHEET -->
+        <div id="bid-layer" hidden>
+          <div class="scrim"></div>
+          <div class="sheet bidp" role="dialog" aria-label="Bidding">
+            <div class="s-head"><h2 id="bid-title">Bidding</h2><span class="s-sub" id="bid-sub">Anticlockwise from the dealer's right</span></div>
+            <ul class="bids" id="bid-list"></ul>
+            <div id="bid-step1" style="display:flex;flex-direction:column;gap:12px">
+              <div class="bignum"><span id="bv">15</span><small data-i18n="ofPts">of 28 points</small></div>
+              <input type="range" id="bslider" min="14" max="28" value="15" step="1" aria-label="Your bid" disabled>
+              <div class="ticks"><span>14</span><span>21</span><span>28</span></div>
+              <p class="hintp" id="bid-hint"></p>
+              <div class="row"><button class="btn ghost" id="bid-pass" disabled data-i18n="pass">Pass</button><button class="btn primary" id="bid-go" disabled>Bid</button></div>
+            </div>
+            <div id="bid-step2" style="display:none;flex-direction:column;gap:12px">
+              <p class="hintp"><b data-i18n="pickTrump">Pick your hidden trump.</b> <span data-i18n="pickTrumpSub">Only you will see it. It stays face down until someone cannot follow suit and asks for it.</span></p>
+              <div class="suits" id="suit-pick"></div>
+              <button class="btn primary" id="bid-deal" disabled data-i18n="dealRest">Deal the rest</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RULES SHEET -->
+        <div id="rules-layer" hidden>
+          <div class="scrim" data-close></div>
+          <div class="sheet rulesp" role="dialog" aria-label="How 28 works">
+            <div class="s-head"><h2 data-i18n="rulesT">How 28 works</h2><button class="icon" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="rules-body">
+              <p><b>28 points in the pack.</b> Only four ranks carry points, so every trick is a fight over a few cards.</p>
+              <div class="ptrow" id="pt-row"></div>
+              <p>K, Q, 8 and 7 are worth nothing. Order in each suit: J, 9, A, 10, K, Q, 8, 7.</p>
+              <ol>
+                <li><b>Four cards, then bid.</b> Say how many of the 28 points your team will take.</li>
+                <li><b>Hide a trump.</b> The top bidder picks a suit and keeps it secret. Then everyone gets four more cards.</li>
+                <li><b>Follow suit.</b> If you can't, ask for the trump to be shown. If you hold a trump, you must play one.</li>
+                <li><b>Make the bid.</b> Reach it and your team scores +1. Miss it and it's −1.</li>
+              </ol>
+              <p><b>Pair:</b> K and Q of trump in one hand. Declaring it moves the target by 4.</p>
+              <p class="mockrule">This mockup uses a simplified rule set. Tables differ, which is why the game has house rules.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOUSE RULES SHEET -->
+        <div id="house-layer" hidden>
+          <div class="scrim" data-close></div>
+          <div class="sheet housep" role="dialog" aria-label="House rules">
+            <div class="s-head"><h2>House rules</h2><button class="icon" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <p class="hintp">Every table plays 28 a little differently. Start from a preset, change anything, then save it under your own name. Changes apply from the next deal.</p>
+            <div class="presets" id="preset-row" role="group" aria-label="Presets"></div>
+            <div class="rrow"><span>Minimum bid<small>Lowest opening bid</small></span><div class="seg sm" data-rule="minBid" role="group" aria-label="Minimum bid"><button data-val="14">14</button><button data-val="15">15</button><button data-val="16">16</button></div></div>
+            <div class="rrow"><span>If everyone passes<small>What happens to the deal</small></span><div class="seg sm" data-rule="allPass" role="group" aria-label="If everyone passes"><button data-val="force">Dealer bids</button><button data-val="redeal">Redeal</button></div></div>
+            <div class="rrow"><span>After asking for trump<small>Holding a trump, you…</small></span><div class="seg sm" data-rule="mustCut" role="group" aria-label="After asking for trump"><button data-val="on">Must cut</button><button data-val="off">May cut</button></div></div>
+            <div class="rrow"><span>Pair (K and Q of trump)<small>Moves the target by 4</small></span><div class="seg sm" data-rule="pair" role="group" aria-label="Pair rule"><button data-val="on">On</button><button data-val="off">Off</button></div></div>
+            <div class="rrow"><span>Play to<small>Game points to win the match</small></span><div class="seg sm" data-rule="gameTo" role="group" aria-label="Play to"><button data-val="6">6</button><button data-val="10">10</button></div></div>
+            <div class="rrow dis"><span>Double and redouble<small>Coming in the full build</small></span><div class="seg sm"><button disabled aria-pressed="true">Off</button></div></div>
+            <div class="saverow"><label class="sr-only" for="preset-name">Preset name</label><input id="preset-name" maxlength="20" placeholder="Name this preset, e.g. Family night" autocomplete="off"><button class="btn ghost sm" id="preset-save">Save preset</button></div>
+            <p class="err" id="preset-err" hidden>Give the preset a name first.</p>
+            <button class="btn primary" data-close style="margin-top:4px">Done</button>
+          </div>
+        </div>
+
+        <!-- PLAYER CARD -->
+        <div id="pc-layer" hidden>
+          <div class="scrim" data-close></div>
+          <div class="sheet pcp" role="dialog" aria-label="Player"><div id="pc-body" style="display:grid;gap:12px"></div></div>
+        </div>
+
+        <!-- HANDOFF -->
+        <div class="handoff" id="handoff" hidden>
+          <span class="av xl t0" id="ho-av">R</span>
+          <p class="eyebrow" id="ho-team">Team A</p>
+          <h2 id="ho-title">Pass the phone to Leo</h2>
+          <p class="hintp" id="ho-sub"></p>
+          <button class="btn primary" id="ho-go">Show Leo's cards</button>
+        </div>
+
+        <div class="modal" id="sum" hidden></div>
+        <div class="copybox" id="copybox" hidden><p>Copy this text:</p><textarea id="copy-ta" rows="4" readonly></textarea><button class="btn ghost sm" id="copy-x">Close</button></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <div class="try">
+        <b>Try it.</b> Pick a mode on the phone's home screen. Vs computer plays a full round. Pass and play hands the phone between human seats. Online shows quick match, a private room, table voice and turn timers. Tap any avatar at the table to open their player card.
+      </div>
+      <div class="note-grid">
+        <div>
+          <h2>Three ways to play</h2>
+          <p>Offline against the computer, pass and play on one phone with a privacy screen between human turns, and online with quick match or a private room code. Bots fill any empty seat in every mode.</p>
+        </div>
+        <div>
+          <h2>Table voice, kept fair</h2>
+          <p>All four players hear each other, like a real card session. There is no partner-only channel. The mic cycles off, push to talk and open mic. A green ring shows who is talking, and a player card lets you mute or report.</p>
+        </div>
+        <div>
+          <h2>Quick chat for any language</h2>
+          <p>Short phrases and emoji for players who don't want voice or don't share a language. The full build would add phrase packs per language. Computer and online players react to big tricks, so the table feels alive.</p>
+        </div>
+        <div>
+          <h2>House-rule presets</h2>
+          <p>28 is played differently from table to table and country to country. Players start from Standard or Relaxed, change minimum bid, the all-pass rule, cutting after asking, the pair rule and the match target, then save it under their own name. The lobby shows the preset so everyone agrees before the first deal.</p>
+        </div>
+        <div>
+          <h2>A ladder made of cards</h2>
+          <p>Ranked leagues follow the card order of 28, from the Seven league up to the Jack league, each with three tiers. The daily deal gives everyone in the world the same cards that day, with a result to copy and share.</p>
+        </div>
+        <div>
+          <h2>Timers and reconnects</h2>
+          <p>Online turns show a countdown ring that turns coral in the last five seconds. If time runs out a legal card is played for you. A dropped player is marked on their seat while a bot plays for them.</p>
+        </div>
+        <div>
+          <h2>A readable table</h2>
+          <p>Point badges on J, 9, A and 10, a 28-pip score bar with the bid flag, bright legal cards and a hidden trump that flips open when someone asks.</p>
+        </div>
+        <div>
+          <h2>Planned for the full build</h2>
+          <p>Clubs with weekend tournaments, seasonal table themes for festivals around the world, more languages, region-based servers, replays with a coach, detailed stats, and cosmetic-only card backs and felts.</p>
+        </div>
+      </div>
+      <div class="simp">
+        <h2>What is simulated here</h2>
+        <ul>
+          <li>Online players are computer players with names. Voice rings are animated, because the page has no microphone access.</li>
+          <li>Invites, reports and friend requests only show a confirmation.</li>
+          <li>Bidding goes once around the table. Doubling is not built. The hidden trump card is not held aside from the bidder's hand.</li>
+          <li>Only English and Malayalam labels are wired. Other languages are listed as planned, and every translation needs a native speaker's review.</li>
+          <li>Saved presets live only in this browser.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- data ---------- */
+const SUITS = ['S', 'H', 'C', 'D'];
+const SYM = { S: 'sp', H: 'he', C: 'cl', D: 'di' };
+const SNAME = { S: 'Spades', H: 'Hearts', C: 'Clubs', D: 'Diamonds' };
+const RANKS = ['J', '9', 'A', '10', 'K', 'Q', '8', '7'];
+const PTS = { J: 3, '9': 2, A: 1, '10': 1, K: 0, Q: 0, '8': 0, '7': 0 };
+const str = c => 8 - RANKS.indexOf(c.r);
+const isRed = s => s === 'H' || s === 'D';
+const POS = ['s', 'e', 'n', 'w'];
+const ROT = ['-4deg', '5deg', '3deg', '-6deg'];
+/* rank ladder follows the card order of 28, weakest to strongest */
+const LADDER = ['Seven', 'Eight', 'Queen', 'King', 'Ten', 'Ace', 'Nine', 'Jack'];
+const POOL = [
+  { name: 'Sofia', tag: 'Brazil' }, { name: 'Kenji', tag: 'Japan' }, { name: 'Amara', tag: 'Nigeria' }, { name: 'Lucas', tag: 'Germany' },
+  { name: 'Emma', tag: 'United States' }, { name: 'Omar', tag: 'UAE' }, { name: 'Diego', tag: 'Mexico' }, { name: 'Priya', tag: 'India' }
+];
+const BOTNAMES = ['Bot Ace', 'Bot Nine', 'Bot Jack'];
+const PHRASES = ['Nice!', 'Well played', 'Oops', 'Nice cut', 'Wait…', 'Good game', 'Hello'];
+const EMOJI = ['👏', '😂', '😮', '🔥', '🙏', '😅'];
+const REPLIES = ['😂', 'Thanks!', '👏', 'Nice!', '🙏'];
+
+const T = {
+  en: { tagline: 'Bid. Hide the trump. Take the points.',vsBots: 'Play vs computer', vsBotsSub: 'Offline · three computer players', local: 'Pass and play', localSub: '2 to 4 players on this phone', online: 'Play online', onlineSub: 'Quick match, private rooms, table voice', daily: 'Daily deal', bidL: 'Bid', trumpL: 'Trump', you: 'You', them: 'Them', ask: 'Ask for trump', pair: 'Declare pair', bidding: 'Bidding', ofPts: 'of 28 points', pass: 'Pass', dealRest: 'Deal the rest', pickTrump: 'Pick your hidden trump.', pickTrumpSub: 'Only you will see it. It stays face down until someone cannot follow suit and asks for it.', rulesT: 'How 28 works', hidden: 'Hidden', partner: 'Partner', next: 'Next round', home: 'Home', made: 'Bid made', failed: 'Bid failed', bid: 'Bid' },
+  ml: { tagline: 'ബിഡ് ചെയ്യൂ. ട്രംപ് മറയ്ക്കൂ. പോയിന്റ് നേടൂ.',vsBots: 'കമ്പ്യൂട്ടറുമായി കളിക്കൂ', local: 'ഒരേ ഫോണിൽ കളിക്കൂ', online: 'ഓൺലൈനായി കളിക്കൂ', daily: 'ഇന്നത്തെ ഡീൽ', bidL: 'ബിഡ്', trumpL: 'ട്രംപ്', you: 'നിങ്ങൾ', them: 'അവർ', ask: 'ട്രംപ് ചോദിക്കൂ', pair: 'ജോടി പ്രഖ്യാപിക്കൂ', bidding: 'ബിഡ്ഡിംഗ്', ofPts: '28 പോയിന്റിൽ', pass: 'പാസ്', dealRest: 'ബാക്കി വിതരണം ചെയ്യൂ', pickTrump: 'നിങ്ങളുടെ മറച്ച ട്രംപ് തിരഞ്ഞെടുക്കൂ.', pickTrumpSub: 'നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ. ആരെങ്കിലും ചോദിക്കുന്നതുവരെ അത് കമഴ്ത്തിയിരിക്കും.', rulesT: '28 എങ്ങനെ കളിക്കാം', hidden: 'മറച്ചത്', partner: 'പങ്കാളി', next: 'അടുത്ത റൗണ്ട്', home: 'ഹോം', made: 'ബിഡ് നേടി', failed: 'ബിഡ് പരാജയപ്പെട്ടു', bid: 'ബിഡ്' }
+};
+let lang = 'en';
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+
+/* ---------- state ---------- */
+let G = null, seq = 0, sndOn = true, match = [0, 0], lastCfg = null;
+let lobby = null, lobSeq = 0, mmSeq = 0;
+let voiceOn = true, micMode = 'off';
+const rules = { minBid: 14, allPass: 'force', mustCut: true, pair: true, gameTo: 6 };
+const profile = { lvl: 7, xp: 340, max: 500, league: 5, tier: 2, rp: 62 };
+const localCfg = [{ name: 'You', kind: 'human' }, { name: 'Maya', kind: 'bot' }, { name: 'Leo', kind: 'human' }, { name: 'Sam', kind: 'bot' }];
+const later = (fn, ms) => { const id = G && G.id; setTimeout(() => { if (G && G.id === id) fn(); }, ms); };
+
+/* ---------- sound ---------- */
+let ac = null;
+function tone(f, d, type = 'sine', v = .05, when = 0) {
+  if (!sndOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + when;
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.0001, s + d);
+    o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + d + .02);
+  } catch (e) { /* audio unavailable */ }
+}
+const sfx = {
+  snap: () => { tone(190, .07, 'triangle', .08); tone(95, .1, 'sine', .07, .01); },
+  reveal: () => { tone(392, .2, 'triangle', .06); tone(523, .3, 'triangle', .06, .12); tone(784, .45, 'sine', .05, .25); },
+  win: () => { tone(660, .15, 'sine', .05); tone(880, .24, 'sine', .05, .1); },
+  tick: () => tone(520, .05, 'square', .015)
+};
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const suitIcon = (s, cls = '') => `<svg class="sv ${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${SYM[s]}"/></svg>`;
+const LOCK = '<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><use href="#lk"/></svg>';
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, rng = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function todayParts() { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth(), d: d.getDate() }; }
+function dailySeed() { const x = todayParts(); return x.y * 10000 + (x.m + 1) * 100 + x.d; }
+function dailyNo() { const x = todayParts(); return Math.max(1, Math.floor((Date.UTC(x.y, x.m, x.d) - Date.UTC(2026, 0, 1)) / 864e5) + 1); }
+function hash(s) { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const makeDeck = () => { const d = []; SUITS.forEach(s => RANKS.forEach(r => d.push({ s, r, id: s + r }))); return d; };
+const sortHand = h => h.slice().sort((a, b) => SUITS.indexOf(a.s) - SUITS.indexOf(b.s) || str(b) - str(a));
+const rankName = () => `${LADDER[profile.league]} league · Tier ${profile.tier}`;
+function cardEl(c, cls = '') {
+  const d = document.createElement('div');
+  d.className = 'card ' + (isRed(c.s) ? 'red ' : '') + cls;
+  d.dataset.id = c.id;
+  d.setAttribute('role', 'img');
+  d.setAttribute('aria-label', `${c.r} of ${SNAME[c.s]}${PTS[c.r] ? ', ' + PTS[c.r] + ' points' : ''}`);
+  d.innerHTML = `<div class="cr"><b>${c.r}</b>${suitIcon(c.s)}</div>${suitIcon(c.s, 'big')}${PTS[c.r] ? `<span class="pt">${PTS[c.r]}</span>` : ''}`;
+  return d;
+}
+function backEl(cls) { const d = document.createElement('div'); d.className = 'card back ' + cls; d.setAttribute('aria-hidden', 'true'); return d; }
+function bestSuit(hand) {
+  let best = null, bs = -1;
+  SUITS.forEach(s => { const cs = hand.filter(c => c.s === s); const sc = cs.length * 10 + cs.reduce((a, c) => a + PTS[c.r] * 2 + str(c) / 4, 0); if (cs.length && sc > bs) { bs = sc; best = s; } });
+  return best;
+}
+let bTimer = null, tTimer = null;
+function banner(html, ms = 1900) {
+  const b = $('#banner'); b.innerHTML = html; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+  clearTimeout(bTimer); bTimer = setTimeout(() => b.classList.remove('show'), ms);
+}
+function toast(html, ms = 2300) {
+  const el = $('#toast'); el.innerHTML = html; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(tTimer); tTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+function copyText(txt, okMsg) {
+  const fail = () => { $('#copybox').hidden = false; const ta = $('#copy-ta'); ta.value = txt; ta.focus(); ta.select(); };
+  try { navigator.clipboard.writeText(txt).then(() => toast(okMsg || 'Copied'), fail); } catch (e) { fail(); }
+}
+function bubble(seat, text) {
+  const el = $('#seat' + seat); if (!el) return;
+  $$('.bub', el).forEach(x => x.remove());
+  const b = document.createElement('div'); b.className = 'bub'; b.textContent = text; el.appendChild(b);
+  setTimeout(() => b.remove(), 2100);
+}
+
+/* ---------- seats ---------- */
+const nm = s => G.seats[s].name;
+const kindOf = s => G.seats[s].kind;
+const posOf = s => POS[(((s - (G ? G.viewSeat : 0)) % 4) + 4) % 4];
+const humanCount = () => G.seats.filter(x => x.kind === 'human').length;
+const multiLocal = () => !!G && G.mode === 'local' && humanCount() > 1;
+const teamLabel = tm => (G && G.mode === 'local') ? `${G.seats[tm].name} & ${G.seats[tm + 2].name}` : (tm === 0 ? 'Your team' : 'Their team');
+
+/* ---------- rules engine ---------- */
+function trickWinner(trick) {
+  const lead = trick[0].card.s;
+  const useTrump = G.trumpRevealed && trick.some(x => x.card.s === G.trump);
+  const suit = useTrump ? G.trump : lead;
+  let best = -1, bi = 0;
+  trick.forEach((x, i) => { if (x.card.s === suit && str(x.card) > best) { best = str(x.card); bi = i; } });
+  return bi;
+}
+function legal(seat) {
+  const hand = G.hands[seat];
+  if (!G.trick.length) return { cards: hand.slice(), needAsk: false };
+  const lead = G.trick[0].card.s;
+  const follow = hand.filter(c => c.s === lead);
+  if (follow.length) return { cards: follow, needAsk: false };
+  if (!G.trumpRevealed) return { cards: [], needAsk: true };
+  const tr = hand.filter(c => c.s === G.trump);
+  if (G.rules.mustCut && G.mustCut === seat && tr.length) return { cards: tr, needAsk: false };
+  return { cards: hand.slice(), needAsk: false };
+}
+function choose(seat, cards) {
+  const byLow = (a, b) => PTS[a.r] - PTS[b.r] || str(a) - str(b);
+  if (!G.trick.length) {
+    const nt = cards.filter(c => c.s !== G.trump);
+    return (nt.length ? nt : cards).slice().sort((a, b) => str(b) - str(a))[0];
+  }
+  const ws = G.trick[trickWinner(G.trick)].seat;
+  if (ws % 2 === seat % 2) return cards.slice().sort((a, b) => PTS[b.r] - PTS[a.r] || str(a) - str(b))[0];
+  const winners = cards.filter(c => trickWinner([...G.trick, { seat, card: c }]) === G.trick.length);
+  if (winners.length) return winners.sort((a, b) => str(a) - str(b))[0];
+  return cards.slice().sort(byLow)[0];
+}
+function hasPair(seat) { const h = G.hands[seat]; return h.some(c => c.s === G.trump && c.r === 'K') && h.some(c => c.s === G.trump && c.r === 'Q'); }
+
+/* ---------- views ---------- */
+const VIEWS = ['home', 'game', 'local', 'online', 'mm', 'lobby'];
+function showView(v) { VIEWS.forEach(x => { $('#' + x).hidden = x !== v; }); }
+function closeLayers() {
+  ['bid-layer', 'rules-layer', 'house-layer', 'pc-layer'].forEach(id => { $('#' + id).hidden = true; });
+  $('#tray').hidden = true; $('#handoff').hidden = true; $('#copybox').hidden = true;
+}
+function hideSum() { $('#sum').hidden = true; }
+function clearTrick() { const el = $('#trick'); el.innerHTML = ''; el.className = 'trick'; }
+function resetAll() { stopTimer(); stopVoice(); G = null; ++seq; mmSeq++; lobby = null; closeLayers(); hideSum(); clearTrick(); }
+
+/* ---------- table rendering ---------- */
+function buildSeats() {
+  const tb = $('#table');
+  for (let i = 0; i < 4; i++) {
+    const d = document.createElement('div');
+    d.className = 'seat pos-' + POS[i]; d.id = 'seat' + i;
+    d.innerHTML = `<button class="av t${i % 2}" aria-label="Player"><span class="ini"></span><i class="tm"></i><i class="mutb" hidden><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M4 4l16 16"/></svg></i></button>
+      <div class="meta"><b class="nm"></b><em class="role"></em></div>
+      <div class="cnt"><span class="mini"></span><b>8</b></div>
+      <div class="tchip" hidden><div class="tflip"><div class="tf bk"></div><div class="tf ft"></div></div><span class="lk">${LOCK}</span><span class="peek"></span></div>
+      <span class="secs" hidden></span>`;
+    $('.av', d).addEventListener('click', () => openPlayer(i));
+    tb.appendChild(d);
+  }
+}
+function roleText(i) {
+  const k = kindOf(i);
+  if (G.offline === i) return 'Reconnecting…';
+  if (G.mode === 'local') return k === 'bot' ? 'Bot' : (i === G.viewSeat && G.viewOk ? 'Has the phone' : 'Player');
+  if (i === 0) return t('you');
+  if (k === 'bot') return G.mode === 'online' ? 'Bot' : (i === 2 ? t('partner') : 'Computer');
+  if (G.mode === 'online') return G.seats[i].tag || 'Online';
+  return i === 2 ? t('partner') : 'Computer';
+}
+function renderSeats() {
+  if (!G) return;
+  for (let i = 0; i < 4; i++) {
+    const s = $('#seat' + i), seat = G.seats[i];
+    const active = G.phase === 'play' && !G.resolving && G.trick.length < 4 && G.turn === i;
+    s.className = 'seat pos-' + posOf(i) + (active ? ' active' : '') + (G.tSeat === i ? ' timed' : '') + (G.tSeat === i && G.tLow ? ' low' : '')
+      + ((G.spk === i || (i === G.viewSeat && G.selfTalk)) ? ' speaking' : '') + (G.offline === i ? ' offline' : '');
+    const av = $('.av', s); av.className = 'av t' + (i % 2); av.setAttribute('aria-label', 'Player card: ' + seat.name);
+    $('.ini', av).textContent = (seat.name.charAt(0) || '?').toUpperCase();
+    $('.mutb', s).hidden = !G.muted.has(i);
+    $('.nm', s).textContent = seat.name;
+    const role = $('.role', s);
+    if (G.bidder === i && G.phase !== 'bid') { role.className = 'role bidtag'; role.textContent = `${t('bid')} ${G.target}`; }
+    else { role.className = 'role'; role.textContent = roleText(i); }
+    $('.cnt b', s).textContent = G.phase === 'bid' ? 4 : G.hands[i].length;
+    const chip = $('.tchip', s);
+    const show = G.bidder === i && G.phase !== 'bid' && !!G.trump;
+    chip.hidden = !show;
+    if (show) {
+      chip.classList.toggle('open', !!G.trumpRevealed);
+      chip.classList.toggle('mine', i === G.viewSeat && G.viewOk && kindOf(i) === 'human');
+      const ft = $('.tf.ft', chip); ft.className = 'tf ft ' + (isRed(G.trump) ? 'red' : 'blk'); ft.innerHTML = suitIcon(G.trump);
+      const pk = $('.peek', chip); pk.className = 'peek ' + (isRed(G.trump) ? 'red' : 'blk'); pk.innerHTML = suitIcon(G.trump);
+    }
+  }
+}
+function renderTop() {
+  $('#tb-bid').textContent = G && G.bidder != null ? G.target : '—';
+  $('#tb-trump').innerHTML = G && G.trumpRevealed
+    ? `${suitIcon(G.trump, 'sg-' + G.trump)}<span>${SNAME[G.trump]}</span>`
+    : `<svg class="sv lock" viewBox="0 0 24 24"><use href="#lk"/></svg><span>${t('hidden')}</span>`;
+  $('#btn-mic').hidden = !(G && G.mode === 'online' && voiceOn);
+  $('#btn-chat').hidden = !(G && G.mode !== 'local');
+  $('#btn-mic').dataset.mode = micMode;
+}
+function renderScore() {
+  const p0 = G ? G.pts[0] : 0, p1 = G ? G.pts[1] : 0, local = G && G.mode === 'local';
+  $('#s-you').textContent = p0; $('#s-them').textContent = p1;
+  $('#lbl-a').textContent = local ? 'Team A' : t('you');
+  $('#lbl-b').textContent = local ? 'Team B' : t('them');
+  $$('#pips .pip').forEach((e, i) => { e.className = 'pip' + (i < p0 ? ' p0' : (i >= 28 - p1 ? ' p1' : '')); });
+  const f = $('#flag');
+  if (G && G.bidder != null) {
+    const bt = G.bidder % 2, tg = Math.max(0, Math.min(28, G.target));
+    f.hidden = false; f.className = 'flag t' + bt;
+    f.style.left = (bt === 0 ? tg / 28 * 100 : (28 - tg) / 28 * 100) + '%';
+    $('b', f).textContent = tg;
+  } else f.hidden = true;
+}
+function renderTrick() {
+  const el = $('#trick');
+  $$('.tcard', el).forEach(e => { if (!G || !G.trick.find(x => x.card.id === e.dataset.id)) e.remove(); });
+  if (!G) return;
+  G.trick.forEach((x, i) => {
+    let e = $(`.tcard[data-id="${x.card.id}"]`, el);
+    const p = posOf(x.seat);
+    if (!e) { e = cardEl(x.card, 'tcard ' + p); e.style.setProperty('--r', ROT[x.seat]); e.style.zIndex = i + 1; el.appendChild(e); }
+    else { POS.forEach(q => e.classList.remove(q)); e.classList.add(p); }
+  });
+}
+function renderHand(deal) {
+  const el = $('#hand'); el.innerHTML = '';
+  if (!G) return;
+  const vs = G.viewSeat;
+  const src = G.phase === 'bid' ? G.first4[vs] : G.hands[vs];
+  const hidden = multiLocal() && !G.viewOk;
+  const hand = sortHand(src);
+  const live = !hidden && G.phase === 'play' && G.turn === vs && kindOf(vs) === 'human' && !G.busy && !G.resolving && !G.handoff && G.trick.length < 4;
+  const L = live ? legal(vs) : null;
+  const n = hand.length, mid = (n - 1) / 2;
+  hand.forEach((c, i) => {
+    const e = hidden ? backEl('hc') : cardEl(c, 'hc');
+    const off = i - mid;
+    e.style.setProperty('--rot', (off * 3.2) + 'deg');
+    e.style.setProperty('--ty', (Math.pow(Math.abs(off), 1.7) * 2.3) + 'px');
+    e.style.setProperty('--i', i);
+    e.style.zIndex = i + 1;
+    if (deal) e.classList.add('deal');
+    if (L) {
+      if (L.cards.includes(c)) { e.classList.add('ok'); e.tabIndex = 0; attachPlay(e, c); }
+      else e.classList.add('dim');
+    }
+    el.appendChild(e);
+  });
+}
+function attachPlay(e, c) {
+  let y0 = null;
+  e.addEventListener('pointerdown', ev => { y0 = ev.clientY; try { e.setPointerCapture(ev.pointerId); } catch (_) {} e.classList.add('drag'); });
+  e.addEventListener('pointermove', ev => { if (y0 === null) return; e.style.setProperty('--dy', Math.min(0, ev.clientY - y0) + 'px'); });
+  e.addEventListener('pointerup', ev => {
+    if (y0 === null) return;
+    const dy = ev.clientY - y0; y0 = null;
+    e.classList.remove('drag'); e.style.setProperty('--dy', '0px');
+    if (dy < -28 || Math.abs(dy) < 8) humanPlay(c);
+  });
+  e.addEventListener('pointercancel', () => { y0 = null; e.classList.remove('drag'); e.style.setProperty('--dy', '0px'); });
+  e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); humanPlay(c); } });
+}
+function renderHint() {
+  const h = $('#hint');
+  if (!G) { h.textContent = ''; return; }
+  const vs = G.viewSeat;
+  if (G.phase === 'bid') { h.innerHTML = multiLocal() && !G.viewOk ? 'Cards stay hidden until the next player takes the phone.' : 'Look at your first four cards, then bid.'; return; }
+  if (G.phase !== 'play' || G.resolving) { h.textContent = ''; return; }
+  if (G.busy && G.turn == null) { h.innerHTML = 'Dealing the last four cards…'; return; }
+  if (G.turn === vs && kindOf(vs) === 'human') {
+    if (G.busy || G.handoff) { h.textContent = ''; return; }
+    if (!G.trick.length) { h.innerHTML = '<b>Your lead.</b> Play any card.'; return; }
+    const lead = G.trick[0].card.s, L = legal(vs);
+    if (L.needAsk) h.innerHTML = `You have no ${suitIcon(lead, 'sg-' + lead)} <b>Ask for the trump.</b>`;
+    else if (L.cards.every(c => c.s === lead)) h.innerHTML = `<b>Your turn.</b> Follow ${suitIcon(lead, 'sg-' + lead)}`;
+    else if (G.mustCut === vs && L.cards.every(c => c.s === G.trump)) h.innerHTML = `Trump is ${suitIcon(G.trump, 'sg-' + G.trump)} <b>You must play one.</b>`;
+    else h.innerHTML = `No ${suitIcon(lead, 'sg-' + lead)} left. <b>Play any card.</b>`;
+    return;
+  }
+  if (G.turn == null) { h.textContent = ''; return; }
+  h.innerHTML = G.offline === G.turn ? `${esc(nm(G.turn))} is reconnecting. A bot is playing for them.` : `${esc(nm(G.turn))} is thinking<span class="dots"></span>`;
+}
+function renderBtns() {
+  const ask = $('#btn-ask'), pair = $('#btn-pair');
+  let needAsk = false, canPair = false;
+  if (G && G.phase === 'play') {
+    const vs = G.viewSeat;
+    if (G.turn === vs && kindOf(vs) === 'human' && !G.busy && !G.resolving && !G.handoff && G.trick.length > 0 && G.trick.length < 4) needAsk = legal(vs).needAsk;
+    canPair = G.rules.pair && G.trumpRevealed && !G.pairDeclared && G.viewOk && !G.handoff && kindOf(vs) === 'human' && G.tricks[vs % 2] > 0 && !G.resolving && hasPair(vs);
+  }
+  ask.hidden = !needAsk; pair.hidden = !canPair;
+}
+function renderAll(deal) { renderTop(); renderScore(); renderSeats(); renderTrick(); renderHand(deal); renderHint(); renderBtns(); }
+
+/* ---------- whose phone is it (pass and play) ---------- */
+function ensureView(seat, then) {
+  if (!multiLocal()) { if (G.mode === 'local') G.viewSeat = seat; G.viewOk = true; then(); return; }
+  if (G.viewSeat === seat && G.viewOk) { then(); return; }
+  G.viewSeat = seat; G.viewOk = false; G.handoff = true; renderAll();
+  showHandoff(seat, () => { G.handoff = false; G.viewOk = true; renderAll(); then(); });
+}
+function showHandoff(seat, cb) {
+  const ho = $('#handoff'), p = G.seats[seat], id = G.id;
+  const av = $('#ho-av'); av.className = 'av xl t' + (seat % 2); av.textContent = (p.name.charAt(0) || '?').toUpperCase();
+  $('#ho-team').textContent = `Team ${seat % 2 ? 'B' : 'A'} · partner of ${G.seats[(seat + 2) % 4].name}`;
+  $('#ho-title').textContent = `Pass the phone to ${p.name}`;
+  $('#ho-sub').textContent = G.phase === 'bid' ? `${p.name} bids next. Everyone else, look away.` : `It's ${p.name}'s turn. Everyone else, look away.`;
+  $('#ho-go').textContent = `Show ${p.name}'s cards`;
+  $('#tray').hidden = true;
+  ho.hidden = false;
+  $('#ho-go').onclick = () => { if (!G || G.id !== id) return; ho.hidden = true; sfx.tick(); cb(); };
+}
+
+/* ---------- game flow ---------- */
+function defaultSeats() { return [{ name: 'You', kind: 'human' }, { name: 'Maya', kind: 'bot' }, { name: 'Leo', kind: 'bot' }, { name: 'Sam', kind: 'bot' }]; }
+function startGame(mode, opts = {}) {
+  const seats = (opts.seats || defaultSeats()).map(s => ({ ...s }));
+  lastCfg = { mode, seats: seats.map(s => ({ ...s })), ranked: !!opts.ranked };
+  resetAll();
+  const deck = shuffle(makeDeck(), opts.daily ? mulberry32(dailySeed()) : Math.random);
+  const first = Math.max(0, seats.findIndex(s => s.kind === 'human'));
+  G = {
+    id: ++seq, mode, seats, daily: !!opts.daily, ranked: !!opts.ranked, phase: 'bid', rules: { ...rules },
+    hands: [0, 1, 2, 3].map(i => deck.slice(i * 8, i * 8 + 8)), bids: [null, null, null, null], bidOrder: [1, 2, 3, 0], bidIdx: 0, bidTurn: null,
+    high: 0, highSeat: null, bidder: null, bid: 0, target: 0, trump: null, trumpRevealed: false, mustCut: null,
+    trick: [], turn: null, pts: [0, 0], tricks: [0, 0], trickNo: 0, pairDeclared: false, busy: true, resolving: false, pickSuit: null,
+    viewSeat: first, viewOk: true, handoff: false, spk: null, selfTalk: false, muted: new Set(), offline: null, netDone: false, tSeat: null, tLow: false
+  };
+  G.viewOk = !multiLocal();
+  G.first4 = G.hands.map(h => h.slice(0, 4));
+  showView('game');
+  if (opts.quick) {
+    beginPlay(0, 16, bestSuit(G.first4[0]), { quiet: true });
+    if (opts.sim) { simulate(); G.id = ++seq; renderAll(); endRound(); }
+    return;
+  }
+  renderAll(true);
+  openBid();
+  if (mode === 'online') startVoice();
+  later(nextBid, 600);
+}
+function aiBid(seat) {
+  const p = G.first4[seat].reduce((a, c) => a + PTS[c.r], 0);
+  const min = Math.max(G.rules.minBid, G.high + 1);
+  if (min > 28) return null;
+  let v = null;
+  if (p >= 4) v = min + (Math.random() < .5 ? 1 : 0);
+  else if (p >= 2 && Math.random() < .55) v = min;
+  if (v !== null && v > 22) v = null;
+  return v;
+}
+function openBid() {
+  $('#bid-layer').hidden = false;
+  $('#bid-step1').style.display = 'flex'; $('#bid-step2').style.display = 'none';
+  $('#bid-title').textContent = t('bidding');
+  renderBidList();
+}
+function setBidControls(on) {
+  $('#bid-go').disabled = !on; $('#bslider').disabled = !on;
+  $('#bid-pass').disabled = !on || (G.high === 0 && G.bidIdx === 3 && G.rules.allPass === 'force');
+}
+function renderBidList() {
+  const ul = $('#bid-list'); ul.innerHTML = '';
+  const top = Math.max(0, ...G.bids.filter(x => typeof x === 'number'));
+  G.bidOrder.forEach(s => {
+    const b = G.bids[s];
+    let pill;
+    if (b === null) pill = `<span class="pill wait">${G.bidTurn === s ? 'Bidding…' : '—'}</span>`;
+    else if (b === 'pass') pill = `<span class="pill wait">${t('pass')}</span>`;
+    else pill = `<span class="pill ${b === top ? 'hi' : ''}">${b}</span>`;
+    const li = document.createElement('li');
+    if (G.bidTurn === s && G.phase === 'bid') li.className = 'now';
+    li.innerHTML = `<span class="av sm t${s % 2}">${esc((G.seats[s].name.charAt(0) || '?').toUpperCase())}</span><span class="who">${esc(G.seats[s].name)}${G.mode !== 'local' && s === 0 ? ' (you)' : ''}</span>${pill}`;
+    ul.appendChild(li);
+  });
+}
+function nextBid() {
+  if (!G || G.phase !== 'bid') return;
+  if (G.bidIdx >= 4) { finishBidding(); return; }
+  const s = G.bidOrder[G.bidIdx];
+  G.bidTurn = s; renderBidList(); setBidControls(false);
+  if (kindOf(s) === 'human') { ensureView(s, () => { openBid(); enableBidFor(s); }); return; }
+  $('#bid-hint').innerHTML = `Waiting for ${esc(nm(s))}…`;
+  later(() => {
+    let v = aiBid(s);
+    if (v === null && G.bidIdx === 3 && G.high === 0 && G.rules.allPass === 'force') v = G.rules.minBid;
+    recordBid(s, v); G.bidIdx++; nextBid();
+  }, G.mode === 'online' ? 900 + Math.random() * 900 : 750);
+}
+function recordBid(s, v) {
+  G.bids[s] = v === null ? 'pass' : v;
+  if (v !== null) { G.high = v; G.highSeat = s; }
+  bubble(s, v === null ? t('pass') : `${t('bid')} ${v}`);
+  renderBidList(); sfx.tick();
+}
+function enableBidFor(s) {
+  const min = Math.max(G.rules.minBid, G.high + 1);
+  if (min > 28) { recordBid(s, null); G.bidIdx++; nextBid(); return; }
+  G.busy = false;
+  const sl = $('#bslider'); sl.min = min; sl.max = 28; sl.value = min;
+  setBidControls(true);
+  $('#bid-title').textContent = G.mode === 'local' ? `${G.seats[s].name}'s bid` : t('bidding');
+  updateBid();
+}
+function updateBid() {
+  if (!G) return;
+  const v = +$('#bslider').value;
+  $('#bv').textContent = v;
+  $('#bid-go').textContent = `${t('bid')} ${v}`;
+  let note;
+  if (G.high === 0) {
+    if (G.bidIdx !== 3) note = 'No bids yet. ';
+    else note = G.rules.allPass === 'force' ? `Everyone passed, so you must bid at least ${G.rules.minBid}. ` : 'Everyone passed. If you pass too, the cards are redealt. ';
+  }
+  else note = `Highest bid so far: <b>${esc(nm(G.highSeat))} ${G.high}</b>. `;
+  $('#bid-hint').innerHTML = `${note}Your team must take <b>${v}</b> of the 28 points to score.`;
+}
+function humanBid(pass) {
+  if (!G || G.phase !== 'bid') return;
+  const s = G.bidTurn;
+  if (s == null || kindOf(s) !== 'human' || G.viewSeat !== s || $('#bid-go').disabled) return;
+  setBidControls(false);
+  recordBid(s, pass ? null : +$('#bslider').value);
+  G.bidIdx++; nextBid();
+}
+function finishBidding() {
+  G.bidTurn = null;
+  const w = G.highSeat;
+  if (w == null) {
+    renderBidList(); setBidControls(false);
+    $('#bid-hint').innerHTML = '<b>Everyone passed.</b> Redealing…';
+    toast('Everyone passed. The cards are being redealt.');
+    later(() => { const cfg = lastCfg; startGame(cfg.mode, { seats: cfg.seats, ranked: cfg.ranked }); }, 1600);
+    return;
+  }
+  if (kindOf(w) === 'human') ensureView(w, () => { openBid(); showTrumpStep(w); });
+  else beginPlay(w, G.high, bestSuit(G.first4[w]));
+}
+function showTrumpStep(w) {
+  renderBidList();
+  $('#bid-step1').style.display = 'none'; $('#bid-step2').style.display = 'flex';
+  $('#bid-title').textContent = G.mode === 'local' ? `${G.seats[w].name} won the bid` : 'You won the bid';
+  const box = $('#suit-pick'); box.innerHTML = ''; G.pickSuit = null; $('#bid-deal').disabled = true;
+  SUITS.forEach(s => {
+    const n = G.first4[w].filter(c => c.s === s).length;
+    const b = document.createElement('button');
+    b.className = 'suit-btn'; b.disabled = n === 0; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `${suitIcon(s, 'sg-' + s)}<span>${SNAME[s]}<small>${n} in your hand</small></span>`;
+    b.addEventListener('click', () => {
+      G.pickSuit = s; $$('.suit-btn', box).forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+      $('#bid-deal').disabled = false; sfx.tick();
+    });
+    box.appendChild(b);
+  });
+}
+function beginPlay(bidder, bid, trump, o = {}) {
+  G.bidder = bidder; G.highSeat = bidder; G.high = bid; G.bid = bid; G.target = bid; G.trump = trump;
+  G.phase = 'play'; G.busy = true; G.turn = null; G.bidTurn = null;
+  $('#bid-layer').hidden = true;
+  renderAll(true);
+  if (!o.quiet) banner(`${LOCK}${esc(nm(bidder))} bid ${bid}. Trump is hidden.`, 2400);
+  later(() => { G.busy = false; G.turn = 1; advance(); }, o.quiet ? 900 : 1400);
+}
+function thinkTime(s) {
+  if (G.mode === 'online' && kindOf(s) === 'remote' && G.offline !== s) return 1300 + Math.random() * 2400;
+  return 700 + Math.random() * 400;
+}
+function advance() {
+  if (!G || G.phase !== 'play') return;
+  const s = G.turn;
+  if (kindOf(s) === 'human') { ensureView(s, () => { renderAll(); startTimer(s); }); return; }
+  renderAll(); startTimer(s);
+  later(() => aiTurn(s), thinkTime(s));
+}
+function humanPlay(c) {
+  if (!G || G.phase !== 'play') return;
+  const vs = G.viewSeat;
+  if (G.turn !== vs || kindOf(vs) !== 'human' || G.busy || G.resolving || G.handoff) return;
+  if (!legal(vs).cards.includes(c)) return;
+  playCard(vs, c);
+}
+function playCard(seat, card) {
+  stopTimer();
+  G.busy = true;
+  const h = G.hands[seat]; h.splice(h.indexOf(card), 1);
+  G.trick.push({ seat, card });
+  if (G.mustCut === seat) G.mustCut = null;
+  G.turn = (seat + 1) % 4;
+  sfx.snap();
+  renderTrick(); renderHand(); renderSeats(); renderHint(); renderBtns();
+  later(() => { G.busy = false; if (G.trick.length === 4) resolveTrick(); else advance(); }, 520);
+}
+function revealTrump(seat) {
+  G.trumpRevealed = true; G.mustCut = seat;
+  sfx.reveal();
+  const who = (seat === G.viewSeat && kindOf(seat) === 'human' && !multiLocal()) ? 'You asked' : `${esc(nm(seat))} asked`;
+  banner(`${suitIcon(G.trump, isRed(G.trump) ? 'red' : '')}${who} for trump. It is ${SNAME[G.trump]}.`, 2600);
+  renderTop(); renderSeats(); renderHand(); renderHint(); renderBtns();
+}
+function aiTurn(seat) {
+  if (!G || G.phase !== 'play' || G.turn !== seat) return;
+  if (legal(seat).needAsk) { revealTrump(seat); later(() => aiPlay(seat), 1500); }
+  else aiPlay(seat);
+}
+function aiPlay(seat) { if (G.turn === seat && !G.busy) playCard(seat, choose(seat, legal(seat).cards)); }
+function autoPlay(seat) {
+  toast('Time is up. A card was played for you.', 2400);
+  if (legal(seat).needAsk) { revealTrump(seat); later(() => aiPlay(seat), 900); }
+  else aiPlay(seat);
+}
+function resolveTrick() {
+  G.resolving = true;
+  const w = trickWinner(G.trick), ws = G.trick[w].seat;
+  const pts = G.trick.reduce((a, x) => a + PTS[x.card.r], 0);
+  G.pts[ws % 2] += pts; G.tricks[ws % 2]++;
+  renderSeats(); renderBtns(); renderHint();
+  const wc = $(`.tcard[data-id="${G.trick[w].card.id}"]`); if (wc) wc.classList.add('win');
+  (ws % 2 === G.viewSeat % 2) ? sfx.win() : sfx.tick();
+  later(() => { $('#trick').classList.add('sweep', 'sw-' + posOf(ws)); popPts(ws, pts); renderScore(); maybeReact(ws, pts); }, 1000);
+  later(() => {
+    clearTrick(); G.trick = []; G.turn = ws; G.resolving = false; G.trickNo++;
+    netDemo();
+    if (G.hands[0].length === 0) { endRound(); return; }
+    advance();
+  }, 1600);
+}
+function popPts(seat, pts) {
+  const s = $('#seat' + seat); const p = document.createElement('div');
+  p.className = 'pop t' + (seat % 2); p.textContent = '+' + pts; s.appendChild(p);
+  setTimeout(() => p.remove(), 1300);
+}
+function maybeReact(ws, pts) {
+  if (G.mode === 'local' || Math.random() > .45) return;
+  const cands = [0, 1, 2, 3].filter(s => s !== G.viewSeat && kindOf(s) !== 'human' && G.offline !== s);
+  if (!cands.length) return;
+  const s = pick(cands), happy = s % 2 === ws % 2;
+  bubble(s, pick(happy ? (pts >= 3 ? ['Nice!', '🔥', 'Well played'] : ['👍', '👏']) : (pts >= 3 ? ['Oops', '😮', 'Nice cut'] : ['😅', 'Hmm'])));
+}
+function netDemo() {
+  if (G.mode !== 'online') return;
+  if (G.trickNo === 2 && G.offline == null && !G.netDone) {
+    const rem = [3, 1, 2].filter(s => kindOf(s) === 'remote');
+    if (rem.length) { G.offline = rem[0]; G.netDone = true; banner(`${esc(nm(rem[0]))} lost connection. A bot is playing for them.`, 2600); if (G.spk === rem[0]) G.spk = null; renderSeats(); }
+  } else if (G.trickNo === 4 && G.offline != null) {
+    const s = G.offline; G.offline = null; banner(`${esc(nm(s))} is back.`, 2000); renderSeats();
+  }
+}
+$('#btn-ask').addEventListener('click', () => {
+  if (!G || G.phase !== 'play') return;
+  const vs = G.viewSeat;
+  if (G.turn !== vs || G.busy || !legal(vs).needAsk) return;
+  revealTrump(vs);
+});
+$('#btn-pair').addEventListener('click', () => {
+  if (!G || G.pairDeclared || G.phase !== 'play') return;
+  const vs = G.viewSeat;
+  if (!hasPair(vs)) return;
+  G.pairDeclared = true;
+  G.target += (G.bidder % 2 === vs % 2) ? -4 : 4;
+  sfx.reveal(); renderTop(); renderScore(); renderSeats(); renderBtns();
+  banner(`${multiLocal() ? esc(nm(vs)) : 'You'} declared a pair. The target is now ${G.target}.`, 2400);
+});
+
+/* synchronous full round, used for the "Round result" jump */
+function simulate() {
+  let turn = 1;
+  for (let k = 0; k < 8; k++) {
+    G.trick = [];
+    for (let j = 0; j < 4; j++) {
+      const seat = turn; let L = legal(seat);
+      if (L.needAsk) { G.trumpRevealed = true; G.mustCut = seat; L = legal(seat); }
+      const c = choose(seat, L.cards);
+      G.hands[seat].splice(G.hands[seat].indexOf(c), 1);
+      G.trick.push({ seat, card: c });
+      if (G.mustCut === seat) G.mustCut = null;
+      turn = (turn + 1) % 4;
+    }
+    const ws = G.trick[trickWinner(G.trick)].seat;
+    G.pts[ws % 2] += G.trick.reduce((a, x) => a + PTS[x.card.r], 0); G.tricks[ws % 2]++;
+    turn = ws;
+  }
+  G.trick = []; G.turn = turn; G.resolving = false; G.busy = false; G.trickNo = 8;
+}
+
+function addRp(d) {
+  profile.rp += d;
+  while (profile.rp >= 100) { profile.rp -= 100; if (profile.tier > 1) profile.tier--; else if (profile.league < LADDER.length - 1) { profile.league++; profile.tier = 3; } }
+  if (profile.rp < 0) profile.rp = 0;
+}
+function endRound() {
+  stopTimer(); stopVoice();
+  G.phase = 'end'; G.resolving = false; G.spk = null; G.selfTalk = false;
+  renderAll();
+  const bt = G.bidder % 2, made = G.pts[bt] >= G.target, local = G.mode === 'local';
+  match[bt] += made ? 1 : -1;
+  let over = null;
+  const gt = G.rules.gameTo;
+  if (match[0] >= gt || match[1] <= -gt) over = 0;
+  else if (match[1] >= gt || match[0] <= -gt) over = 1;
+  const good = local ? made : ((made && bt === 0) || (!made && bt === 1));
+  let title;
+  if (!local && bt === 0) title = made ? t('made') : t('failed');
+  else title = made ? `${teamLabel(bt)} made ${G.target}` : `${teamLabel(bt)} fell short`;
+  if (over !== null) title = local ? `${teamLabel(over)} win the match` : (over === 0 ? 'You win the match' : 'They win the match');
+
+  let extra = '', xpBlock = '';
+  if (!local) {
+    const gain = 40 + (good ? 30 : 0) + (G.daily ? 20 : 0);
+    profile.xp += gain; let up = false;
+    while (profile.xp >= profile.max) { profile.xp -= profile.max; profile.lvl++; profile.max += 50; up = true; }
+    extra += `<li><span>XP</span><b>+${gain}${up ? ' · level up' : ''}</b></li>`;
+    if (G.ranked) { const d = good ? 18 : -12; addRp(d); extra += `<li><span>Rank</span><b>${rankName()} · ${d > 0 ? '+' : ''}${d}</b></li>`; }
+    xpBlock = `<div class="xpline"><span>Lv ${profile.lvl}</span><div class="xpbar"><i style="width:${Math.round(profile.xp / profile.max * 100)}%"></i></div><span>${profile.xp}/${profile.max}</span></div>`;
+    renderProfile();
+  }
+  if (G.daily) extra = `<li><span>Daily deal #${dailyNo()}</span><b>${G.pts[0]} points for your team</b></li>` + extra;
+
+  const name = nm(G.bidder);
+  const pips = Array.from({ length: 28 }, (_, i) => `<div class="pip${i < G.pts[0] ? ' p0' : (i >= 28 - G.pts[1] ? ' p1' : '')}"></div>`).join('');
+  const flagPos = bt === 0 ? G.target / 28 * 100 : (28 - G.target) / 28 * 100;
+  const la = local ? 'Team A' : t('you'), lb = local ? 'Team B' : t('them');
+  const resultText = `28 · ${title}\n${teamLabel(0)} ${G.pts[0]} – ${G.pts[1]} ${teamLabel(1)}\nBid: ${name} ${G.bid}${G.daily ? `\nDaily deal #${dailyNo()}` : ''}\nPlay 28 with me!`;
+  const m = $('#sum');
+  m.innerHTML = `<div class="sum-card" role="dialog" aria-label="Round result">
+    <p class="eyebrow">${over !== null ? 'Match over' : 'Round complete'}</p>
+    <h2 class="${good ? 'good' : 'bad'}">${esc(title)}</h2>
+    <div class="bigscore"><div class="a"><b>${G.pts[0]}</b><small>${la}</small></div><span class="of">of 28</span><div class="b"><b>${G.pts[1]}</b><small>${lb}</small></div></div>
+    <div class="pips"><div class="flag t${bt}" style="left:${flagPos}%"><b>${G.target}</b></div><div class="pipsrow">${pips}</div></div>
+    <ul class="facts">
+      <li><span>Bid</span><b>${esc(name)} ${G.bid}${G.pairDeclared ? ' (target ' + G.target + ' after pair)' : ''}</b></li>
+      <li><span>Tricks</span><b>${G.tricks[0]} – ${G.tricks[1]}</b></li>
+      <li><span>Game point</span><b>${made ? '+1' : '−1'} for ${esc(local ? teamLabel(bt) : teamLabel(bt).toLowerCase())}</b></li>
+      <li><span>Match (play to ${gt})</span><b>${match[0]} – ${match[1]}</b></li>
+      <li><span>House rules</span><b>${esc(presetName())}</b></li>
+      ${extra}
+    </ul>
+    ${xpBlock}
+    <button class="btn ghost sm" id="sum-copy">Copy result for WhatsApp</button>
+    <div class="row"><button class="btn ghost" id="sum-home">${t('home')}</button><button class="btn primary" id="sum-next">${over !== null ? 'New match' : t('next')}</button></div>
+  </div>`;
+  m.hidden = false;
+  (good ? sfx.reveal : sfx.tick)();
+  $('#sum-copy').addEventListener('click', () => copyText(resultText, 'Copied. Paste it into WhatsApp.'));
+  $('#sum-home').addEventListener('click', goHomeUi);
+  $('#sum-next').addEventListener('click', () => {
+    if (over !== null) match = [0, 0];
+    const cfg = lastCfg; startGame(cfg.mode, { seats: cfg.seats, ranked: cfg.ranked });
+  });
+}
+
+/* ---------- online: timers, voice, chat ---------- */
+let tInt = null;
+function startTimer(seat) {
+  stopTimer();
+  if (!G || G.mode !== 'online' || G.phase !== 'play') return;
+  const human = kindOf(seat) === 'human', dur = human ? 20000 : 12000, id = G.id, t0 = Date.now();
+  G.tSeat = seat; G.tLow = false;
+  const el = $('#seat' + seat); el.style.setProperty('--p', '1');
+  renderSeats();
+  tInt = setInterval(() => {
+    if (!G || G.id !== id || G.tSeat !== seat) { clearInterval(tInt); return; }
+    const left = dur - (Date.now() - t0);
+    el.style.setProperty('--p', Math.max(0, left / dur).toFixed(3));
+    const low = left < 5000;
+    if (low !== G.tLow) { G.tLow = low; el.classList.toggle('low', low); }
+    if (human) { const sc = $('.secs', el); sc.hidden = false; sc.textContent = Math.max(0, Math.ceil(left / 1000)) + 's'; }
+    if (left <= 0) { stopTimer(); if (human && G.turn === seat && !G.busy && !G.resolving) autoPlay(seat); }
+  }, 100);
+}
+function stopTimer() {
+  clearInterval(tInt); tInt = null;
+  if (!G) return;
+  const s = G.tSeat; G.tSeat = null; G.tLow = false;
+  if (s != null) { const el = $('#seat' + s); el.classList.remove('timed', 'low'); $('.secs', el).hidden = true; }
+}
+let vInt = null;
+function startVoice() {
+  stopVoice();
+  vInt = setInterval(() => {
+    if (!G || G.mode !== 'online') return;
+    if (!voiceOn) { G.spk = null; G.selfTalk = false; paintSpk(); return; }
+    const rem = [0, 1, 2, 3].filter(s => s !== G.viewSeat && kindOf(s) === 'remote' && !G.muted.has(s) && G.offline !== s);
+    G.spk = rem.length && Math.random() < .6 ? pick(rem) : null;
+    if (micMode === 'open') G.selfTalk = Math.random() < .3; else if (micMode === 'off') G.selfTalk = false;
+    paintSpk();
+  }, 1700);
+}
+function stopVoice() { clearInterval(vInt); vInt = null; }
+function paintSpk() { if (!G) return; for (let i = 0; i < 4; i++) $('#seat' + i).classList.toggle('speaking', G.spk === i || (i === G.viewSeat && G.selfTalk)); }
+function cycleMic() {
+  micMode = micMode === 'off' ? 'ptt' : micMode === 'ptt' ? 'open' : 'off';
+  $('#btn-mic').dataset.mode = micMode;
+  toast(micMode === 'off' ? 'Mic off. You can still hear the table.' : micMode === 'ptt' ? 'Push to talk. Hold the mic button to speak.' : 'Open mic. The table can hear you.');
+  if (G && micMode !== 'open') { G.selfTalk = false; paintSpk(); }
+}
+(function wireMic() {
+  const mic = $('#btn-mic'); let t0 = 0, hold = null;
+  mic.addEventListener('pointerdown', () => {
+    t0 = Date.now();
+    if (micMode === 'ptt') hold = setTimeout(() => { if (G) { G.selfTalk = true; paintSpk(); } }, 200);
+  });
+  mic.addEventListener('pointerup', () => {
+    clearTimeout(hold);
+    if (G && G.selfTalk && micMode === 'ptt') { G.selfTalk = false; paintSpk(); return; }
+    if (Date.now() - t0 < 450) cycleMic();
+  });
+  mic.addEventListener('pointerleave', () => { clearTimeout(hold); if (G && micMode === 'ptt' && G.selfTalk) { G.selfTalk = false; paintSpk(); } });
+  mic.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); cycleMic(); } });
+})();
+(function buildTray() {
+  const tr = $('#tray');
+  tr.innerHTML = `<div class="phr">${PHRASES.map(p => `<button data-say="${esc(p)}">${esc(p)}</button>`).join('')}</div><div class="emo">${EMOJI.map(e => `<button data-say="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>`;
+  tr.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-say]'); if (!b || !G) return;
+    tr.hidden = true; bubble(G.viewSeat, b.dataset.say); sfx.tick();
+    if (Math.random() < .6) {
+      const others = [0, 1, 2, 3].filter(s => s !== G.viewSeat && kindOf(s) !== 'human' && G.offline !== s);
+      if (others.length) { const s = pick(others); later(() => bubble(s, pick(REPLIES)), 1200); }
+    }
+  });
+})();
+$('#btn-chat').addEventListener('click', () => { if (G) $('#tray').hidden = !$('#tray').hidden; });
+
+/* ---------- player card ---------- */
+function openPlayer(i) {
+  if (!G) return;
+  const p = G.seats[i], h = hash(p.name + i), k = p.kind, ini = esc((p.name.charAt(0) || '?').toUpperCase());
+  let sub, stats = null, btns = '';
+  if (k === 'human' && G.mode !== 'local') { sub = `Level ${profile.lvl} · ${rankName()}`; stats = [['64%', 'Bids made'], ['212', 'Games'], ['Spades', 'Favourite trump']]; }
+  else if (k === 'bot') sub = G.mode === 'online' ? 'Bot filling an empty seat' : 'Computer player · Normal';
+  else if (k === 'remote') {
+    sub = `Level ${4 + h % 22} · ${p.tag || 'Online'} · ${LADDER[h % LADDER.length]} league`;
+    stats = [[(45 + h % 35) + '%', 'Bids made'], [String(40 + h % 600), 'Games'], [SNAME[SUITS[h % 4]], 'Favourite trump']];
+    btns = `<div class="pcbtns"><button class="btn ghost" id="pc-mute">${G.muted.has(i) ? 'Unmute' : 'Mute'}</button><button class="btn ghost" id="pc-friend">Add friend</button><button class="btn ghost" id="pc-report">Report</button></div>`;
+  } else sub = 'Pass-and-play player on this phone';
+  $('#pc-body').innerHTML = `<div class="pc-top"><span class="av lg t${i % 2}">${ini}</span><div><h2>${esc(p.name)}</h2><p class="hintp">${esc(sub)}</p></div></div>
+    ${stats ? `<div class="statgrid">${stats.map(([v, l]) => `<div><b>${esc(v)}</b><small>${l}</small></div>`).join('')}</div>` : ''}
+    ${btns}<button class="btn primary" data-close>Close</button>`;
+  $('#pc-layer').hidden = false;
+  const mute = $('#pc-mute');
+  if (mute) mute.addEventListener('click', () => {
+    if (G.muted.has(i)) G.muted.delete(i); else { G.muted.add(i); if (G.spk === i) G.spk = null; }
+    mute.textContent = G.muted.has(i) ? 'Unmute' : 'Mute';
+    renderSeats(); toast(G.muted.has(i) ? `${esc(p.name)} is muted for you.` : `${esc(p.name)} is unmuted.`);
+  });
+  const fr = $('#pc-friend'); if (fr) fr.addEventListener('click', () => toast(`Friend request sent to ${esc(p.name)}.`));
+  const rp = $('#pc-report'); if (rp) rp.addEventListener('click', () => { $('#pc-layer').hidden = true; toast('Report sent. Thanks for keeping tables fair.'); });
+}
+
+/* ---------- house rules ---------- */
+const RULE_KEYS = ['minBid', 'allPass', 'mustCut', 'pair', 'gameTo'];
+const BUILTIN = [
+  { id: 'std', name: 'Standard', builtin: true, rules: { minBid: 14, allPass: 'force', mustCut: true, pair: true, gameTo: 6 } },
+  { id: 'relaxed', name: 'Relaxed', builtin: true, rules: { minBid: 15, allPass: 'redeal', mustCut: false, pair: false, gameTo: 6 } }
+];
+let customPresets = [];
+try { customPresets = JSON.parse(localStorage.getItem('t28-presets') || '[]') || []; } catch (e) { customPresets = []; }
+function savePresets() { try { localStorage.setItem('t28-presets', JSON.stringify(customPresets)); } catch (e) { /* storage blocked */ } }
+let activePreset = 'std';
+const allPresets = () => BUILTIN.concat(customPresets);
+const sameRules = (a, b) => RULE_KEYS.every(k => a[k] === b[k]);
+function presetName() { const p = allPresets().find(x => x.id === activePreset); return p && sameRules(p.rules, rules) ? p.name : 'Custom'; }
+function rulesText() { return `${presetName()} · Min bid ${rules.minBid} · Pair ${rules.pair ? 'on' : 'off'} · Play to ${rules.gameTo}`; }
+function renderRuleChips() { $$('.rulechips').forEach(e => { e.textContent = rulesText(); }); }
+function ruleVal(key) { return (key === 'pair' || key === 'mustCut') ? (rules[key] ? 'on' : 'off') : String(rules[key]); }
+function renderHouse() {
+  $$('#house-layer .seg[data-rule]').forEach(seg => {
+    const cur = ruleVal(seg.dataset.rule);
+    $$('button', seg).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === cur)));
+  });
+  const isCustom = presetName() === 'Custom';
+  $('#preset-row').innerHTML = allPresets().map(p => `<span class="pchip"><button class="chip" data-preset="${p.id}" aria-pressed="${p.id === activePreset && !isCustom}">${esc(p.name)}</button>${p.builtin ? '' : `<button class="chip x" data-del="${p.id}" aria-label="Delete preset ${esc(p.name)}">×</button>`}</span>`).join('')
+    + (isCustom ? '<span class="chip ghosty">Custom · not saved</span>' : '');
+}
+function openHouse() { renderHouse(); $('#preset-err').hidden = true; $('#house-layer').hidden = false; }
+function savePreset() {
+  const name = $('#preset-name').value.trim().slice(0, 20);
+  if (!name) { $('#preset-err').hidden = false; return; }
+  const found = customPresets.find(p => p.name.toLowerCase() === name.toLowerCase());
+  if (found) found.rules = { ...rules };
+  else customPresets.push({ id: 'c' + Date.now().toString(36), name, rules: { ...rules } });
+  activePreset = (found || customPresets[customPresets.length - 1]).id;
+  savePresets(); $('#preset-name').value = ''; $('#preset-err').hidden = true;
+  renderHouse(); renderRuleChips(); sfx.tick();
+  toast(found ? `Updated the "${esc(name)}" preset.` : `Saved "${esc(name)}". It's now in your presets.`);
+}
+$('#house-layer').addEventListener('click', ev => {
+  const del = ev.target.closest('[data-del]');
+  if (del) {
+    const p = customPresets.find(x => x.id === del.dataset.del);
+    customPresets = customPresets.filter(x => x.id !== del.dataset.del); savePresets();
+    if (activePreset === del.dataset.del) activePreset = 'std';
+    renderHouse(); renderRuleChips(); if (p) toast(`Deleted "${esc(p.name)}".`); return;
+  }
+  const pre = ev.target.closest('[data-preset]');
+  if (pre) {
+    const p = allPresets().find(x => x.id === pre.dataset.preset); if (!p) return;
+    Object.assign(rules, p.rules); activePreset = p.id;
+    renderHouse(); renderRuleChips(); sfx.tick(); return;
+  }
+  if (ev.target.closest('#preset-save')) { savePreset(); return; }
+  const b = ev.target.closest('.seg[data-rule] button'); if (!b) return;
+  const key = b.closest('.seg').dataset.rule, v = b.dataset.val;
+  if (key === 'pair' || key === 'mustCut') rules[key] = v === 'on';
+  else if (key === 'allPass') rules.allPass = v;
+  else rules[key] = +v;
+  renderHouse(); renderRuleChips(); sfx.tick();
+});
+$('#preset-name').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); savePreset(); } });
+$('#preset-name').addEventListener('input', () => { $('#preset-err').hidden = true; });
+document.addEventListener('click', ev => {
+  const h = ev.target.closest('[data-house]'); if (h && !h.disabled) { openHouse(); return; }
+  const c = ev.target.closest('[data-close]');
+  if (c) { const layer = c.closest('[id$="-layer"]'); if (layer) layer.hidden = true; }
+});
+
+/* ---------- home, local, online, lobby ---------- */
+function markJump(k) { $$('.jump').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jump === k))); }
+function renderProfile() {
+  $('#prof-lvl').textContent = 'Lv ' + profile.lvl;
+  $('#prof-xp').style.width = Math.round(profile.xp / profile.max * 100) + '%';
+  $('#prof-rank').textContent = rankName();
+  $('#on-quick-sub').textContent = `Ranked · players near ${rankName()} · nearest server`;
+}
+function goHome() { resetAll(); showView('home'); renderProfile(); }
+function goHomeUi() { markJump('home'); goHome(); }
+function goLocal() { resetAll(); renderLocal(); renderRuleChips(); $('#local-err').hidden = true; showView('local'); markJump('local'); }
+function goOnline() { resetAll(); renderProfile(); renderFriends(); $('#join-err').hidden = true; showView('online'); markJump('online'); }
+
+function renderLocal() {
+  $('#local-teams').innerHTML = [[0, 2], [1, 3]].map((pair, tm) => `<div class="teamblk t${tm}"><h3>Team ${tm ? 'B' : 'A'} · partners</h3>${pair.map(s => `
+    <div class="srow"><span class="av sm t${tm}">${s + 1}</span><label class="sr-only" for="ln${s}">Seat ${s + 1} name</label><input id="ln${s}" data-seat="${s}" value="${esc(localCfg[s].name)}" maxlength="12" autocomplete="off">
+    <div class="seg sm" role="group" aria-label="Seat ${s + 1} player type"><button data-seat="${s}" data-kind="human" aria-pressed="${localCfg[s].kind === 'human'}">Human</button><button data-seat="${s}" data-kind="bot" aria-pressed="${localCfg[s].kind === 'bot'}">Bot</button></div></div>`).join('')}</div>`).join('');
+}
+$('#local-teams').addEventListener('input', ev => { const inp = ev.target.closest('input[data-seat]'); if (inp) localCfg[+inp.dataset.seat].name = inp.value; });
+$('#local-teams').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-kind]'); if (!b) return;
+  const s = +b.dataset.seat; localCfg[s].kind = b.dataset.kind;
+  $$(`button[data-seat="${s}"]`, $('#local-teams')).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.kind === b.dataset.kind)));
+  $('#local-err').hidden = true; sfx.tick();
+});
+$('#local-start').addEventListener('click', () => {
+  if (!localCfg.some(c => c.kind === 'human')) { $('#local-err').hidden = false; return; }
+  const defaults = ['You', 'Maya', 'Leo', 'Sam'];
+  match = [0, 0];
+  startGame('local', { seats: localCfg.map((c, i) => ({ name: (c.name || '').trim() || defaults[i], kind: c.kind })) });
+  markJump('table');
+});
+
+const FRIENDS = [{ n: 'Leo', st: 'Online now · United Kingdom', cls: '', act: 'Invite' }, { n: 'Amara', st: 'Playing · trick 5 · Nigeria', cls: 'busy', act: 'Watch' }, { n: 'Kenji', st: 'Last seen 2 hours ago · Japan', cls: 'away', act: '' }];
+function renderFriends() {
+  $('#friends').innerHTML = FRIENDS.map((f, i) => `<li><span class="st ${f.cls}"></span><span class="fn">${f.n}<small>${f.st}</small></span>${f.act ? `<button class="btn ghost sm" data-friend="${i}">${f.act}</button>` : ''}</li>`).join('');
+}
+$('#friends').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-friend]'); if (!b) return;
+  const f = FRIENDS[+b.dataset.friend];
+  if (f.act === 'Invite') { openLobby(); toast(`Invite sent to ${f.n}.`); }
+  else toast('Watching friends’ tables is planned for the full build.');
+});
+$('#on-quick').addEventListener('click', startMatchmaking);
+$('#on-create').addEventListener('click', () => openLobby());
+$('#on-join').addEventListener('click', () => {
+  const code = $('#join-code').value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) { $('#join-err').hidden = false; return; }
+  openLobby({ joined: true, code });
+});
+$('#join-code').addEventListener('input', () => { $('#join-err').hidden = true; });
+
+function slotHtml(p, s, emptyText) {
+  if (!p) return `<div class="slot empty"><span class="av sm ghost"></span><span class="sn"><small>${emptyText}</small></span></div>`;
+  const sub = p.host ? 'Host' : (p.kind === 'bot' ? 'Bot' : (p.ready === false ? 'Joining…' : (p.tag || '')));
+  const rd = p.ready === undefined ? '' : `<span class="rd ${p.ready ? 'ok' : ''}" title="${p.ready ? 'Ready' : 'Not ready'}"></span>`;
+  return `<div class="slot"><span class="av sm t${s % 2}">${esc((p.name.charAt(0) || '?').toUpperCase())}</span><span class="sn"><b>${esc(p.name)}</b><small>${esc(sub)}</small></span>${rd}</div>`;
+}
+function teamsHtml(seats, emptyText) {
+  return [[0, 2], [1, 3]].map((pair, tm) => `<div class="teamcol t${tm}"><h3>Team ${tm ? 'B' : 'A'}</h3>${pair.map(s => slotHtml(seats[s], s, emptyText)).join('')}</div>`).join('');
+}
+function startMatchmaking() {
+  resetAll(); showView('mm'); markJump('online');
+  const id = mmSeq, picks = shuffle(POOL).slice(0, 3), t0 = Date.now();
+  const slots = [{ name: 'You', tag: rankName() }, null, null, null];
+  const draw = () => { $('#mm-slots').innerHTML = teamsHtml(slots, 'Searching…'); };
+  draw();
+  $('#mm-status').textContent = 'Finding players near your rank…';
+  $('#mm-time').textContent = '0:00';
+  const tick = setInterval(() => { if (mmSeq !== id) { clearInterval(tick); return; } const s = Math.floor((Date.now() - t0) / 1000); $('#mm-time').textContent = `0:${String(s).padStart(2, '0')}`; }, 250);
+  [2, 1, 3].forEach((seat, k) => setTimeout(() => { if (mmSeq !== id) return; slots[seat] = { name: picks[k].name, tag: picks[k].tag }; draw(); sfx.tick(); }, 1100 + k * 1100));
+  setTimeout(() => { if (mmSeq !== id) return; $('#mm-status').textContent = 'Match found. Joining the table…'; sfx.win(); }, 4200);
+  setTimeout(() => {
+    if (mmSeq !== id) return; clearInterval(tick); match = [0, 0];
+    startGame('online', { ranked: true, seats: slots.map((p, i) => ({ name: p.name, kind: i === 0 ? 'human' : 'remote', tag: p.tag })) });
+    markJump('table');
+  }, 5100);
+}
+$('#mm-cancel').addEventListener('click', goOnline);
+
+function randCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+function openLobby(o = {}) {
+  resetAll();
+  lobby = { id: ++lobSeq, code: o.code || randCode(), host: !o.joined, starting: false, seats: [{ name: 'You', kind: 'human', ready: true, host: !o.joined }, null, null, null] };
+  if (o.joined) lobby.seats[2] = { name: 'Leo', kind: 'remote', tag: 'United Kingdom', ready: true, host: true };
+  showView('lobby'); markJump('lobby'); renderLobby();
+  const id = lobby.id, picks = shuffle(POOL);
+  const joins = o.joined ? [[1, 1500], [3, 3000]] : [[2, 1400], [1, 3000]];
+  joins.forEach(([seat, ms], k) => setTimeout(() => {
+    if (!lobby || lobby.id !== id || lobby.seats[seat]) return;
+    const p = (!o.joined && seat === 2) ? { name: 'Leo', tag: 'United Kingdom' } : picks[k];
+    lobby.seats[seat] = { name: p.name, kind: 'remote', tag: p.tag, ready: false };
+    renderLobby(); sfx.tick();
+    setTimeout(() => { if (lobby && lobby.id === id && lobby.seats[seat]) { lobby.seats[seat].ready = true; renderLobby(); } }, 1200);
+  }, ms));
+}
+function renderLobby() {
+  if (!lobby) return;
+  $('#lob-code').textContent = lobby.code;
+  $('#lob-role').textContent = lobby.host ? 'You are the host' : 'Host: Leo';
+  $('#lob-slots').innerHTML = teamsHtml(lobby.seats, 'Waiting for a player…');
+  const full = lobby.seats.every(Boolean), ready = full && lobby.seats.every(s => s.ready);
+  $('#lob-fill').hidden = !lobby.host; $('#lob-fill').disabled = full;
+  $('#lob-start').hidden = !lobby.host; $('#lob-start').disabled = !ready;
+  $('#lob-wait').hidden = lobby.host;
+  $('#lob-edit').disabled = !lobby.host; $('#lob-edit').textContent = lobby.host ? 'Edit' : 'Host sets';
+  $('#lob-voice').setAttribute('aria-pressed', String(voiceOn));
+  renderRuleChips();
+  if (!lobby.starting) $('#lob-wait').textContent = 'Waiting for the host to start the game…';
+  if (!lobby.host && ready && !lobby.starting) {
+    lobby.starting = true; const id = lobby.id;
+    $('#lob-wait').textContent = 'Leo is starting the game…';
+    setTimeout(() => { if (lobby && lobby.id === id) startFromLobby(); }, 1600);
+  }
+}
+function startFromLobby() {
+  const seats = lobby.seats.map(p => ({ name: p.name, kind: p.kind, tag: p.tag }));
+  match = [0, 0]; startGame('online', { seats }); markJump('table');
+}
+$('#lob-copy').addEventListener('click', () => { if (lobby) copyText(lobby.code, 'Room code copied.'); });
+$('#lob-share').addEventListener('click', () => { if (lobby) copyText(`Join my 28 table! Room code: ${lobby.code}. Open 28, tap Play online, then join with the code.`, 'Invite copied. Paste it into WhatsApp.'); });
+$('#lob-voice').addEventListener('click', () => { voiceOn = !voiceOn; $('#lob-voice').setAttribute('aria-pressed', String(voiceOn)); sfx.tick(); });
+$('#lob-fill').addEventListener('click', () => {
+  if (!lobby || !lobby.host) return;
+  let k = 0;
+  lobby.seats = lobby.seats.map(p => p || { name: BOTNAMES[k++ % 3], kind: 'bot', ready: true });
+  renderLobby(); sfx.tick();
+});
+$('#lob-start').addEventListener('click', () => { if (lobby && lobby.host && !$('#lob-start').disabled) startFromLobby(); });
+
+/* ---------- jumps and wiring ---------- */
+function jump(k) {
+  if (k === 'house') { openHouse(); return; }
+  if (k === 'home') goHome();
+  else if (k === 'bid') { match = [0, 0]; startGame('bots'); }
+  else if (k === 'table') { match = [0, 0]; startGame('bots', { quick: true }); }
+  else if (k === 'local') { goLocal(); return; }
+  else if (k === 'online') { goOnline(); return; }
+  else if (k === 'lobby') { openLobby(); return; }
+  else if (k === 'summary') { match = [0, 0]; startGame('bots', { quick: true, sim: true }); }
+  markJump(k);
+}
+$$('.jump').forEach(b => b.addEventListener('click', () => jump(b.dataset.jump)));
+$('#go-bots').addEventListener('click', () => { match = [0, 0]; markJump('bid'); startGame('bots'); });
+$('#go-local').addEventListener('click', goLocal);
+$('#go-online').addEventListener('click', goOnline);
+$('#go-daily').addEventListener('click', () => { match = [0, 0]; markJump('bid'); startGame('bots', { daily: true }); });
+$('#go-rules').addEventListener('click', () => { $('#rules-layer').hidden = false; });
+$('#btn-rules').addEventListener('click', () => { $('#rules-layer').hidden = false; });
+$('#btn-home').addEventListener('click', () => { const m = G && G.mode; if (m === 'online') goOnline(); else if (m === 'local') goLocal(); else goHomeUi(); });
+$$('[data-back]').forEach(b => b.addEventListener('click', () => { b.dataset.back === 'online' ? goOnline() : goHomeUi(); }));
+$('#bslider').addEventListener('input', () => { updateBid(); sfx.tick(); });
+$('#bid-go').addEventListener('click', () => humanBid(false));
+$('#bid-pass').addEventListener('click', () => humanBid(true));
+$('#bid-deal').addEventListener('click', () => { if (G && G.phase === 'bid' && G.pickSuit) beginPlay(G.highSeat, G.high, G.pickSuit); });
+$('#copy-x').addEventListener('click', () => { $('#copybox').hidden = true; });
+
+function setSound(on) { sndOn = on; const b = $('#snd-home'); b.classList.toggle('muted', !on); b.setAttribute('aria-pressed', String(on)); }
+$('#snd-home').addEventListener('click', () => setSound(!sndOn));
+
+function applyLang() {
+  $('#scr').dataset.lang = lang;
+  $$('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  $('#lang-sel').value = lang;
+  if (G) { renderTop(); renderSeats(); renderScore(); if (!$('#bid-layer').hidden && G.phase === 'bid') { renderBidList(); if (!$('#bid-go').disabled) updateBid(); } }
+}
+$('#lang-sel').addEventListener('change', ev => { lang = T[ev.target.value] ? ev.target.value : 'en'; applyLang(); });
+
+/* ---------- static pieces ---------- */
+(function buildStatic() {
+  const fan = $('#home-fan');
+  [{ s: 'S', r: 'J' }, { s: 'H', r: '9' }, { s: 'C', r: 'A' }, { s: 'D', r: '10' }].forEach((c, i) => {
+    const e = cardEl({ ...c, id: c.s + c.r }, '');
+    e.style.setProperty('--rot', (-15 + i * 10) + 'deg'); e.style.setProperty('--ty', (Math.abs(i - 1.5) * 8) + 'px'); e.style.setProperty('--i', i);
+    fan.appendChild(e);
+  });
+  const row = $('#pt-row');
+  [['J', 'H', '3'], ['9', 'S', '2'], ['A', 'D', '1'], ['10', 'C', '1']].forEach(([r, s, p]) => {
+    const w = document.createElement('div'); w.className = 'ptcell';
+    w.appendChild(cardEl({ r, s, id: s + r }, '')); const sp = document.createElement('span'); sp.textContent = p + (p === '1' ? ' point' : ' points'); w.appendChild(sp); row.appendChild(w);
+  });
+  $('#pips').innerHTML = Array.from({ length: 28 }, () => '<div class="pip"></div>').join('');
+  $('#daily-no').textContent = dailyNo();
+  buildSeats();
+  renderProfile(); renderRuleChips();
+})();
+applyLang();
+})();
+</script>

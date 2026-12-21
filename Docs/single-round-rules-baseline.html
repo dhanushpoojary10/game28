@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Single Round: observed rules and UI review (baseline)</title>
+<meta name="claude:search" content="A rules and UI review document for the Classic Single Round mode of a 28 card game app, written from hands actually played on a phone. It lists each rule as verified or unverified, the cards and scoring, bidding and second call behaviour, and a table of interface problems with recommendations and priorities. Also called a gameplay analysis or baseline rules sheet for the Twenty-Eight (28) trick-taking game.">
+<style>
+  :root { --bg:#f7f5f0; --ink:#1d1b18; --dim:#6b655c; --line:#ddd6c8; --card:#fff; --ok:#1f7a3d; --okbg:#e3f3e8; --warn:#9a5b00; --warnbg:#fdf0d8; --bad:#a32020; --badbg:#fbe4e4; --acc:#7a1f2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 80px; }
+  h1 { font-size: 28px; line-height:1.2; margin: 0 0 6px; color: var(--acc); }
+  h2 { font-size: 21px; margin: 38px 0 10px; padding-top: 14px; border-top: 2px solid var(--line); }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .sub { color: var(--dim); margin: 0 0 18px; }
+  .box { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+  .tag { display:inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; vertical-align: 1px; margin-right: 6px; white-space: nowrap; }
+  .a { background:#e4ecfb; color:#1d4a9a; } .p { background:#efe3f7; color:#6a2a8f; }
+  .v { background: var(--okbg); color: var(--ok); }
+  .u { background: var(--warnbg); color: var(--warn); }
+  .n { background: var(--badbg); color: var(--bad); }
+  table { width:100%; border-collapse: collapse; background: var(--card); border:1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; font-size: 14.5px; }
+  th, td { text-align:left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background:#efe9db; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  ul { margin: 6px 0 6px 20px; padding: 0; }
+  li { margin: 3px 0; }
+  code { background:#efe9db; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  .hi { color: var(--bad); font-weight: 700; } .me { color: var(--warn); font-weight: 700; } .lo { color: var(--ok); font-weight: 700; }
+  nav a { color: var(--acc); text-decoration: none; margin-right: 12px; font-size: 14px; white-space: nowrap; }
+  .ex { border-left: 4px solid var(--acc); background:#fbf7ee; padding: 8px 12px; margin: 10px 0; border-radius: 0 8px 8px 0; font-size: 15px; }
+  @media (max-width: 600px) { table { font-size: 13px; } th, td { padding: 6px 7px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Classic · Single Round</h1>
+<p class="sub">Rules observed by playing, and a UI review. Baseline for comparison with the official rules, which are still to come.</p>
+
+<div class="box">
+  <p><b>Source and method.</b> The game is the Play Store app "28 Card Game – Twenty Eight" (Dynamite Games Studio), played on an Android phone, mode <b>Classic → Single Round</b>. I played <b>4 complete games</b> (3 lost, 1 won), took screenshots after each action, and read the app's own Tutorial and Settings. No game code was read and no game logic was changed.</p>
+  <p><b>Labels.</b> <span class="tag v">VERIFIED</span> seen on screen in at least one game. <span class="tag u">UNCERTAIN</span> seen but not fully understood, or seen once. <span class="tag n">NOT SEEN</span> never happened in my games; nothing is assumed.</p>
+  <p><b>Seats.</b> You (bottom), Top, Left, Right. Top is your partner; Left and Right are the opposing team. The HUD calls Top "Partner".</p>
+  <p><span class="tag a">YOUR ANSWER</span> a rule you gave in chat after reading the first version. <span class="tag p">PDF</span> a rule from "28 Card Game – Custom House Rules (2).pdf". Where the app and the PDF disagree, the section <a href="#compare">House rules vs the app</a> lists it.</p>
+  <nav><a href="#answers">Your answers</a><a href="#compare">PDF vs app</a><a href="#overview">Overview</a><a href="#setup">Setup</a><a href="#bidding">Bidding</a><a href="#second">Second call</a><a href="#trump">Trump</a><a href="#play">Card play</a><a href="#score">Scoring</a><a href="#end">Ending</a><a href="#edge">Edge cases</a><a href="#examples">Examples</a><a href="#ui">UI review</a><a href="#open">Still open</a></nav>
+</div>
+
+<h2 id="answers">0. Your answers (added to this page)</h2>
+<table>
+<tr><th>Question</th><th>Your answer</th></tr>
+<tr><td>Minimum second call</td><td><span class="tag a">YOUR ANSWER</span> <b>22</b>. (The app's own setting is 20 or 24; ours is fixed at 22. This matches the PDF's overcall range 22 to 27.)</td></tr>
+<tr><td>May the first bidder pass?</td><td><span class="tag a">YOUR ANSWER</span> <b>No.</b> The player anticlockwise of the dealer must bid, starting at <b>14</b>. He cannot pass. This is why Top always opened 14 in the app.</td></tr>
+<tr><td>What if all four pass?</td><td><span class="tag a">YOUR ANSWER</span> <b>It cannot happen.</b> Because the first bidder must bid 14, at least one bid always exists.</td></tr>
+<tr><td>How does the second call run?</td><td><span class="tag a">YOUR ANSWER</span> It works like the first call: it starts with the player anticlockwise of the dealer, each player in turn, and the same rules otherwise. <b>The difference:</b> in the second call that first player <b>may pass</b>. A player who bids needs at least <b>22</b>.</td></tr>
+<tr><td>Asking for trump</td><td><span class="tag a">YOUR ANSWER</span> A player who has no card of the led suit may <b>open the trump (ask for it)</b> and play a trump. Rules you supplied, taken from the same app: the button shows only (1) when someone else led, (2) when you hold none of the led suit, (3) while the trump is still hidden, (4) when you are not the bidder, (5) when the round is not Thani. Tapping it shows the hidden card to everyone and returns it to the bidder's hand; trumps can then win tricks; with "must cut" on, you must play a trump if you hold one.</td></tr>
+<tr><td>Points in Single Round</td><td><span class="tag a">YOUR ANSWER</span> <b>None.</b> A Single Round is one deal that ends in a win or a loss, as in the app. Game points (+1, +2 …) belong to <b>Multi Round</b>, where the first team to <b>15</b> wins.</td></tr>
+</table>
+
+<h2 id="overview">1. Game overview</h2>
+<p><span class="tag v">VERIFIED</span> Two teams of two, four players, 32 cards (7 to Ace in each suit). The game is one deal ("Single Round"): the result is only <b>You Won</b> or <b>You Lost</b>, with no match score shown.</p>
+<p><span class="tag v">VERIFIED</span> Entering the mode shows a <b>Resume / New Game</b> choice when an earlier game was left unfinished. The game then plays: first call, trump choice, four more cards, second call, eight tricks, result.</p>
+<p><span class="tag u">UNCERTAIN</span> The Tutorial describes a scoring system based on 6 counting cards per team ("collect all 6 cards from the opponent team"). That belongs to Multi Round, which I did not play, so it is not used here.</p>
+
+<h2 id="setup">2. Setup and player arrangement</h2>
+<table>
+<tr><th>Rule</th><th>What happens</th><th>Status</th></tr>
+<tr><td>Cards and points</td><td>Rank order J, 9, A, 10, K, Q, 8, 7. Points: J = 3, 9 = 2, A = 1, 10 = 1, others 0. 28 points in all. (Matches the Tutorial and the points I saw added to the HUD.)</td><td><span class="tag v">VERIFIED</span></td></tr>
+<tr><td>Deal</td><td>Four cards first, then four more after the trump is set. You hold 8 cards in all.</td><td><span class="tag v">VERIFIED</span></td></tr>
+<tr><td>Dealer</td><td>The dealer marker "D" was on the <b>Right</b> seat in all 4 games. Right was always the last to call. Whether the dealer rotates in other modes is unknown.</td><td><span class="tag v">VERIFIED</span> for 4/4 games</td></tr>
+<tr><td>Direction</td><td>Anticlockwise: Top, Left, You, Right. Calling and play both follow this order.</td><td><span class="tag v">VERIFIED</span></td></tr>
+<tr><td>Teams</td><td>You and Top against Left and Right. Points won by Top's tricks counted as "Your Points".</td><td><span class="tag v">VERIFIED</span></td></tr>
+<tr><td>Settings</td><td>Sound fx, Music, Vibration, and <b>Minimum 2nd Call: 20 or 24</b> (default 20; 24 not tried).</td><td><span class="tag v">VERIFIED</span></td></tr>
+</table>
+
+<h2 id="bidding">3. Bidding (the first call, on four cards)</h2>
+<ul>
+<li><span class="tag v">VERIFIED</span> Everyone sees only their first four cards. Calls run from <b>14 up to 28</b>. The stepper starts at one more than the highest call and has − / + buttons; "+" becomes disabled at 28. The buttons are <b>Pass</b> and the number to call.</li>
+<li><span class="tag v">VERIFIED</span> The computer seats opened with <b>Top 14, then Left 15</b> in all 4 games, so my first minimum was 16. (Why they always open the same way is unknown.)</li>
+<li><span class="tag v">VERIFIED</span> <b>Passing is not final.</b> Calling loops until a whole turn passes after the last call. If someone calls after you passed, you get another turn. Game 2: I passed, Right called 16, Top and Left passed, and I was offered 17 again. Game 4: I called 16, Top raised to 17, Left to 18, I was offered 19; after I passed, Top called 19, the others passed, and I was offered 20.</li>
+<li><span class="tag v">VERIFIED</span> <b>A partner may raise their partner's call.</b> Game 4: Top raised over my own 16 to 17, and later to 19. No partner restriction appeared.</li>
+<li><span class="tag p">PDF</span> <b>Contradiction:</b> the PDF forbids that. If your partner holds the highest Stage 1 bid (14 to 19) and no opponent has overcalled, you must pass or jump to 20 or more. Once an opponent outbids your partner you are free to bid.</li>
+<li><span class="tag v">VERIFIED</span> The call ends when everyone else has passed after the highest call. That player is the <b>caller</b>. Game 1: I called 16, Right, Top and Left passed, and I became the caller.</li>
+<li><span class="tag v">VERIFIED</span> Calls show as a number on the avatar, then "Pass"; the winning call stays as a small red chip by that player.</li>
+<li><span class="tag a">YOUR ANSWER</span> The first bidder (the player anticlockwise of the dealer; Top in my games) <b>may not pass</b> and must bid <b>14</b>. That matches what I saw: Top bid 14 every time. Not the PDF's wording, which only says "may place one bid or pass".</li>
+<li><span class="tag a">YOUR ANSWER</span> All four passing is impossible, because the first bidder must bid. No redeal is needed for this case.</li>
+<li><span class="tag p">PDF</span> <b>Contradiction:</b> the app lets a player who passed bid again later. The PDF gives each player <b>one bidding turn per stage</b>, with no re-raising once you pass or bid.</li>
+</ul>
+
+<h2 id="trump">4. Trump selection</h2>
+<ul>
+<li><span class="tag v">VERIFIED</span> The first-call winner chooses the trump from their <b>four</b> cards in a dialog titled <b>Choose a Trump Suit</b>. It shows the four cards; one card is preselected with a green check; the player taps a card and presses <b>Ok</b>. That card's suit is the trump.</li>
+<li><span class="tag v">VERIFIED</span> The chosen card goes face down to the right of the table, labelled <b>Trump</b> (a card back). The caller still sees it in their hand with a check mark, greyed out and not playable.</li>
+<li><span class="tag u">UNCERTAIN</span> The preselected card varies (my 8♦ in game 1, my 9♥ in game 3, my 10♠ not preselected in game 4). The rule for the default is unknown.</li>
+<li><span class="tag v">VERIFIED</span> When a computer seat is the caller (Right in game 2, Top in game 4), its choice is not shown at all. Nobody is told which suit it is.</li>
+<li><span class="tag v">VERIFIED</span> <b>Trump revealed.</b> The face-down card turns face up at the side of the table, showing rank and suit (7♦, A♣, K♠ in different games). In the games I saw, this happened when a player who could not follow suit played a trump card. The Trump card then stays face up. I never saw an "ask for trump" button.</li>
+<li><span class="tag a">YOUR ANSWER</span> A human player with no card of the led suit can <b>ask for the trump</b> (see section 0 for the five conditions). The card is shown, goes back to the bidder's hand, and trumps then win. The PDF agrees: "ask the bidder to reveal the trump card", then the asking player must play a trump if they hold one. I did not see the button myself in my four games because I was never void.</li>
+</ul>
+
+<h2 id="second">5. Second call (after the other four cards)</h2>
+<ul>
+<li><span class="tag v">VERIFIED</span> After the trump choice, each player gets four more cards (8 in hand). The first time, a dialog <b>Second Call Value</b> says "Default minimum call is 20. You can change it anytime in settings", with "Don't show again" and "Got it".</li>
+<li><span class="tag v">VERIFIED</span> A second round of calls follows in the same order (Top, Left, You, Right). <b>Everyone acts, including the first-call winner</b>: in game 4 Top (holding 19) showed "Pass" for the second call, and in game 1 I (the 16 caller) was asked again. The bar shows <b>Pass</b> and a number starting at the Minimum 2nd Call (20 in the app).</li>
+<li><span class="tag a">YOUR ANSWER</span> <b>Our rule: minimum 22, not 20.</b> The second call starts with the player anticlockwise of the dealer, who may now pass; everything else is as in the first call.</li>
+<li><span class="tag p">PDF</span> The PDF says the overcall is 22 to 27, one anticlockwise chance per player, and that it is a chance "to outbid the Stage 1 winner". It does not say whether the Stage 1 winner also gets a turn (the app gives him one).</li>
+<li><span class="tag v">VERIFIED</span> <b>A second call replaces the first.</b> Game 1: I called 20 in the second call and everyone else passed. A new trump dialog opened with <b>all eight cards</b> in two rows; the old trump card was back in my hand without its check; the HUD became "Call You: 20".</li>
+<li><span class="tag v">VERIFIED</span> If nobody calls in the second round, the <b>first call stands</b> and the first caller's face-down card stays the trump (games 2 and 4).</li>
+<li><span class="tag u">UNCERTAIN</span> In game 3 I called <b>28</b> in the first round. No Second Call dialog or second round appeared and play began straight after my trump choice. Either the second round was skipped (nothing can beat 28) or the computer seats passed instantly. <span class="tag p">PDF</span> The PDF's overcalls only reach 27, so no overcall can beat a 28; it does not say whether the round is still run.</li>
+<li><span class="tag u">UNCERTAIN</span> In all 4 games every computer seat passed in the second call. I never saw one call. <span class="tag a">YOUR ANSWER</span> + <span class="tag p">PDF</span> together settle it for our game: a second call is a new bid of 22 or more that cancels the old trump; each player has one turn.</li>
+</ul>
+
+<h2 id="play">6. Card-playing rules</h2>
+<ul>
+<li><span class="tag v">VERIFIED</span> <b>First lead:</b> Top, in all 4 games (the seat after the dealer, anticlockwise). After that the <b>winner of a trick leads the next</b>.</li>
+<li><span class="tag v">VERIFIED</span> <b>Follow suit.</b> Cards that cannot legally be played are greyed out; only legal cards are bright. Tapping a bright card plays it (one tap, no drag needed).</li>
+<li><span class="tag v">VERIFIED</span> <b>The caller cannot lead the trump suit until the trump is revealed.</b> In game 3, on my lead, my K♥ and my face-down 9♥ were greyed out. Once the trump had been revealed (game 1), I was able to lead 8♦ (a trump).</li>
+<li><span class="tag v">VERIFIED</span> A player without the led suit may play any card; the computer seats threw away off-suit cards (for example Left's 7♥ on a spade lead in game 2) and sometimes played a trump.</li>
+<li><span class="tag u">UNCERTAIN</span> I was never without the led suit myself, so I do not know whether a void human player is forced to play trump, nor what the buttons look like in that case.</li>
+<li><span class="tag v">VERIFIED</span> Trick cards sit in the middle until the trick finishes, then clear. Computer seats play with a short pause.</li>
+</ul>
+
+<h2 id="winning">7. Winning a trick</h2>
+<ul>
+<li><span class="tag v">VERIFIED</span> The highest card of the led suit wins, in the rank order J, 9, A, 10, K, Q, 8, 7. Examples: a 9♦ beat A♦, K♦ and 7♦; a J♠ beat 8♠ and K♠.</li>
+<li><span class="tag v">VERIFIED</span> A trump played once the trump is revealed beats the led suit (game 4: Top's 8♠ appeared to win a heart trick led by Right, after which the trump card showed face up). Highest trump wins when several trumps are played.</li>
+<li><span class="tag u">UNCERTAIN</span> Whether a trump can win while it is still hidden (before the reveal). The only trump plays I saw came with the reveal.</li>
+</ul>
+
+<h2 id="score">8. Scoring and game points</h2>
+<ul>
+<li><span class="tag v">VERIFIED</span> The HUD at the left of the table shows three lines: <code>Call You: 20</code> (or <code>Call Partner</code>, <code>Call Left</code>, <code>Call Right</code>), <code>Your Points</code> and <code>Their Points</code>. The point values of the trick's cards are added to the winning team the moment the trick finishes (for example 3 after a J, 6 after a second trick).</li>
+<li><span class="tag v">VERIFIED</span> A team's total is simply the card points in the tricks it won. All 28 points are counted (my games: 12 + 9 + the rest, 15 vs 10, and so on).</li>
+<li><span class="tag u">UNCERTAIN</span> <b>Pair (K and Q of the trump).</b> In game 4 a small chip <code>KQ</code> appeared beside Top after trump was revealed, and the call line changed from <code>Call Partner: 19</code> to <code>Call Partner: 19 - 3</code>. My team then won with 16 points against a call of 19. So the pair appears to lower the target. The display says 3; the store text says the pair changes the call by 4, so I cannot confirm the amount.</li>
+<li><span class="tag n">NOT SEEN</span> Any game-point score (+1, +2 …) in Single Round. The Game Over dialog shows only Won or Lost. <span class="tag a">YOUR ANSWER</span> That is correct: Single Round has no game points. The 15-point race and the +1/+2/+3/+4 table are Multi Round only.</li>
+</ul>
+
+<h2 id="end">9. Winning and losing</h2>
+<table>
+<tr><th>Case</th><th>Result</th><th>Seen in</th></tr>
+<tr><td>Caller's team reaches the call with its card points</td><td>That team wins (You Won / You Lost on the Game Over screen)</td><td>Game 2 (Right's 16: You Lost); game 4 (partner's 19, with pair: You Won)</td></tr>
+<tr><td>Caller's team cannot reach the call</td><td>The other team wins</td><td>Game 1 (my 20: You Lost); game 3 (my 28: You Lost)</td></tr>
+</table>
+<ul>
+<li><span class="tag v">VERIFIED</span> <b>Early end.</b> A <b>Skip</b> button appears at the lower left as soon as the result is mathematically decided (game 1: my team 12, theirs 9, 7 points left against a call of 20; game 3: a call of 28 after the opponents took 5 points). Skip goes straight to the result. Without Skip, play continues to the eighth trick (games 2 and 4).</li>
+<li><span class="tag v">VERIFIED</span> <b>Game Over screen.</b> "GAME OVER" with a dialog "You Won!" or "You Lost!", the two team portraits with a <b>crown</b> on the winners, and buttons <b>Play again</b> and <b>Home</b>, plus a close X.</li>
+<li><span class="tag u">UNCERTAIN</span> The exact winning test for the opposing team: whether a team wins only by stopping the call, or must reach a threshold. In my games a failed call always meant "other team wins".</li>
+</ul>
+
+<h2 id="edge">10. Special situations and edge cases</h2>
+<table>
+<tr><th>Situation</th><th>What I saw</th><th>Status</th></tr>
+<tr><td>Call of 28</td><td>No second call appeared; play started. Losing a trick to the opponents decided the game as lost (Skip showed after their 5 points).</td><td><span class="tag u">UNCERTAIN</span></td></tr>
+<tr><td>Partner raises partner</td><td>Allowed (Top over my 16).</td><td><span class="tag v">VERIFIED</span></td></tr>
+<tr><td>Passing then being asked again</td><td>Allowed; passing only means "not now".</td><td><span class="tag v">VERIFIED</span></td></tr>
+<tr><td>Second call overrides first</td><td>Old trump card returned to hand, new trump chosen from 8 cards.</td><td><span class="tag v">VERIFIED</span></td></tr>
+<tr><td>Cancelled deals (the Tutorial lists: a hand with no points, 8 zero-point cards, all four Jacks, one suit only, dealer's next player has no points)</td><td>None occurred in 4 games.</td><td><span class="tag n">NOT SEEN</span></td></tr>
+<tr><td>Single hand / solo play (Tutorial mentions it)</td><td>No such option appeared in the bidding in Single Round.</td><td><span class="tag n">NOT SEEN</span></td></tr>
+<tr><td>Ask for trump, human void</td><td>Not reached.</td><td><span class="tag n">NOT SEEN</span></td></tr>
+</table>
+
+<h2 id="examples">11. Example games</h2>
+<div class="ex"><b>Game 1 (lost).</b> Hand 8♥ A♣ J♦ 8♦. Top 14, Left 15, I called 16, the others passed. I put 8♦ face down (diamonds trump). Four more cards dealt; Second Call: Top and Left passed, I called 20, Right passed, so the trump choice reopened with 8 cards (7♦ chosen). Tricks went 12 to 9 for us at the sixth trick, with 7 points left against a call of 20, so Skip appeared. Result: You Lost.</div>
+<div class="ex"><b>Game 2 (lost).</b> Hand Q♠ Q♥ 9♦ 10♦. I passed; Right called 16; Top and Left passed; I was offered 17 and passed again. Second call: Top and Left passed, I passed, Right kept 16. Play ran to the eighth trick; the opponents reached 15 by the seventh trick and won.</div>
+<div class="ex"><b>Game 3 (lost).</b> Hand 9♥ K♥ J♦ 10♦. I stepped the call to 28 and made it. No second call appeared. I won the first three tricks (10 points), then the opponents took 5 and Skip appeared. Result: You Lost.</div>
+<div class="ex"><b>Game 4 (won).</b> Hand A♠ 10♠ 9♥ K♣. I called 16; Right passed, Top 17, Left 18; I passed at 19; Top called 19 and the others passed. Second call: all passed. Top chose spades, cut with 8♠, and declared K♠ Q♠ (chip <code>KQ</code>, line <code>19 - 3</code>). Final: my team 16 or more against the call. Result: You Won.</div>
+
+<h2 id="ui">12. UI/UX review (Single Round only)</h2>
+<table>
+<tr><th>Area</th><th>Current behaviour</th><th>Problem</th><th>Recommendation and why</th><th>Priority</th></tr>
+<tr><td>Bidding loop</td><td>After Pass you are asked again if someone calls later.</td><td>Looks like a bug; nothing says that passing is only "for now".</td><td>Add a line such as "Calling goes round again until everyone passes", and show whose call you are answering. Prevents confusion about why the bar reappears.</td><td class="hi">High</td></tr>
+<tr><td>Call status</td><td>Number or "Pass" on each avatar; winning call as a tiny red chip.</td><td>Stale: a "Pass" covers an earlier number; at the second call the first-round pills are still there.</td><td>Clear the pills when the second call starts, and keep a permanent "Highest call: 19 by Top" strip. Players can always read the state.</td><td class="me">Medium</td></tr>
+<tr><td>Trump choice</td><td>Four (or eight) bare cards, one preselected, then Ok.</td><td>No suit names, no hint what the choice does, arbitrary default; second dialog gives no sign that the old trump is cancelled.</td><td>Show "Trump will be ♦ (Diamonds)" under the cards, and "Your earlier trump card returned to your hand" in the second call.</td><td class="me">Medium</td></tr>
+<tr><td>Trump visibility</td><td>A small card back at the right edge; face up after the reveal.</td><td>Easy to miss; no suit label for the whole game; the hidden card in your hand is greyed with a check.</td><td>Keep a trump badge in the HUD ("Trump ? (hidden)" then "Trump ♠"). Everyone should always know the trump state.</td><td class="hi">High</td></tr>
+<tr><td>Score and progress</td><td>Three lines of white text: Call, Your Points, Their Points.</td><td>No "points still needed"; the pair line "19 - 3" is unexplained; text sits on the table.</td><td>Show a progress bar or "Need 7 more" for the calling team, and explain the pair in plain words ("Pair declared: call lowered by 3"). Makes the result predictable.</td><td class="hi">High</td></tr>
+<tr><td>Trick winner</td><td>Cards just clear after a pause; points tick in the HUD.</td><td>No sign who won the trick, so you must infer it from the HUD.</td><td>Highlight the winning card, slide the trick to the winner's side and flash "+4". Teaches the rules by showing them.</td><td class="hi">High</td></tr>
+<tr><td>Turn indicator</td><td>"Your Turn" pill for you only.</td><td>The other players' turns are invisible, and the order is unclear.</td><td>Ring or glow the avatar whose turn it is, with a short timer.</td><td class="me">Medium</td></tr>
+<tr><td>Legal cards</td><td>Illegal cards are greyed; legal ones bright.</td><td>No reason shown, especially for "caller cannot lead trump".</td><td>On tapping a greyed card, show a one-line toast ("You must follow ♠" or "Trump is not yet revealed"). Fewer wasted taps and less frustration.</td><td class="me">Medium</td></tr>
+<tr><td>Pair chip</td><td>A tiny "KQ" tag beside an avatar.</td><td>Unexplained and easy to miss.</td><td>Show a banner when a pair is declared ("Top declared K+Q of trump") and add the effect to the call line.</td><td class="me">Medium</td></tr>
+<tr><td>Skip</td><td>A Skip button appears at the lower left when the result is decided.</td><td>Not explained; it ends the game abruptly with no summary.</td><td>Label it "Result decided: skip to the end" and show the final points on the Game Over screen.</td><td class="me">Medium</td></tr>
+<tr><td>Game Over</td><td>Won or Lost with portraits and crowns, no points.</td><td>No final totals, no call, no reason.</td><td>Add "Call 20 · you took 17 · missed by 3". Players learn from each game.</td><td class="me">Medium</td></tr>
+<tr><td>Hand layout</td><td>Eight overlapping cards across the full width.</td><td>The corner indices are partly covered; the edges clip.</td><td>Use a slightly tighter fan with the rank and suit always visible, and lift the card you are about to play.</td><td class="lo">Low</td></tr>
+<tr><td>Second Call dialog</td><td>A modal appears the first time only.</td><td>Easy to dismiss without reading; "20 or 24" lives in Settings.</td><td>Show the minimum on the bar itself ("2nd call from 20").</td><td class="lo">Low</td></tr>
+<tr><td>Ads</td><td>A banner sits under the hand; a full-screen ad appeared when leaving a game.</td><td>The banner crowds the hand area.</td><td>Keep a clear gap between hand and banner. (Noted only; the review is about the game screen.)</td><td class="lo">Low</td></tr>
+</table>
+
+<h2 id="compare">13. House rules (the PDF) vs what the app does</h2>
+<p>Every row below was checked against the PDF text. <span class="tag n">DIFFERS</span> means the app and the PDF disagree; our game follows the PDF unless you say otherwise.</p>
+<table>
+<tr><th>Topic</th><th>App (observed)</th><th>PDF house rules</th><th>Result</th></tr>
+<tr><td>Players, deck, card points, rank order</td><td>4 players, 32 cards, J 3, 9 2, A 1, 10 1; J 9 A 10 K Q 8 7</td><td>Same</td><td><span class="tag v">SAME</span></td></tr>
+<tr><td>Deal and direction</td><td>4 cards, then 4; anticlockwise; Top leads</td><td>Same; the player to the dealer's right bids first and leads</td><td><span class="tag v">SAME</span></td></tr>
+<tr><td>Bids per player</td><td>Calling loops: a player who passed can bid again</td><td>One turn per player per stage; no re-raising after a pass or a bid</td><td><span class="tag v">SAME</span> single call built 2026-12-09: one turn each; a player whose partner holds the top bid waits until the players after them have acted (Stage 1 and Stage 2)</td></tr>
+<tr><td>Partner raising partner</td><td>Allowed freely</td><td>Stage 1: pass or 20+ only. Stage 2: pass or Thani only. Free again after an opponent overcalls</td><td><span class="tag n">DIFFERS</span></td></tr>
+<tr><td>First bidder passing</td><td>Top always bid 14</td><td>Not stated (says "may bid or pass")</td><td><span class="tag a">YOUR ANSWER</span> must bid 14</td></tr>
+<tr><td>Stage 1 range</td><td>14 to 28</td><td>Minimum 14, no upper cap</td><td><span class="tag v">SAME</span></td></tr>
+<tr><td>Trump chosen</td><td>Winner puts one of four cards face down</td><td>Same</td><td><span class="tag v">SAME</span></td></tr>
+<tr><td>Second call minimum</td><td>20 (setting: 20 or 24)</td><td>22 to 27</td><td><span class="tag n">DIFFERS</span> ours is 22 (your answer)</td></tr>
+<tr><td>Second call replaces first</td><td>New trump from all 8 cards, old card returned</td><td>Same: old trump returned to the original bidder</td><td><span class="tag v">SAME</span></td></tr>
+<tr><td>Stage 1 winner in second call</td><td>Gets a turn (and may pass)</td><td>Chance is "to outbid the Stage 1 winner"; no turn for him is stated</td><td><span class="tag u">UNCLEAR</span></td></tr>
+<tr><td>Thani (solo, no trump, win all 8)</td><td>Not seen (the Tutorial mentions a "single hand")</td><td>Defined, +3 / +4 game points</td><td><span class="tag n">NOT IN APP PLAY</span></td></tr>
+<tr><td>Pair (K and Q of trump)</td><td>Seen: "KQ" chip, call line "19 - 3"</td><td>No pair rule at all</td><td><span class="tag n">DIFFERS</span> not in the house rules</td></tr>
+<tr><td>Hidden trump while hidden</td><td>Only seen winning together with the reveal</td><td>No power at all while face down</td><td><span class="tag p">PDF</span> settles it</td></tr>
+<tr><td>Caller leading trump</td><td>Cannot lead trump until it is revealed (the greyed card)</td><td>Cannot lead the hidden trump suit unless he holds no other suit</td><td><span class="tag u">UNCERTAIN</span> the exception was never seen</td></tr>
+<tr><td>Void player</td><td>Button "Ask for trump" (your report); computers also discard or cut</td><td>May discard or ask the bidder to reveal; then must play a trump if held</td><td><span class="tag v">SAME</span> (the "must cut" in the app is a setting)</td></tr>
+<tr><td>Jack discards</td><td>Not seen</td><td>No Jack discard while the trump is hidden unless only trumps are held</td><td><span class="tag n">NOT SEEN</span></td></tr>
+<tr><td>Bidder's trump discard</td><td>Not seen</td><td>Bidder may discard a trump-suit card while trump is hidden</td><td><span class="tag n">NOT SEEN</span></td></tr>
+<tr><td>Result of one deal</td><td>Win or loss by card points against the call; no game points</td><td>Winner by call; game points +1 to +4; race to 15; warnings at 13 and 14</td><td><span class="tag a">YOUR ANSWER</span> points only in Multi Round</td></tr>
+<tr><td>Invalid deals (redeal)</td><td>Tutorial lists five reasons: no-point hand, eight zero cards, four Jacks, one suit only, dealer's next player with no points. None occurred</td><td>Three: four Jacks, zero points across 8 cards, bidding team holds all 8 trumps</td><td><span class="tag n">DIFFERS</span> the app has more reasons</td></tr>
+<tr><td>Skip button (early end)</td><td>Ends the game once the result is decided</td><td>Not mentioned</td><td><span class="tag u">APP ONLY</span></td></tr>
+<tr><td>Minimum 2nd call setting</td><td>User-adjustable</td><td>Fixed 22</td><td><span class="tag n">DIFFERS</span></td></tr>
+</table>
+
+<h2 id="open">14. Still open</h2>
+<ul>
+<li>Does the Stage 1 winner get a turn in the second call, or only the others?</li>
+<li>Is the second round run at all when the first call is 28, since only Thani can follow it?</li>
+<li>Does the app's pair (K and Q of trump) belong in our game? The PDF does not have it.</li>
+<li>Do the app's extra redeal reasons (one suit only, dealer's next player with no points) apply, or only the PDF's three?</li>
+<li>Does the dealer rotate each deal? (The app's dealer never changed in my four games.)</li>
+<li>Is Thani offered in Single Round, and may a first-round bidder call it?</li>
+<li>Jack-discard and bidder trump-discard rules: never seen in the app, so only the PDF decides them.</li>
+</ul>
+<p class="sub">Multi Round was not played for this baseline and is left for a later pass.</p>
+</main>
+</body>
+</html>

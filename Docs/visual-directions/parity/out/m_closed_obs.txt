@@ -1,0 +1,12 @@
+DUMP
+section.panel.box|54.0|880.4|972.0|579.2|   
+div|113.4|939.8|853.2|150.0|
+div.eyebrow|113.4|939.8|853.2|43.7|Meera's table
+h3.title|113.4|990.0|853.2|99.8|The table closed
+p.hint|113.4|1128.7|853.2|93.3|Meera left, so the match has ended. The score was to your team.
+b|113.4|1127.7|851.5|93.7|7 – 5
+div.foot|113.4|1260.9|853.2|144.7|
+button.btn.box.gold|113.4|1260.9|853.2|144.7|Back to the start
+svg|327.5|1308.4|49.7|49.7|
+path|342.0|1318.7|24.8|29.0|
+ENDDUMP

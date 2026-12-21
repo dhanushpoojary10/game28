@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid Royale 28 monetization</title>
+<meta name="claude:search" content="An interactive pitch for how the card game Bid Royale 28 earns money: free play against the computer, five free online tables a day, coins earned from optional rewarded ads or bought in packs, and capped ads only between games: a full-screen rewarded video the player chooses, and a capped full-screen interstitial between finished games against the computer. Viewers click through a working phone mock-up, an ad placement map, an economy simulator, a revenue calculator, player journeys, the security design and a phased roadmap. Dark velvet and gold, like the game's menu. A monetization strategy deck or business plan page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0c11;--band:#22111a;--card:#2d1721;--line:#4a2b36;--ink:#f4ebe4;--mute:#bfaaa6;--gold:#e2b65a;--goldd:#2a1a05;--red:#e0505c;--felt:#2f7a5a;--feltd:#0d2a1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em;color:var(--gold)}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:18px;margin:0 0 .3em}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.band:nth-of-type(even){background:var(--band)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px}
+.mute{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:20px;font-size:14px}
+.scroll a:hover,.scroll a:focus-visible{color:var(--gold);background:var(--card)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:var(--gold);color:var(--goldd);border-color:var(--gold);font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.kpi b{display:block;font:400 clamp(30px,4vw,44px)/1 Limelight,Georgia,serif;color:var(--gold)}
+.kpi span{font-size:14px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pills button{padding:6px 12px;font-size:14px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{width:min(330px,100%);aspect-ratio:9/18.5;background:#120a0d;border:10px solid #0a0507;border-radius:38px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.scr{display:flex;flex-direction:column;gap:10px;height:100%;background:radial-gradient(120% 80% at 50% 0%,#3a1622,#1a0a10);margin:-14px -14px -18px;padding:16px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#2a1a08;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:3px 10px;font-weight:800;font-size:14px;min-height:0}
+.coin{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #b88a2e;flex:none}
+.pc{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px}
+.gbtn{background:var(--gold);color:var(--goldd);border:0;font-weight:800;width:100%}
+.obtn{background:transparent;border:1px solid var(--gold);color:var(--gold);width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.scr .t{font:400 22px/1.1 Limelight,Georgia,serif;color:var(--gold)}
+.big{font:400 40px/1 Limelight,Georgia,serif;color:var(--gold)}
+.dim{position:absolute;inset:0;background:rgba(10,4,6,.72);display:flex;align-items:center;padding:16px}
+.toast{background:var(--felt);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;text-align:center}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.map{border-collapse:separate;border-spacing:4px;width:100%;min-width:720px}
+.map th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:4px}
+.map td button{width:100%;min-height:52px;font-size:13px;font-weight:800;padding:4px}
+.c-N{background:#3a141c;border-color:#6d2733;color:#f2b3b9}
+.c-R{background:#3d2e0e;border-color:var(--gold);color:var(--gold)}
+.c-I{background:#1d3a2d;border-color:var(--felt);color:#a6e3c6}
+.c-x{background:transparent;color:var(--mute);border-style:dashed}
+.map td button.sel{outline:3px solid var(--ink);outline-offset:1px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
+.ty.off{opacity:.78;border-style:dashed}
+.mini{width:64px;height:120px;border:4px solid #0a0507;border-radius:12px;background:#3a1622;position:relative;overflow:hidden}
+.mini i{position:absolute;left:0;right:0;background:var(--gold)}
+.ty dl{margin:4px 0 0;font-size:15px}
+.ty dt{color:var(--mute);font-size:13px;margin-top:8px}.ty dd{margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.tag.y{background:var(--felt);color:#fff}.tag.n{background:#4a1c25;color:#f2b3b9}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:10px 0}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+label.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:14px;font-size:15px}
+label.sl output{font-weight:800;color:var(--gold)}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold);height:28px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.out div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.out b{display:block;font-size:26px;color:var(--gold)}
+.out span{font-size:13px;color:var(--mute)}
+.warn{border-left:4px solid var(--red);padding:8px 12px;background:#2c1018;margin-top:12px;font-size:15px}
+.ok{border-left:4px solid var(--felt);padding:8px 12px;background:#12291f;margin-top:12px;font-size:15px}
+.hb{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hb .bar{height:22px;border-radius:6px}.hb .bar i{border-radius:6px}
+.total{font:400 clamp(34px,5vw,52px)/1 Limelight,Georgia,serif;color:var(--gold)}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{color:var(--mute);font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;counter-reset:s}
+.steps li{list-style:none;flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--goldd);font-weight:800;margin-bottom:6px}
+.steps li.key{border-color:var(--gold)}
+.steps{padding:0;margin-bottom:0}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.col h3{color:var(--gold)}
+.col ul{margin:0;padding-left:18px}.col li{margin:4px 0}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.phase .col{border-top:6px solid var(--c,var(--gold))}
+.recs{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:0}
+.recs li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.recs b{color:var(--gold)}
+a{color:var(--gold)}
+footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:600px){table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.hb{grid-template-columns:90px minmax(0,1fr) 70px}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" id="top">
+<div class="wrap hero">
+<div>
+<h1>Bid Royale 28 earns when players choose to, never mid-game</h1>
+<p class="lede">Games against the computer stay free forever. Online tables come with five free games a day for the host; after that, a short optional ad or a few coins opens the next one. No ad ever interrupts dealing, bidding, play or scoring.</p>
+<div class="kpis">
+<div class="kpi"><b>5</b><span>free online games a day, host only</span></div>
+<div class="kpi"><b>20</b><span>coins for each extra game</span></div>
+<div class="kpi"><b>1 ad</b><span>= 1 extra game (20 coins), up to 10 a day</span></div>
+<div class="kpi"><b>0</b><span>ads at any table, online or Wi-Fi</span></div>
+</div>
+<p class="small">Try the phone: host tables, run out of free games, watch an ad, open the shop. Tap the screen names to jump.</p>
+<div class="pills" id="scrBtns"></div>
+</div>
+<div class="stage">
+<div class="phone" id="phone" aria-live="polite"></div>
+<button id="resetSim" class="obtn" style="width:auto">Reset the demo day</button>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#types">Ad types</a><a href="#ads">Ad map</a><a href="#economy">Economy</a><a href="#revenue">Revenue</a><a href="#journeys">Journeys</a><a href="#trust">Security</a><a href="#roadmap">Roadmap</a><a href="#policy">Policy</a><a href="#recs">Decisions</a>
+</div></nav>
+
+<section class="band" id="types"><div class="wrap">
+<h2>Which ad, where, and when</h2>
+<p class="lede">Two ad formats at launch: a full-screen rewarded video the player chooses, and a full-screen interstitial between finished games against the computer. Everything else is held back.</p>
+<div class="types" id="typeCards"></div>
+<div class="detail">
+<h3>Should a full-screen ad play after every round?</h3>
+<p>Not by default. A Single Round game takes a few minutes, so an ad after every round means roughly 10 or more full-screen ads an hour, the most common reason players uninstall a casual card game. Between rounds of a Multi Round match it would interrupt the match itself.</p>
+<p class="mute" style="margin:0">The launch setting is one interstitial per 3 finished games. It is a remote setting: it can move to every 2 games, or every game for a test group, if retention holds. Try the "Interstitial after every" switch in the revenue section to see the trade-off.</p>
+</div>
+</div></section>
+
+<section class="band" id="ads"><div class="wrap">
+<h2>Ads only at natural breaks, and never at a shared table</h2>
+<p class="lede">Each mode has its own rules. Click any cell to see what is allowed there, how often, and why.</p>
+<div class="legend"><span style="--c:#3d2e0e">Rewarded, player taps to watch</span><span style="--c:#1d3a2d">Interstitial, capped</span><span style="--c:#3a141c">Never</span><span style="--c:transparent;outline:1px dashed var(--mute)">Doesn't apply</span></div>
+<div class="scroll" style="padding:0"><table class="map" id="map"></table></div>
+<div class="detail" id="cellInfo" aria-live="polite"></div>
+<div class="cols3" style="margin-top:18px">
+<div class="col"><h3>Interstitial caps at launch</h3><ul><li>At most 1 per 3 finished games vs computer</li><li>At least 4 minutes apart, at most 6 a day</li><li>None in the first 2 days or first 3 games</li><li>None after 3 losses in a row</li><li>None for Remove Ads owners</li></ul></div>
+<div class="col"><h3>Rewarded ads</h3><ul><li>Only from a button the player taps</li><li>20 coins each, up to 10 a day</li><li>30 seconds between ads</li><li>Coins credited only after the ad network confirms</li></ul></div>
+<div class="col"><h3>Not at launch</h3><ul><li>Banners: about $0.05–0.30 eCPM in India, and they cheapen the table</li><li>App-open ads: players open a card game a few times a day, not hourly</li><li>Ads at launch or exit: against Play policy</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="economy"><div class="wrap">
+<h2>An economy where one ad buys one game</h2>
+<p class="lede">Move the sliders to test other values. The checks underneath flag settings that would make the game feel pay-to-play, or make buying pointless.</p>
+<div class="two">
+<div id="ecoIn"></div>
+<div>
+<div class="out" id="ecoOut"></div>
+<div id="ecoChecks"></div>
+<h3 style="margin-top:20px">Coin packs, priced per extra game</h3>
+<div class="scroll" style="padding:0"><table class="t" id="packs"></table></div>
+<p class="small">Pack prices use common Indian Play tiers above the ₹10 minimum. Bonus is compared with the ₹29 pack.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="revenue"><div class="wrap">
+<h2>What it could earn: estimates, not promises</h2>
+<p class="lede">Pick a player base and a case. Every assumption is listed underneath; the ad rates are India benchmarks from 2025–26 vendor reports, which vary widely.</p>
+<div class="pills" id="dauBtns" role="group" aria-label="Daily players"></div>
+<div class="pills" id="caseBtns" role="group" aria-label="Case"></div>
+<div class="pills" id="freqBtns" role="group" aria-label="Interstitial frequency"></div>
+<p class="small" id="freqNote"></p>
+<div class="two" style="margin-top:12px">
+<div>
+<p class="mute" style="margin:0">Estimated per month</p>
+<div class="total" id="revTotal"></div>
+<p class="small" id="revDay"></p>
+<div id="revBars"></div>
+</div>
+<div>
+<div class="scroll" style="padding:0"><table class="t" id="assume"></table></div>
+<p class="small">Rupee revenue converted at ₹88 to $1. Purchases shown after Google's 15% fee and 18% GST taken out; whether GST is owed depends on your tax set-up, so check with an accountant. Ad rates: Lumikai 2025 (India rewarded about $2.43), AppSamurai ($1–3 rewarded); interstitials estimated at 40–70% of rewarded.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="journeys"><div class="wrap">
+<h2>Six player journeys, start to finish</h2>
+<div class="pills" id="jBtns" role="tablist" aria-label="Journeys"></div>
+<div id="jBody" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="trust"><div class="wrap">
+<h2>The phone is never trusted with money</h2>
+<p class="lede">Without the Blaze plan, database rules cap what a cheater could gain at one day's free allowance, so nothing is sold for money yet. With a server (Cloud Functions on Blaze), the server becomes the only thing that changes balances, and coin packs can go on sale.</p>
+<div class="scroll" style="padding:0"><table class="t stack" id="trustT"></table></div>
+<div class="cols3" style="margin-top:18px">
+<div class="col"><h3>Exactly-once rewards</h3><p>AdMob calls the server with a signed message. The server checks the signature against Google's published keys and stores the transaction id, so the same ad can never pay twice.</p></div>
+<div class="col"><h3>No double spending</h3><p>Every charge carries a key made of room code plus match number. A second request with the same key does nothing, even from two phones at once.</p></div>
+<div class="col"><h3>Purchases checked with Google</h3><p>The server asks the Play Developer API about each purchase token, then grants coins, then consumes it within Google's 3-day limit. Refunds and chargebacks take the bought coins back.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+<h2>Roadmap: ship the free limit and ads first</h2>
+<div class="phase" id="phases"></div>
+<div class="cols3" style="margin-top:24px">
+<div class="col"><h3>Launch with</h3><ul><li>Free vs-computer play, unlimited</li><li>5 free online games a day, host only</li><li>Rewarded ads for coins</li><li>Capped interstitials between games</li><li>Remove Ads ₹199</li></ul></div>
+<div class="col"><h3>Later</h3><ul><li>Coin packs (needs a server)</li><li>Daily rewards and streaks</li><li>Achievements</li><li>Card backs, felts, frames, emotes</li><li>VIP pass ₹99 a month</li></ul></div>
+<div class="col" style="border-color:var(--red)"><h3 style="color:var(--red)">Avoid</h3><ul><li>Coins for winning, or paid entry with prizes</li><li>Loot boxes and random paid items</li><li>Energy limits on offline play</li><li>Banners on the table</li><li>Anything cashable or transferable</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="policy"><div class="wrap">
+<h2>Checked against Play and Indian law</h2>
+<p class="small">Sources read on 16 Dec 2026. Items marked "to verify" need a second check before launch.</p>
+<div class="scroll" style="padding:0"><table class="t stack" id="polT"></table></div>
+</div></section>
+
+<section class="band" id="recs"><div class="wrap">
+<h2>Ten decisions to approve</h2>
+<ol class="recs" id="recList"></ol>
+</div></section>
+
+<footer>Bid Royale 28 monetization proposal. All revenue figures are estimates for planning. Coins are virtual entertainment currency with no cash value.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const usd=n=>'$'+(n>=100?Math.round(n).toLocaleString('en-US'):n.toFixed(n<10?2:0));
+
+const S={sim:{coins:100,free:5,ads:0,cool:0,screen:'home',msg:'',daily:false,day:3,log:[]},
+eco:{free:5,cost:20,ad:20,cap:10,start:100,login:10},rev:{dau:10000,cs:1},j:0,cell:'3-1'};
+
+function start(d){
+  if(d&&d.sim)Object.assign(S,d);
+  renderAll();
+}
+
+const SCREENS=[['home','Home'],['coins','Coins page'],['host','Host online'],['limit','Limit dialog'],['ad','Watch ad'],['shop','Coin shop'],['daily','Daily reward']];
+const chip=()=>`<button class="chip" data-go="coins" aria-label="Coins: ${S.sim.coins}. Open Coins page"><i class="coin"></i>${S.sim.coins}</button>`;
+const freeTxt=()=>`${S.sim.free} of ${S.eco.free} free today`;
+function screen(){
+  const m=S.sim, msg=m.msg?`<div class="toast pop">${esc(m.msg)}</div>`:'';
+  const back=`<button class="obtn" data-go="home" style="min-height:36px;width:auto;padding:4px 10px">Back</button>`;
+  switch(m.screen){
+  case 'home':return `<div class="scr"><div class="top"><span class="mute">Hi, Asha</span>${chip()}</div>
+   <div style="text-align:center;margin:18px 0 8px"><div class="t" style="font-size:30px">Bid Royale 28</div><div class="mute" style="font-size:13px">The classic game of 28</div></div>
+   <button class="gbtn">Play vs computer</button>
+   <button class="obtn" data-go="host">Online with friends<br><small>${freeTxt()}</small></button>
+   <button class="obtn">House rules</button>${msg}
+   <div class="row mute" style="margin-top:auto;font-size:13px"><span>Rules</span><span>Profile</span><span>Settings</span></div></div>`;
+  case 'coins':return `<div class="scr"><div class="top"><span class="t">Coins</span>${back}</div>
+   <div class="pc" style="text-align:center"><div class="big">${m.coins}</div><div class="mute" style="font-size:13px">Free online games today: ${m.free} of ${S.eco.free}</div></div>
+   <div class="pc"><div class="row"><b>Watch an ad</b><span class="chip">+${S.eco.ad}</span></div>
+   <div class="mute" style="font-size:13px;margin:4px 0">${m.ads} of ${S.eco.cap} today${m.cool>0?` · next in 0:${String(m.cool).padStart(2,'0')}`:''}</div>
+   <button class="gbtn" data-go="ad">Watch ad</button></div>
+   <div class="pc row"><b>Daily reward</b><button class="obtn" data-go="daily" style="width:auto;min-height:36px">${m.daily?'Claimed':'Claim +'+S.eco.login}</button></div>
+   <button class="obtn" data-go="shop">Coin shop and Remove Ads</button>${msg}
+   <div class="mute" style="font-size:12px">${m.log.slice(-3).reverse().map(esc).join(' · ')||'History appears here'}</div></div>`;
+  case 'host':return `<div class="scr"><div class="top"><span class="t">Friends</span>${chip()}</div>
+   <div class="pc row"><span>Same Wi-Fi</span><span class="chip">Online</span></div>
+   <div class="pc"><b>Host a table</b><div class="mute" style="font-size:13px;margin:4px 0">${m.free>0?freeTxt()+' · then '+S.eco.cost+' coins':'Free games used · '+S.eco.cost+' coins per game'}</div>
+   <button class="gbtn" data-act="host">Start match at table KQPM</button>
+   <div class="mute" style="font-size:12px;margin-top:6px">Refunded automatically if no deal finishes.</div></div>
+   <div class="pc"><b>Join with a code</b><div class="mute" style="font-size:13px">Always free for guests</div></div>${msg}
+   <div style="margin-top:auto">${back}</div></div>`;
+  case 'limit':return `<div class="scr" style="filter:brightness(.5)"></div><div class="dim"><div class="pc pop" style="background:#2d1721;width:100%;display:flex;flex-direction:column;gap:8px">
+   <div class="t" style="text-align:center;font-size:20px">Today's free games are used</div>
+   <div class="mute" style="text-align:center;font-size:13px">Resets at midnight · guests still join free</div>
+   <button class="gbtn" data-act="pay">Use ${S.eco.cost} coins (you have ${m.coins})</button>
+   <button class="obtn" data-go="ad">Watch an ad for ${S.eco.ad} coins (${m.ads}/${S.eco.cap})</button>
+   <button class="obtn" data-go="shop">Get coins</button>
+   <button class="obtn" data-go="host" style="border-color:var(--line);color:var(--mute)">Not now</button>${msg}</div></div>`;
+  case 'ad':
+   if(m.ads>=S.eco.cap)return `<div class="scr"><div class="top"><span class="t">Watch an ad</span>${back}</div><div class="pc">That's all ${S.eco.cap} ads for today. More at midnight, or open the coin shop.</div><button class="obtn" data-go="shop">Coin shop</button></div>`;
+   if(m.cool>0)return `<div class="scr"><div class="top"><span class="t">Watch an ad</span>${back}</div><div class="pc">Next ad ready in ${m.cool} seconds.</div><button class="obtn" data-act="skipcool">Skip the wait (demo only)</button></div>`;
+   return `<div class="scr"><div class="top"><span class="t">Watch an ad</span>${chip()}</div>
+   <div class="pc"><b>Watch a short ad?</b><p class="mute" style="font-size:14px;margin:6px 0">You get ${S.eco.ad} coins when it ends. It's optional.</p>
+   <button class="gbtn" data-act="watch">Watch</button></div>
+   <div class="pc" style="text-align:center;font-size:13px" class="mute">If no ad loads or you close it early: "No ad right now. Try again later." Nothing is lost.</div>
+   <button class="obtn" data-go="coins">Not now</button></div>`;
+  case 'shop':return `<div class="scr"><div class="top"><span class="t">Coin shop</span>${chip()}</div>
+   ${PACKS.map(p=>`<div class="pc row"><span>${fmt(p.c)} coins ${p.tag?`<small class="mute">${p.tag}</small>`:''}</span><button class="gbtn" data-act="buy" data-c="${p.c}" style="width:auto;min-height:36px">₹${p.p}</button></div>`).join('')}
+   <div class="pc row"><span>Remove Ads <small class="mute">+5 free online a day</small></span><button class="gbtn" data-act="noads" style="width:auto;min-height:36px">₹199</button></div>
+   <div class="mute" style="font-size:12px">Coins have no cash value and can't be transferred. Restore purchases.</div>${msg}${back}</div>`;
+  case 'daily':return `<div class="scr"><div class="t" style="text-align:center">Daily reward</div><div class="mute" style="text-align:center">Day ${m.day} of 7</div>
+   <div class="dots">${[1,2,3,4,5,6,7].map(i=>`<i class="${i<=m.day?'on':''}"></i>`).join('')}</div>
+   <div class="pc" style="text-align:center"><div class="big">+${S.eco.login}</div><div class="mute">Day 7 bonus: +50</div></div>
+   <button class="gbtn" data-act="claim">${m.daily?'Claimed today':'Claim'}</button>
+   <button class="obtn" data-act="double">Watch an ad to double it</button>${msg}
+   <div class="mute" style="text-align:center;margin-top:auto;font-size:13px">Missing a day restarts the streak. Nothing is lost.</div>${back}</div>`;
+  }
+}
+const PACKS=[{p:29,c:150},{p:79,c:450},{p:149,c:1000,tag:'most popular'},{p:299,c:2200,tag:'best value'}];
+let timer=null;
+function tick(){if(S.sim.cool>0){S.sim.cool--;if(['ad','coins'].includes(S.sim.screen))drawPhone();}else{clearInterval(timer);timer=null}}
+function act(a,el){
+  const m=S.sim;m.msg='';
+  if(a==='host'){ if(m.free>0){m.free--;m.log.push('Used 1 free game');m.msg='Match started · '+m.free+' free left today';}else{m.screen='limit';} }
+  if(a==='pay'){ if(m.coins>=S.eco.cost){m.coins-=S.eco.cost;m.log.push('−'+S.eco.cost+' online game');m.screen='host';m.msg='Match started · '+S.eco.cost+' coins used';}else{m.msg='Not enough coins. Watch an ad or open the shop.';} }
+  if(a==='watch'){ m.ads++;m.coins+=S.eco.ad;m.cool=30;m.log.push('+'+S.eco.ad+' ad');m.screen='coins';m.msg='+'+S.eco.ad+' coins added after the ad network confirmed';if(!timer)timer=setInterval(tick,1000); }
+  if(a==='skipcool'){m.cool=0}
+  if(a==='claim'&&!m.daily){m.daily=true;m.coins+=S.eco.login;m.log.push('+'+S.eco.login+' daily');m.msg='+'+S.eco.login+' coins'}
+  if(a==='double'){ if(!m.daily)m.msg='Claim first, then double it'; else if(m.ads>=S.eco.cap)m.msg='No ads left today'; else {m.ads++;m.coins+=S.eco.login;m.log.push('+'+S.eco.login+' doubled');m.msg='Doubled: +'+S.eco.login+' more'} }
+  if(a==='buy'){const c=+el.dataset.c;m.msg='Play purchase sheet opens; '+fmt(c)+' coins arrive after the server checks it (phase 1b)'}
+  if(a==='noads'){m.msg='Play purchase sheet opens; restored automatically on a new phone'}
+  drawPhone();
+}
+function drawPhone(){
+  $('phone').innerHTML=screen();
+  $('scrBtns').innerHTML=SCREENS.map(([k,n])=>`<button data-go="${k}" aria-pressed="${S.sim.screen===k}">${n}</button>`).join('');
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'),a=e.target.closest('[data-act]');
+  if(g&&(g.closest('#phone')||g.closest('#scrBtns'))){S.sim.screen=g.dataset.go;S.sim.msg='';drawPhone();}
+  else if(a&&a.closest('#phone'))act(a.dataset.act,a);
+});
+$('resetSim').onclick=()=>{S.sim={coins:S.eco.start,free:S.eco.free,ads:0,cool:0,screen:'home',msg:'',daily:false,day:3,log:[]};drawPhone();};
+
+/* ad map */
+const MODES=['Vs computer · Single Round','Vs computer · Multi Round','Wi-Fi table (host or guest)','Online table · host','Online table · guest'];
+const MOM=['Home or app launch','Before a game','Dealing, bidding, play, scoring','Between rounds','Result sheet','Coins page or limit dialog','Shop and purchase'];
+const GRID=['NNNxIRN','NNNNIRN','NNNNNRN','NRNNNRN','NNNNNRN'];
+const LBL={N:'Never',R:'Rewarded video',I:'Full-screen interstitial',x:'n/a'};
+const NOTE={
+ '0-4':['Interstitial, capped','Shown when the player leaves the result sheet after a finished Single Round: at most 1 per 3 games, 4 minutes apart, 6 a day; none in the first 2 days, after 3 losses in a row, or for Remove Ads owners.','A finished game is the one natural pause. Leaving the result sheet is a moment the player chose, so the ad isn\'t a surprise.'],
+ '1-4':['Interstitial at match end only','Only when the whole Multi Round match (to 15 points) is over and the player leaves the result sheet. Same caps as Single Round.','A Multi Round match is one sitting. Breaking it between rounds would interrupt play.'],
+ '1-3':['Never between rounds','The round summary leads straight to the next deal.','Rounds belong to one match; an ad here is an interruption.'],
+ '3-1':['Rewarded, only when free games run out','If the host has used today\'s free games, the limit dialog offers: use 20 coins, watch an ad for 20 coins, or open the shop.','The player asked to play more; an optional ad that pays for it is a fair trade and the strongest ad moment we have.'],
+ '0-0':['Never at home or launch','No app-open ads and no interstitial on returning to the menu.','Play policy forbids unexpected full-screen ads at launch; and a card game is opened a few times a day, so app-open ads earn little and annoy a lot.'],
+ '0-6':['Never in the shop','No ads in the shop or during a purchase.','A player about to pay must never be interrupted; it also keeps Play reviewers happy.'],
+};
+const GEN={
+ N:['Never','No ads of any kind here.','Ads at this moment would interrupt play or a decision.'],
+ R:['Rewarded, player taps to watch','Optional ad from a button: 20 coins, up to 10 a day, 30 seconds apart. Credited only after the ad network confirms the view.','Players choose it, it pays them something real, and it earns the highest ad rate.'],
+ I:['Interstitial, capped','See caps.','A natural break.'],
+ x:['Doesn\'t apply','Single Round has no "between rounds".','']};
+function cellInfo(){const [r,c]=S.cell.split('-').map(Number),k=GRID[r][c],n=NOTE[r+'-'+c]||GEN[k];
+ const shared=r>=2&&k==='N'&&c!==0&&c!==6?' At a shared table, friends are waiting on each other, so no ad ever plays for host or guest.':'';
+ $('cellInfo').innerHTML=`<h3>${esc(MODES[r])} · ${esc(MOM[c])}: <span style="color:var(--gold)">${esc(n[0])}</span></h3><p>${esc(n[1])}</p>${n[2]||shared?`<p class="mute">Why: ${esc(n[2]+shared)}</p>`:''}`;}
+function drawMap(){
+ $('map').innerHTML=`<thead><tr><th></th>${MOM.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${MODES.map((md,r)=>`<tr><th>${md}</th>${[...GRID[r]].map((k,c)=>`<td><button class="c-${k} ${S.cell===r+'-'+c?'sel':''}" data-cell="${r}-${c}" aria-label="${md}, ${MOM[c]}: ${LBL[k]}">${LBL[k]}</button></td>`).join('')}</tr>`).join('')}</tbody>`;
+ cellInfo();}
+$('map').addEventListener('click',e=>{const b=e.target.closest('[data-cell]');if(b){S.cell=b.dataset.cell;drawMap();}});
+
+/* economy */
+const ECO=[['free','Free online games a day',0,10,1],['cost','Coins per extra game',5,50,5],['ad','Coins per rewarded ad',5,50,5],['cap','Rewarded ads allowed a day',0,20,1],['start','Starting coins for new players',0,300,20],['login','Daily login coins',0,30,5]];
+function drawEcoIn(){$('ecoIn').innerHTML=ECO.map(([k,l,a,b,s])=>`<label class="sl" for="e-${k}">${l}<output id="o-${k}">${S.eco[k]}</output><input type="range" id="e-${k}" min="${a}" max="${b}" step="${s}" value="${S.eco[k]}"></label>`).join('')+'<button id="ecoReset" class="obtn" style="width:auto">Back to the proposal</button>';}
+function drawEco(){
+ const e=S.eco,gpa=e.ad/e.cost,adGames=Math.floor(e.cap*e.ad/e.cost),loginGames=e.login/e.cost,free=e.free+adGames+Math.floor(e.login/e.cost);
+ const startG=Math.floor(e.start/e.cost);
+ $('ecoOut').innerHTML=`<div><b>${gpa%1?gpa.toFixed(2):gpa}</b><span>extra games per ad watched</span></div>
+ <div><b>${free}</b><span>online games a day without paying (free + ads${e.login>=e.cost?' + login':''})</span></div>
+ <div><b>${startG}</b><span>extra games from the starting coins</span></div>
+ <div><b>${(e.login/e.cost*7).toFixed(1)}</b><span>extra games a week from daily logins</span></div>`;
+ const c=[];
+ if(e.free<3)c.push(['warn','Fewer than 3 free games a day: a friends\' evening hits the wall in one sitting. Online will feel pay-to-play.']);
+ if(gpa<0.5)c.push(['warn','It takes more than 2 ads for one game. Players will feel the ad is not worth it and stop watching.']);
+ if(gpa>1.5)c.push(['warn','One ad pays for more than one game. Coin packs lose their value and ad revenue per game drops.']);
+ if(free>30)c.push(['warn','More than 30 free games a day: almost nobody ever needs coins, so packs won\'t sell.']);
+ if(e.cap>15)c.push(['warn','More than 15 rewarded ads a day starts to look like an ad farm; Play and AdMob watch for abuse.']);
+ if(!c.length)c.push(['ok','Balanced: casual hosts never pay, keen hosts can play all evening with ads, and coins save time rather than unlock the game.']);
+ $('ecoChecks').innerHTML=c.map(([k,t])=>`<div class="${k}">${t}</div>`).join('');
+ const base=29/ (150/e.cost);
+ $('packs').innerHTML=`<thead><tr><th>Pack</th><th>Price</th><th>Extra games</th><th>₹ a game</th><th>Bonus</th></tr></thead><tbody>${PACKS.map(p=>{const g=p.c/e.cost,pg=p.p/g;return `<tr><td>${fmt(p.c)} coins</td><td>₹${p.p}</td><td>${Math.floor(g)}</td><td>₹${pg.toFixed(2)}</td><td>${p.p===29?'—':'+'+Math.round((base/pg-1)*100)+'%'}</td></tr>`}).join('')}</tbody>`;
+}
+$('ecoIn').addEventListener('input',e=>{const k=e.target.id.slice(2);S.eco[k]=+e.target.value;$('o-'+k).textContent=e.target.value;drawEco();drawPhone();});
+$('ecoIn').addEventListener('click',e=>{if(e.target.id==='ecoReset'){S.eco={free:5,cost:20,ad:20,cap:10,start:100,login:10};drawEcoIn();drawEco();drawPhone();}});
+
+/* revenue */
+const CASES=[
+ {n:'Conservative',rw:0.4,rwE:1.0,in:0.6,inE:0.5,pay:0.001,avg:79,na:0.0003},
+ {n:'Moderate',rw:0.8,rwE:1.8,in:1.0,inE:0.9,pay:0.002,avg:99,na:0.0005},
+ {n:'Optimistic',rw:1.3,rwE:2.5,in:1.5,inE:1.4,pay:0.004,avg:129,na:0.001}];
+const DAUS=[1000,5000,10000,50000],FX=88,NET=0.85/1.18;
+function drawRev(){
+ S.rev.f??=3;const c=CASES[S.rev.cs],d=S.rev.dau,f=S.rev.f;
+ const rw=d*c.rw*c.rwE/1000,it=d*c.in*(3/f)*c.inE/1000,iap=d*c.pay*c.avg*NET/FX,na=d*c.na*199*NET/FX;
+ const tot=rw+it+iap+na,rows=[['Rewarded ads',rw],['Interstitials',it],['Coin packs',iap],['Remove Ads',na]],mx=Math.max(...rows.map(r=>r[1]));
+ $('revTotal').textContent=usd(tot*30)+' a month';
+ $('revDay').textContent=`About ${usd(tot)} a day, or ₹${fmt(tot*30*FX)} a month · ${(tot/d*100).toFixed(2)} cents per daily player`;
+ $('revBars').innerHTML=rows.map(([n,v])=>`<div class="hb"><span>${n}</span><div class="bar"><i style="width:${mx?v/mx*100:0}%"></i></div><b>${usd(v*30)}</b></div>`).join('')+'<p class="small">Per month. Coin packs start in phase 1b, so the first months earn only from ads and Remove Ads.</p>';
+ $('assume').innerHTML=`<thead><tr><th>Assumption (${c.n.toLowerCase()})</th><th>Value</th></tr></thead><tbody>
+ <tr><td>Rewarded ads watched per daily player</td><td>${c.rw}</td></tr>
+ <tr><td>Rewarded eCPM, India</td><td>$${c.rwE.toFixed(2)}</td></tr>
+ <tr><td>Interstitials per daily player</td><td>${+(c.in*3/f).toFixed(1)}</td></tr>
+ <tr><td>Interstitial eCPM, India</td><td>$${c.inE.toFixed(2)}</td></tr>
+ <tr><td>Daily players buying coins that day</td><td>${(c.pay*100).toFixed(1)}%</td></tr>
+ <tr><td>Average coin purchase</td><td>₹${c.avg}</td></tr>
+ <tr><td>Daily players buying Remove Ads that day</td><td>${(c.na*100).toFixed(2)}%</td></tr></tbody>`;
+ $('dauBtns').innerHTML=DAUS.map(v=>`<button data-dau="${v}" aria-pressed="${v===d}">${fmt(v)} daily players</button>`).join('');
+ $('freqBtns').innerHTML=[1,2,3].map(v=>`<button data-f="${v}" aria-pressed="${v===f}">Interstitial after every ${v===1?'game':v+' games'}${v===3?' (proposed)':''}</button>`).join('');
+ $('freqNote').textContent=f===3?'Proposed launch setting.':`Ad revenue rises, but this assumes players stay. Expect lower day-7 retention; test with a small group before using it for everyone.`;
+ $('caseBtns').innerHTML=CASES.map((x,i)=>`<button data-cs="${i}" aria-pressed="${i===S.rev.cs}">${x.n}</button>`).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dau]'),b=e.target.closest('[data-cs]');if(a){S.rev.dau=+a.dataset.dau;drawRev()}if(b){S.rev.cs=+b.dataset.cs;drawRev()}const fb=e.target.closest('[data-f]');if(fb){S.rev.f=+fb.dataset.f;drawRev()}});
+
+/* journeys */
+const J=[
+ ['New player',['Installs and enters name and age (13+).','Home shows the coin chip with 100 starting coins and "5 of 5 free today" on Online.','Plays vs computer freely. No interstitials in the first 2 days or first 3 games.','Hosts a first online table: the Start button says "Uses 1 free game". Friends join free.','After the match, a one-time tip on the coin chip: "Coins open extra tables after your free ones."'],3],
+ ['Reaches the daily limit',['Hosts a sixth table today.','Limit dialog: use 20 coins, watch an ad for 20 coins, or get coins.','Chooses Watch. The ad plays full screen.','The server confirms the view; +20 coins, balance updates.','The table opens; the 20 coins are charged at match start.'],2],
+ ['Has no coins',['Taps Get coins in the limit dialog.','Coins page: "Watch an ad, 7 of 10 today".','Watches ads up to the daily cap; then "That\'s all for today, more at midnight".','Opens the coin shop (phase 1b) and picks ₹149 for 1,000 coins.','Play\'s own purchase sheet; coins arrive only after the server checks the purchase with Google.'],4],
+ ['Wants no interruptions',['Buys Remove Ads for ₹199 in the shop.','Interstitials stop for good; rewarded ads stay available but optional.','Free online games rise from 5 to 10 a day.','On a new phone, Restore purchases brings it back from Play.'],1],
+ ['Online disconnect',['Host starts a match: 1 free game or 20 coins is charged with key "room code + match number".','Host loses connection before the first deal finishes: the charge is refunded automatically, history says "Refund: table closed".','A guest drops mid-match: a computer player takes the seat. The host\'s charge is unchanged.','The guest rejoins: same seat from the next deal, no new charge for anyone.','Host app crashes after a deal finished: the game counts as played. Support can still refund by hand.'],1],
+ ['Returning player',['Opens the app: no ad on launch.','Daily reward sheet once a day: +10 coins, streak day 3 of 7 (phase 2).','Home shows free games reset to 5 of 5 at midnight IST.','Plays as before. Nothing expires and missed days cost nothing.'],2]];
+function drawJ(){
+ $('jBtns').innerHTML=J.map((j,i)=>`<button role="tab" data-j="${i}" aria-pressed="${i===S.j}" aria-selected="${i===S.j}">${j[0]}</button>`).join('');
+ const j=J[S.j];$('jBody').innerHTML=`<ol class="steps">${j[1].map((s,i)=>`<li class="${i===j[2]?'key':''}">${esc(s)}</li>`).join('')}</ol><p class="small" style="margin-top:10px">The gold step is the money moment of this journey.</p>`;}
+$('jBtns').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){S.j=+b.dataset.j;drawJ()}});
+
+/* ad types */
+const TYPES=[
+ ['Rewarded video',1,'top:0;bottom:0','Full screen, 15–30 seconds, then the reward. Plays only after the player taps "Watch ad".','Coins page, online limit dialog, "double the daily reward".','Only when tapped; never starts by itself.','20 coins each, 10 a day, 30 seconds apart.'],
+ ['Full-screen interstitial',1,'top:0;bottom:0','Covers the whole screen: an image or short video, with a close button after about 5 seconds.','Games vs computer only: after a finished Single Round game, or at the end of a whole Multi Round match.','When the player taps Next or Home on the result sheet, before the next game loads.','1 per 3 finished games, 4 minutes apart, 6 a day. None in the first 2 days or first 3 games, after 3 losses in a row, or with Remove Ads.'],
+ ['Rewarded interstitial',0,'top:0;bottom:0','Full screen, offered at a break with an intro screen and "No thanks".','Not at launch. Later candidate for "double the daily reward".','—','—'],
+ ['Banner',0,'bottom:0;height:14px','A thin strip at the bottom of a menu screen.','Not at launch. If ever, Home or Rules only; never on the table, result sheet or shop.','—','About $0.05–0.30 eCPM in India, and it cheapens the premium look.'],
+ ['Native ad',0,'top:46px;height:30px;left:6px;right:6px;border-radius:4px','An ad styled as a card inside a list.','Not planned.','—','—'],
+ ['App-open ad',0,'top:0;bottom:0','Full screen when the app opens or comes back.','Never.','—','Risky under Play policy and a poor fit for a game opened a few times a day.']];
+$('typeCards').innerHTML=TYPES.map(([n,on,pos,look,where,when,often])=>`<div class="ty ${on?'':'off'}"><div class="mini" aria-hidden="true"><i style="${pos}"></i></div><div><h3>${n}<span class="tag ${on?'y':'n'}">${on?'At launch':'Not at launch'}</span></h3><dl><dt>Looks like</dt><dd>${look}</dd><dt>Where</dt><dd>${where}</dd><dt>When</dt><dd>${when}</dd><dt>How often</dt><dd>${often}</dd></dl></div></div>`).join('');
+
+/* static tables */
+$('trustT').innerHTML=`<thead><tr><th>What happens</th><th>Phone does</th><th>Phase 1, no Blaze</th><th>Phase 1b, server</th></tr></thead><tbody>${[
+['Use a free game','Asks to start a match','Database rules allow +1 to today\'s counter, up to the limit','Server function charges, with the match key'],
+['Earn coins from an ad','Shows the ad','Rules allow +20 only 30 s after the last one, max 10 a day','Only the signed AdMob callback adds coins'],
+['Spend coins','Asks to open a table','Rules allow exactly −20, never below zero','Server checks balance and match key in one transaction'],
+['Buy coins','Shows Play\'s purchase sheet','Not sold yet','Server verifies with Google, grants, consumes'],
+['Remove Ads','Buys and restores through Play','Checked on the phone; low risk, nothing to spend','Also recorded on the server'],
+['Daily reset','Shows the countdown','Day key checked against server time','Computed by the server, midnight IST'],
+['Worst case if hacked','—','One extra day\'s allowance, no money lost','Nothing: the phone can\'t write balances']
+].map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+$('phases').innerHTML=[
+['Phase 1 · launch','var(--gold)',['Coin wallet in the database, guarded by rules','5 free online games a day, host only','Rewarded ads through AdMob','Capped interstitials vs computer','Remove Ads purchase','Coins page, limit dialog, coin chip']],
+['Phase 1b · server','#c9a24a',['Blaze plan or own server','Server is the only wallet writer','Signed ad callbacks','Coin packs with purchase checks','Refund clawback']],
+['Phase 2 · engagement','var(--felt)',['Daily reward and 7-day streak','Achievements','Full transaction history','Analytics dashboard','Google Play Games sign-in so coins survive a new phone']],
+['Phase 3 · cosmetics','#b06ab3',['Card backs, felts, avatar frames, emotes','Seasonal themes','VIP pass ₹99 a month','Clubs and leaderboards']]
+].map(([t,c,l])=>`<div class="col" style="--c:${c}"><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+$('polT').innerHTML=`<thead><tr><th>Rule</th><th>What it means for us</th><th>Source</th></tr></thead><tbody>${[
+['Play Payments: virtual currency must use Play Billing','All coin packs and Remove Ads go through Google Play Billing. Coins only used inside the game.','https://support.google.com/googleplay/android-developer/answer/9858738'],
+['Play Real-Money Gambling, Games and Contests','No prizes of real value, no cash-out, no casino styling. Coins are never staked to win coins.','https://support.google.com/googleplay/android-developer/answer/9877032'],
+['Play Ads policy','No full-screen ads at launch or exit, none unexpected, closable within 15 s; opt-in rewarded ads are fine.','https://support.google.com/googleplay/android-developer/answer/9857753'],
+['Play Billing Library 8+ and target API 36','Required now for new apps and updates. Unity IAP 5.x includes Billing Library 8 or later.','https://developer.android.com/google/play/billing/deprecation-faq'],
+['India Online Gaming Act 2025 and 2026 rules','Bans money games, including stakes in coins convertible to money. Our coins buy table time only, with no winnings: a social game. Get a lawyer\'s opinion (to verify).','https://prsindia.org/billtrack/the-promotion-and-regulation-of-online-gaming-bill-2025'],
+['AdMob rewarded ad verification','Server-side verification signs each reward; we store the transaction id so it pays once.','https://developers.google.com/admob/android/ssv'],
+['Consent and privacy','Consent tool required for EEA and UK, not found for India; add it anyway. Data safety form lists the ad SDK. India DPDP duties start around May 2027.','https://support.google.com/admob/answer/10113207'],
+['Play minimum price and GST','₹10 minimum (to verify); GST on sales to Indian buyers may be owed (to verify with an accountant).','https://support.google.com/paymentscenter/answer/7421525']
+].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><a href="${r[2]}">${esc(r[2].replace(/^https:\/\//,'').split('/')[0])}</a></td></tr>`).join('')}</tbody>`;
+
+$('recList').innerHTML=[
+['Launch model','Free to play: rewarded ads, capped interstitials, Remove Ads now; coin packs once a server checks purchases.'],
+['Free online games','5 a day for the host. Enough for a full evening with friends; heavy hosts top up.'],
+['Extra game price','20 coins. One ad equals one game, which players grasp instantly.'],
+['Rewarded ads a day','10, 30 seconds apart. Room for a long session without turning the game into an ad farm.'],
+['Interstitials','Only after a finished game vs computer, 1 per 3 games, 4 minutes apart, 6 a day max. Never at shared tables.'],
+['Single and Multi Round vs computer','Stay completely free and unlimited. They bring players in and keep them.'],
+['Online entry','Coins for extra tables, host only. Guests always join free, so one friend\'s balance never blocks a table.'],
+['Coin packs','₹29 / 150, ₹79 / 450, ₹149 / 1,000, ₹299 / 2,200, plus Remove Ads ₹199.'],
+['Build first','Wallet with database rules, free-game counter, AdMob rewarded and interstitial, Coins page, limit dialog, Remove Ads.'],
+['Avoid at first','Banners, app-open ads, coin rewards for winning, loot boxes, energy limits, and selling coins before server checks.']
+].map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join('');
+
+function renderAll(){drawPhone();drawMap();drawEcoIn();drawEco();drawRev();drawJ();}
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({sim:{...S.sim,msg:''},eco:S.eco,rev:S.rev,j:S.j,cell:S.cell}));
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

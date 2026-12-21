@@ -1,0 +1,8 @@
+DUMP
+div.toast.box|64.8|162.0|950.4|146.9|
+span.ico|99.3|190.1|90.7|90.7|
+svg|119.9|210.6|49.7|49.7|
+path|134.3|216.8|20.7|37.3|
+span|218.1|191.7|762.5|87.5|The computer plays that seat until Dev joins again with the code.
+b|218.1|196.7|367.3|32.0|Dev lost the connection.
+ENDDUMP

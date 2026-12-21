@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 bidding rules review</title>
+<meta name="claude:search" content="A visual walkthrough of the bidding rules of a four-player 28 card game, Stage 1 bidding and Stage 2 overcall, drawn as turn-by-turn paths around a card table. A reviewer marks each path as right or needing a change, answers a short list of open questions and copies the result. Dark green felt look with brass and blue team colours; also called a rules checklist or bidding flow chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Palette: felt green ground, brass for our team, sky blue for theirs, green and orange only for review status.
+   Layout idea: one card per bidding path, each a row of numbered turns that wraps to a column on a phone. */
+:root {
+  --felt: #0d241d;
+  --felt-2: #12332a;
+  --felt-3: #1a4136;
+  --line: #2d5a4b;
+  --ink: #eef5f0;
+  --muted: #a4bdb0;
+  --us: #e2b24b;
+  --them: #7db4e6;
+  --ok: #6fd08c;
+  --flag: #ff9d5c;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--felt); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+body { background: radial-gradient(1200px 600px at 50% -200px, #1b4a3b 0%, var(--felt) 60%); min-height: 100%; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: rgba(13,36,29,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+.bar-in { max-width: 1060px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bar b { font-family: var(--display); font-size: 15px; letter-spacing: .01em; }
+.meter { flex: 1 1 160px; height: 8px; background: var(--felt-3); border-radius: 99px; overflow: hidden; min-width: 120px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .25s; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+button { font: inherit; cursor: pointer; }
+.btn { border: 1.5px solid var(--us); background: var(--us); color: #1c1503; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+.btn:hover { filter: brightness(1.08); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+header.hero { padding: 38px 0 22px; }
+.eyebrow { color: var(--us); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; margin: 8px 0 12px; }
+.lede { color: var(--muted); max-width: 66ch; font-size: 18px; }
+
+/* seating + summary */
+.setup { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 28px; align-items: start; margin: 18px 0 8px; }
+.panel { background: var(--felt-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.panel h3 { font-size: 20px; margin-bottom: 10px; }
+.rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.rules li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+.rules .n { width: 26px; height: 26px; border-radius: 50%; background: var(--felt-3); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+.assume { margin-top: 14px; border-left: 4px solid var(--flag); background: rgba(255,157,92,.08); padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 15px; }
+.assume b { color: var(--flag); }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+svg text { font-family: var(--body); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; display: inline-block; }
+.sw.us { border-color: var(--us); background: rgba(226,178,75,.25); }
+.sw.them { border-color: var(--them); background: rgba(125,180,230,.22); }
+.sw.dash { border-style: dashed; border-color: var(--muted); background: transparent; }
+
+section { margin-top: 46px; }
+section > .head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+section h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; }
+.tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--felt); background: var(--us); padding: 3px 9px; border-radius: 99px; }
+.sub { color: var(--muted); max-width: 70ch; margin-bottom: 18px; }
+.cards { display: grid; gap: 18px; }
+
+/* a bidding path */
+.card { background: var(--felt-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; }
+.card.done-ok { border-color: var(--ok); }
+.card.done-change { border-color: var(--flag); }
+.card-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-top .id { font-family: var(--display); font-weight: 800; font-size: 14px; color: var(--felt); background: var(--muted); border-radius: 6px; padding: 1px 8px; }
+.card-top h3 { font-size: 19px; font-weight: 600; }
+.flow { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
+.slot { position: relative; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 11px 10px; background: var(--felt); min-height: 112px; }
+.slot[data-team="us"] { border-left: 5px solid var(--us); }
+.slot[data-team="them"] { border-left: 5px solid var(--them); }
+.slot .who { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.slot[data-team="us"] .who { color: var(--us); }
+.slot[data-team="them"] .who { color: var(--them); }
+.step { font-variant-numeric: tabular-nums; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--felt-3); color: var(--ink); font-size: 12px; letter-spacing: 0; }
+.slot .act { font-family: var(--display); font-weight: 600; font-size: 17px; margin-top: 4px; }
+.slot .note { color: var(--muted); font-size: 13.5px; margin-top: 3px; line-height: 1.38; }
+.slot.bid { background: color-mix(in srgb, var(--felt) 70%, var(--them) 30%); }
+.slot.bid[data-team="us"] { background: color-mix(in srgb, var(--felt) 74%, var(--us) 26%); }
+.slot.pass { opacity: .8; }
+.slot.pass .act { color: var(--muted); font-weight: 400; }
+.slot.wait, .slot.none { border-style: dashed; background: transparent; }
+.slot.wait .act, .slot.none .act { color: var(--muted); font-weight: 400; font-style: italic; }
+.slot.choice { box-shadow: 0 0 0 2px rgba(255,255,255,.12) inset; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.opt { font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 99px; border: 1.5px solid; }
+.opt.ok { color: var(--ok); border-color: var(--ok); }
+.opt.lim { color: var(--flag); border-color: var(--flag); }
+.slot:not(:last-child)::after { content: "\203A"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); width: 14px; text-align: center; color: var(--muted); font-size: 22px; line-height: 1; }
+.end { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14.5px; }
+.end .pill { font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--felt-3); border: 1px solid var(--line); }
+.today { margin-top: 10px; font-size: 14px; padding: 8px 11px; border-radius: 8px; display: flex; gap: 9px; align-items: baseline; }
+.today.same { background: rgba(111,208,140,.1); }
+.today.diff { background: rgba(255,157,92,.1); }
+.today b { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.today.same b { color: var(--ok); }
+.today.diff b { color: var(--flag); }
+.flagnote { margin-top: 10px; font-size: 14px; border-left: 4px solid var(--flag); padding: 6px 10px; background: rgba(255,157,92,.08); border-radius: 0 8px 8px 0; }
+
+/* review controls */
+.review { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg button { background: transparent; color: var(--ink); border: 0; padding: 7px 13px; font-weight: 600; }
+.seg button + button { border-left: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"].yes { background: var(--ok); color: #06240f; }
+.seg button[aria-pressed="true"].no { background: var(--flag); color: #2b1200; }
+.seg button:hover { background: var(--felt-3); }
+.seg button[aria-pressed="true"]:hover { filter: brightness(1.06); }
+textarea { flex: 1 1 220px; min-height: 40px; max-height: 160px; resize: vertical; background: var(--felt); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14.5px; }
+textarea::placeholder { color: #7d988a; }
+
+/* questions */
+.q { display: grid; gap: 4px; }
+.q h3 { font-size: 18px; font-weight: 600; font-family: var(--body); }
+.q p { color: var(--muted); font-size: 15px; max-width: 74ch; }
+.q .assumed { color: var(--ink); }
+.q .assumed b { color: var(--us); }
+
+/* finish */
+.finish { margin-top: 40px; display: grid; gap: 12px; }
+.finish textarea { min-height: 200px; width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.hint { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 880px) {
+  .setup { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; gap: 20px; }
+  .slot { min-height: 0; }
+  .slot:not(:last-child)::after { content: "\203A"; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar" role="region" aria-label="Review progress">
+  <div class="bar-in">
+    <b>28 bidding review</b>
+    <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+    <span class="count" id="count" aria-live="polite">0 of 0 reviewed</span>
+    <button class="btn" id="copyTop" type="button">Copy my review</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Rules check before building</div>
+    <h1>How bidding should work, turn by turn</h1>
+    <p class="lede">Every path below is one possible way a bidding round can go. Check that each one matches how you play, mark it, and add a note where it is wrong. Questions where the rules are not clear come last.</p>
+  </header>
+
+  <div class="setup">
+    <figure class="panel">
+      <h3>Who sits where</h3>
+      <svg viewBox="0 0 360 310" role="img" aria-label="Four players around a table. Turns go anticlockwise: Top first, then Left, then You, then Right, who is the dealer. You and Top are one team, Left and Right the other." style="width:100%;height:auto;display:block">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+        </defs>
+        <ellipse cx="180" cy="155" rx="118" ry="82" fill="#12332a" stroke="#2d5a4b" stroke-width="2"/>
+        <g fill="none" stroke="#a4bdb0" stroke-width="2" color="#a4bdb0" marker-end="url(#ah)">
+          <path d="M150 88 Q 98 98 82 134" marker-end="url(#ah)"/>
+          <path d="M84 178 Q 100 222 148 232" marker-end="url(#ah)"/>
+          <path d="M212 232 Q 262 222 278 178" marker-end="url(#ah)"/>
+        </g>
+        <path d="M280 132 Q 262 92 212 88" fill="none" stroke="#a4bdb0" stroke-width="2" stroke-dasharray="4 5" color="#a4bdb0" marker-end="url(#ah)"/>
+        <text x="180" y="150" text-anchor="middle" fill="#a4bdb0" font-size="13">turns go</text>
+        <text x="180" y="168" text-anchor="middle" fill="#a4bdb0" font-size="13" font-weight="700">anticlockwise</text>
+
+        <g>
+          <circle cx="180" cy="40" r="30" fill="#3a3012" stroke="#e2b24b" stroke-width="3"/>
+          <text x="180" y="45" text-anchor="middle" fill="#eef5f0" font-size="14" font-weight="700">TOP</text>
+          <text x="226" y="36" fill="#e2b24b" font-size="13">your partner</text>
+          <text x="226" y="52" fill="#a4bdb0" font-size="12">opens the bidding</text>
+          <circle cx="204" cy="18" r="10" fill="#e2b24b"/><text x="204" y="22.5" text-anchor="middle" fill="#1c1503" font-size="13" font-weight="700">1</text>
+        </g>
+        <g>
+          <circle cx="52" cy="155" r="30" fill="#14283a" stroke="#7db4e6" stroke-width="3"/>
+          <text x="52" y="160" text-anchor="middle" fill="#eef5f0" font-size="14" font-weight="700">LEFT</text>
+          <text x="52" y="198" text-anchor="middle" fill="#7db4e6" font-size="13">opponent</text>
+          <circle cx="76" cy="133" r="10" fill="#7db4e6"/><text x="76" y="137.5" text-anchor="middle" fill="#071624" font-size="13" font-weight="700">2</text>
+        </g>
+        <g>
+          <circle cx="180" cy="270" r="30" fill="#3a3012" stroke="#e2b24b" stroke-width="3"/>
+          <text x="180" y="275" text-anchor="middle" fill="#eef5f0" font-size="14" font-weight="700">YOU</text>
+          <text x="226" y="272" fill="#e2b24b" font-size="13">your team</text>
+          <circle cx="204" cy="248" r="10" fill="#e2b24b"/><text x="204" y="252.5" text-anchor="middle" fill="#1c1503" font-size="13" font-weight="700">3</text>
+        </g>
+        <g>
+          <circle cx="308" cy="155" r="30" fill="#14283a" stroke="#7db4e6" stroke-width="3"/>
+          <text x="308" y="160" text-anchor="middle" fill="#eef5f0" font-size="14" font-weight="700">RIGHT</text>
+          <text x="308" y="198" text-anchor="middle" fill="#7db4e6" font-size="13">opponent, dealer</text>
+          <circle cx="332" cy="133" r="10" fill="#7db4e6"/><text x="332" y="137.5" text-anchor="middle" fill="#071624" font-size="13" font-weight="700">4</text>
+          <rect x="284" y="108" width="24" height="20" rx="5" fill="#eef5f0"/><text x="296" y="123" text-anchor="middle" fill="#0d241d" font-size="13" font-weight="800">D</text>
+        </g>
+      </svg>
+      <figcaption>Numbers show the order of turns. D is the dealer. Gold seats are one team, blue seats the other.</figcaption>
+      <div class="legend">
+        <span><i class="sw us"></i>Your team</span>
+        <span><i class="sw them"></i>Their team</span>
+        <span><i class="sw dash"></i>Waits or has no turn</span>
+      </div>
+    </figure>
+
+    <div class="panel">
+      <h3>The rules in five lines</h3>
+      <ol class="rules">
+        <li><span class="n">1</span><span><b>One turn each.</b> In each stage every player bids or passes once. Nobody goes twice.</span></li>
+        <li><span class="n">2</span><span><b>Top opens Stage 1 with 14</b> and cannot pass. Bids then go up from 14.</span></li>
+        <li><span class="n">3</span><span><b>Stage 1, partner of the highest bidder:</b> may only pass or bid 20 or more. If the highest bid is already 20 or more, may only pass.</span></li>
+        <li><span class="n">4</span><span><b>Waiting:</b> when your partner holds the highest bid at your turn, you are skipped for now. The player after you goes first, and you answer afterwards.</span></li>
+        <li><span class="n">5</span><span><b>Stage 2 (overcall):</b> everyone gets one turn to bid 22 to 27, <b>including the Stage 1 winner</b>. A player whose partner holds the highest overcall waits, and at the end may <b>only pass or call Single Hand</b>, never bid higher.</span></li>
+      </ol>
+      <div class="assume"><b>One reading to confirm.</b> The first line said "left is the dealer". The rest of the description calls the <b>right</b> player the dealer, so this page uses <b>Right = dealer</b>. Tell us if that is wrong.</div>
+    </div>
+  </div>
+
+  <section id="stage1">
+    <div class="head"><span class="tag">Stage 1</span><h2>Bidding on the first four cards</h2></div>
+    <p class="sub">Top opens with 14. What happens next depends on whether Left bids. Four paths cover every case.</p>
+    <div class="cards" id="s1cards"></div>
+  </section>
+
+  <section id="stage2">
+    <div class="head"><span class="tag">Stage 2</span><h2>Overcall after all eight cards</h2></div>
+    <p class="sub">You won Stage 1 and chose the trump. Now everyone has eight cards and may outbid with 22 to 27. Right deals, so Top speaks first. The Stage 1 winner (you) does get a turn, computers included.</p>
+    <div class="cards" id="s2cards"></div>
+  </section>
+
+  <section id="questions">
+    <div class="head"><span class="tag">Open points</span><h2>Where the description leaves room</h2></div>
+    <p class="sub">Points 1, 2, 4, 5 and 6 are confirmed by the rules author. Point 3 shows what we assumed. Answer Yes to keep it, No to change it.</p>
+    <div class="cards" id="qcards"></div>
+  </section>
+
+  <section class="finish">
+    <div class="head"><h2>Send it back</h2></div>
+    <p class="hint">Your marks stay in this browser. Copy the summary and paste it into a message.</p>
+    <div class="row"><button class="btn" id="copyBottom" type="button">Copy my review</button><span class="hint" id="copyMsg" role="status"></span></div>
+    <textarea id="out" readonly aria-label="Review summary" placeholder="The summary appears here after you press Copy my review."></textarea>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SEAT = {
+    T: { name: "Top", team: "us", sub: "partner" },
+    L: { name: "Left", team: "them", sub: "opponent" },
+    Y: { name: "You", team: "us", sub: "" },
+    R: { name: "Right", team: "them", sub: "dealer" }
+  };
+  var OK = "ok", LIM = "lim";
+
+  function s(seat, state, act, note, opts) { return { seat: seat, state: state, act: act, note: note || "", opts: opts || [] }; }
+
+  var stage1 = [
+    { id: "1A", title: "Left bids, then you bid",
+      slots: [
+        s("T", "bid", "Bids 14", "Opens. Cannot pass."),
+        s("L", "bid", "Bids higher", "For example 15."),
+        s("Y", "bid", "You bid higher", "For example 16. Your partner no longer holds the top bid, so you are free."),
+        s("R", "choice", "Bid or pass", "You hold the top bid, and his partner Left does not, so he is free.", [["Bid higher", OK], ["Pass", OK]])
+      ],
+      end: "Bidding ends after Right.", today: ["same", "Built: the game plays it this way."] },
+    { id: "1B", title: "Left bids, then you pass",
+      slots: [
+        s("T", "bid", "Bids 14", "Opens. Cannot pass."),
+        s("L", "bid", "Bids higher", "For example 15."),
+        s("Y", "pass", "You pass", ""),
+        s("R", "choice", "Limited", "His partner Left holds the highest bid, so he may not simply raise.", [["Pass", OK], ["Bid 20 or more", LIM]])
+      ],
+      end: "Bidding ends after Right.", today: ["same", "Built: the game plays it this way."] },
+    { id: "1C", title: "Left passes, the dealer passes",
+      slots: [
+        s("T", "bid", "Bids 14", "Opens. Cannot pass."),
+        s("L", "pass", "Passes", ""),
+        s("Y", "wait", "Skipped for now", "Your partner holds the highest bid, so the dealer goes first."),
+        s("R", "pass", "Dealer passes", ""),
+        s("Y", "choice", "Your turn", "Your partner still holds the highest bid, so you are limited.", [["Pass", OK], ["Bid 20 or more", LIM]])
+      ],
+      end: "Bidding ends after your answer.", today: ["same", "Built: the game plays it this way."] },
+    { id: "1D", title: "Left passes, the dealer bids",
+      slots: [
+        s("T", "bid", "Bids 14", "Opens. Cannot pass."),
+        s("L", "pass", "Passes", ""),
+        s("Y", "wait", "Skipped for now", "Your partner holds the highest bid, so the dealer goes first."),
+        s("R", "bid", "Dealer bids 15", "Takes the top bid from your partner."),
+        s("Y", "choice", "Your turn", "Your partner no longer holds the top bid, so you are free.", [["Bid higher", OK], ["Pass", OK]])
+      ],
+      end: "Bidding ends after your answer.", today: ["same", "Built: the game plays it this way."] }
+  ];
+
+  var BUILT = "Built 2026-12-14: the game plays Stage 2 this way, computers included.";
+  var SH = ["Single Hand", OK];
+  var stage2 = [
+    { id: "2A", title: "Top passes, Left bids, you bid",
+      slots: [
+        s("T", "pass", "Passes", ""),
+        s("L", "bid", "Bids 22 or more", ""),
+        s("Y", "bid", "You bid higher", "You may answer even though you won Stage 1."),
+        s("R", "choice", "Bid, Single Hand or pass", "Your team holds the top bid and his partner Left does not, so he may bid higher. Single Hand only if he has made no bid so far.", [["Bid higher", OK], SH, ["Pass", OK]])
+      ],
+      end: "Bidding ends after Right.", today: ["same", BUILT] },
+    { id: "2B", title: "Top passes, Left bids, you pass",
+      slots: [
+        s("T", "pass", "Passes", ""),
+        s("L", "bid", "Bids 22 or more", ""),
+        s("Y", "pass", "You pass", ""),
+        s("R", "choice", "Limited", "His partner Left holds the highest bid, so he cannot bid higher. He may only pass, or call Single Hand.", [["Pass", OK], ["Single Hand", LIM]])
+      ],
+      end: "Bidding ends after Right.", today: ["same", BUILT] },
+    { id: "2C", title: "Top passes, Left passes",
+      slots: [
+        s("T", "pass", "Passes", ""),
+        s("L", "pass", "Passes", ""),
+        s("Y", "choice", "Your turn", "Even if you hold the Stage 1 bid, you get a chance to overcall. This applies to computers too.", [["Bid 22 or more", OK], ["Pass", OK]]),
+        s("R", "choice", "Dealer's turn", "Then the dealer may pass, bid, or call Single Hand if he has made no bid so far.", [["Bid higher", OK], SH, ["Pass", OK]])
+      ],
+      end: "Bidding ends after Right.", today: ["same", BUILT] },
+    { id: "2D", title: "Top bids 22, Left bids, you bid",
+      slots: [
+        s("T", "bid", "Top bids 22", "Your partner overcalls, even though you won Stage 1."),
+        s("L", "bid", "Bids higher", "For example 23."),
+        s("Y", "bid", "You bid higher", "Your partner no longer holds the top bid, so you are free."),
+        s("R", "choice", "Bid, Single Hand or pass", "Free, because his partner Left does not hold the top bid.", [["Bid higher", OK], SH, ["Pass", OK]])
+      ],
+      end: "Bidding ends after Right.", today: ["same", BUILT] },
+    { id: "2E", title: "Top bids 22, Left bids, you pass",
+      slots: [
+        s("T", "bid", "Top bids 22", "Your partner overcalls."),
+        s("L", "bid", "Bids higher", "For example 23."),
+        s("Y", "pass", "You pass", ""),
+        s("R", "choice", "Limited", "His partner Left holds the highest bid, so he cannot bid higher. He may only pass, or call Single Hand.", [["Pass", OK], ["Single Hand", LIM]])
+      ],
+      end: "Bidding ends after Right.", today: ["same", BUILT] },
+    { id: "2F", title: "Top bids 22, Left passes, the dealer passes",
+      slots: [
+        s("T", "bid", "Top bids 22", "Your partner overcalls."),
+        s("L", "pass", "Passes", ""),
+        s("Y", "wait", "Skipped for now", "Your partner holds the highest bid, so the dealer goes first."),
+        s("R", "pass", "Dealer passes", ""),
+        s("Y", "choice", "Your turn again", "Your team still holds the highest bid, so you cannot bid higher. You may only pass, or declare Single Hand.", [["Pass", OK], ["Single Hand", LIM]])
+      ],
+      end: "Bidding ends after your answer.", today: ["same", BUILT] },
+    { id: "2G", title: "Top bids 22, Left passes, the dealer raises to 23",
+      slots: [
+        s("T", "bid", "Top bids 22", "Your partner overcalls."),
+        s("L", "pass", "Passes", ""),
+        s("Y", "wait", "Skipped for now", "Your partner holds the highest bid, so the dealer goes first."),
+        s("R", "bid", "Dealer bids 23", "Takes the top bid from your partner."),
+        s("Y", "choice", "Your turn", "Your partner no longer holds the top bid, so you are free.", [["Bid higher", OK], ["Single Hand", OK], ["Pass", OK]])
+      ],
+      end: "Bidding ends after your answer.",
+      flag: "Built as you described: the Stage 1 winner may call Single Hand here even though he bid. See open point 6.",
+      today: ["same", BUILT] }
+  ];
+
+  var questions = [
+    { id: "Q1", title: "Confirmed: the dealer in the example is the right-hand player",
+      body: "Given by the rules author as an example. The dealer moves one seat anticlockwise each round.",
+      assumed: "Right deals in the example. Top starts, and turns go anticlockwise: Top, Left, You, Right." },
+    { id: "Q2", title: "Confirmed: the Stage 1 winner gets a Stage 2 turn",
+      body: "Stated in the rules: even the Stage 1 winner gets a chance to bid, computers too.",
+      assumed: "Yes. The winner takes a turn in the normal order, and the computers do the same." },
+    { id: "Q3", title: "Can the winner's partner overcall in Stage 2?",
+      body: "Today the partner of the Stage 1 winner may only pass in Stage 2. Your description lets Top bid 22 freely.",
+      assumed: "Yes. Only the highest Stage 2 bid restricts partners in Stage 2. The Stage 1 bid does not." },
+    { id: "Q4", title: "Confirmed: a player whose partner holds the top bid may only pass or call Single Hand",
+      body: "Stated in the rules: you cannot bid higher than your own teammate, but you do get a chance to declare Single Hand.",
+      assumed: "Yes. That player waits until the others have answered. Then he may pass or call Single Hand, and cannot bid." },
+    { id: "Q5", title: "Confirmed: the waiting rule applies in Stage 2",
+      body: "Stated in the rules: if the dealer raises over your partner's 22, you get a turn afterwards and may bid higher or call Single Hand.",
+      assumed: "Yes. If the dealer outbids Top's 22, you answer after him, as in Stage 1." },
+    { id: "Q6", title: "Confirmed: the Stage 1 winner may call Single Hand in Stage 2",
+      body: "The older rule: a player who made no bid so far, or the partner of the top bidder. In path 2G you described the Stage 1 winner calling it after the dealer raises, but he has made a bid.",
+      assumed: "Yes: the Stage 1 winner may call Single Hand when he gets his Stage 2 turn. Anyone else may call it only if he made no bid, or if his partner holds the top bid." }
+  ];
+
+  var STORE = "g28-bidding-review-v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  function slotEl(sl, i) {
+    var seat = SEAT[sl.seat];
+    var d = el("div", "slot " + sl.state);
+    d.setAttribute("data-team", seat.team);
+    var who = el("div", "who");
+    who.appendChild(el("span", null, seat.name + (seat.sub ? " · " + seat.sub : "")));
+    who.appendChild(el("span", "step", String(i + 1)));
+    d.appendChild(who);
+    d.appendChild(el("div", "act", sl.act));
+    if (sl.note) d.appendChild(el("div", "note", sl.note));
+    if (sl.opts.length) {
+      var o = el("div", "opts");
+      sl.opts.forEach(function (x) { o.appendChild(el("span", "opt " + x[1], x[0])); });
+      d.appendChild(o);
+    }
+    return d;
+  }
+
+  function reviewEl(item, yesLabel, noLabel) {
+    var r = el("div", "review");
+    var seg = el("div", "seg");
+    seg.setAttribute("role", "group");
+    seg.setAttribute("aria-label", "Review " + item.id);
+    var yes = el("button", "yes", yesLabel); yes.type = "button";
+    var no = el("button", "no", noLabel); no.type = "button";
+    seg.appendChild(yes); seg.appendChild(no);
+    var ta = el("textarea"); ta.id = "note-" + item.id; ta.rows = 1;
+    ta.setAttribute("aria-label", "Note for " + item.id);
+    ta.placeholder = "Note (optional): what should it be?";
+    r.appendChild(seg); r.appendChild(ta);
+    function paint() {
+      var v = (state[item.id] || {}).v;
+      yes.setAttribute("aria-pressed", v === "yes" ? "true" : "false");
+      no.setAttribute("aria-pressed", v === "no" ? "true" : "false");
+      var card = r.parentNode;
+      if (card) { card.classList.toggle("done-ok", v === "yes"); card.classList.toggle("done-change", v === "no"); }
+      progress();
+    }
+    function set(v) { var cur = state[item.id] || {}; cur.v = cur.v === v ? "" : v; state[item.id] = cur; save(); paint(); }
+    yes.addEventListener("click", function () { set("yes"); });
+    no.addEventListener("click", function () { set("no"); });
+    ta.value = (state[item.id] || {}).n || "";
+    ta.addEventListener("input", function () { var cur = state[item.id] || {}; cur.n = ta.value; state[item.id] = cur; save(); });
+    r.paint = paint;
+    return r;
+  }
+
+  var reviewers = [];
+  function pathCard(p, stageLabel) {
+    var c = el("article", "card");
+    c.id = "path-" + p.id;
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "id", p.id));
+    top.appendChild(el("h3", null, p.title));
+    c.appendChild(top);
+    var f = el("div", "flow"); f.style.setProperty("--n", p.slots.length);
+    p.slots.forEach(function (sl, i) { f.appendChild(slotEl(sl, i)); });
+    c.appendChild(f);
+    var e = el("div", "end"); e.appendChild(el("span", "pill", "End")); e.appendChild(el("span", null, p.end)); c.appendChild(e);
+    if (p.flag) c.appendChild(el("div", "flagnote", p.flag));
+    var t = el("div", "today " + p.today[0]);
+    t.appendChild(el("b", null, p.today[0] === "same" ? "In the game: built" : "In the game: different"));
+    t.appendChild(el("span", null, p.today[1]));
+    c.appendChild(t);
+    var r = reviewEl({ id: p.id }, "Looks right", "Needs a change");
+    c.appendChild(r);
+    reviewers.push({ r: r, label: stageLabel + " " + p.id + " · " + p.title, yes: "Looks right", no: "NEEDS A CHANGE", id: p.id });
+    return c;
+  }
+
+  function qCard(q) {
+    var c = el("article", "card q");
+    c.id = "q-" + q.id;
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "id", q.id));
+    top.appendChild(el("h3", null, q.title));
+    c.appendChild(top);
+    c.appendChild(el("p", null, q.body));
+    var a = el("p", "assumed"); var b = el("b", null, "What we assumed: "); a.appendChild(b); a.appendChild(document.createTextNode(q.assumed)); c.appendChild(a);
+    var r = reviewEl({ id: q.id }, "Yes", "No");
+    c.appendChild(r);
+    reviewers.push({ r: r, label: q.id + " · " + q.title, yes: "Yes (assumption is right)", no: "NO (change it)", id: q.id });
+    return c;
+  }
+
+  var s1 = document.getElementById("s1cards"), s2 = document.getElementById("s2cards"), qq = document.getElementById("qcards");
+  stage1.forEach(function (p) { s1.appendChild(pathCard(p, "Stage 1")); });
+  stage2.forEach(function (p) { s2.appendChild(pathCard(p, "Stage 2")); });
+  questions.forEach(function (q) { qq.appendChild(qCard(q)); });
+
+  function progress() {
+    var done = reviewers.filter(function (x) { return (state[x.id] || {}).v; }).length;
+    document.getElementById("count").textContent = done + " of " + reviewers.length + " reviewed";
+    document.getElementById("meterFill").style.width = (reviewers.length ? Math.round(100 * done / reviewers.length) : 0) + "%";
+  }
+  reviewers.forEach(function (x) { x.r.paint(); });
+  progress();
+
+  function summary() {
+    var lines = ["28 bidding rules review", "Assumed seating: Top opens, turns go anticlockwise Top, Left, You, Right; Right is the dealer.", ""];
+    reviewers.forEach(function (x) {
+      var cur = state[x.id] || {};
+      var verdict = cur.v === "yes" ? x.yes : cur.v === "no" ? x.no : "not reviewed";
+      var line = "- " + x.label + ": " + verdict;
+      if (cur.n && cur.n.replace(/\s/g, "")) line += "\n    Note: " + cur.n.replace(/\n/g, " ");
+      lines.push(line);
+    });
+    return lines.join("\n");
+  }
+
+  function copy() {
+    var text = summary();
+    var out = document.getElementById("out"), msg = document.getElementById("copyMsg");
+    out.value = text;
+    function shown() { msg.textContent = "Copied. The summary is also below."; }
+    function manual() { out.focus(); out.select(); msg.textContent = "Select the text below and copy it."; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(shown, manual);
+      else manual();
+    } catch (e) { manual(); }
+    if (!document.getElementById("copyBottom").contains(document.activeElement)) out.scrollIntoView({ block: "nearest" });
+  }
+  document.getElementById("copyTop").addEventListener("click", copy);
+  document.getElementById("copyBottom").addEventListener("click", copy);
+})();
+</script>
+</body>
+</html>

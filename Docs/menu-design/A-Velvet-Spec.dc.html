@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Velvet Curtain — spec</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Limelight&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sp{width:1180px;height:1100px;box-sizing:border-box;padding:42px 44px;background:#1A060B;color:#F3E3C0;font-family:'Josefin Sans',sans-serif;display:flex;flex-direction:column;gap:26px}
+.h{font-size:11px;font-weight:700;letter-spacing:.24em;color:#D9BC86;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(184,137,58,.35)}
+.sec{margin-bottom:24px}
+.p{font-size:14px;line-height:1.5;margin:0;color:#EADBB8}
+.sm{font-size:12.5px;line-height:1.45;color:#E3D2AE;margin:0 0 7px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chipc{height:40px;border:1px solid rgba(243,227,192,.15)}
+.cap{font-size:11px;margin-top:4px;color:#D9BC86;letter-spacing:.03em}
+.ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.ol li{counter-increment:n;position:relative;padding-left:30px;font-size:13px;line-height:1.42;margin-bottom:9px;color:#EADBB8}
+.ol li::before{content:counter(n);position:absolute;left:0;top:-1px;width:20px;height:20px;background:#E2B65A;color:#2A0A10;font-weight:700;font-size:11px;display:grid;place-items:center;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.ol b{color:#F3E3C0}
+.tl{display:flex;flex-direction:column;gap:7px}
+.tr{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:center;font-size:12px;color:#EADBB8}
+.track{position:relative;height:12px;background:rgba(243,227,192,.06)}
+.bar{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#B8893A,#F1CF7E)}
+.axis{display:grid;grid-template-columns:128px 1fr;gap:10px;font-size:10.5px;color:#D9BC86}
+.ticks{display:flex;justify-content:space-between}
+.idle{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:12.5px;color:#EADBB8}
+.idle span:nth-child(even){color:#D9BC86;text-align:right}
+.lab{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#D9BC86;margin:0 0 6px}
+.lab em{display:block;font-style:normal;letter-spacing:.01em;font-weight:600;color:#C7A774;margin-top:2px}
+.oct{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.chf{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.pbtn{display:block;width:100%;height:150px;border:0;padding:0;background:none;font-family:inherit;filter:drop-shadow(0 6px 0 #5A3A10) drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.pface{position:relative;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;height:100%;padding:11px 10px 10px;background:linear-gradient(180deg,#F8DE96 0%,#E8BE62 42%,#C99A44 60%,#B8893A 100%);color:#2A0A10;text-align:left}
+.pface::before{content:"";position:absolute;inset:5px;border:1px solid rgba(42,10,16,.35)}
+.pico{position:relative;width:34px;height:34px;flex:none;background:#2A0A10;color:#F1CF7E;display:grid;place-items:center}
+.pl{position:relative;display:block;font-weight:700;font-size:14px;line-height:1.12;letter-spacing:.05em;text-transform:uppercase}
+.ps{position:relative;display:block;font-size:10px;font-weight:600;color:#4A1A1F;margin-top:3px}
+.pgo,.sgo{position:relative;display:flex;align-items:center;justify-content:space-between;height:28px;padding:0 6px 0 10px;font-weight:700;font-size:11px;letter-spacing:.14em;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.pgo{background:#2A0A10;color:#F1CF7E}
+.sgo{background:rgba(226,182,90,.1);color:#E2B65A;box-shadow:inset 0 0 0 1px #B8893A}
+.tagx{font-size:9px;font-weight:700;letter-spacing:.12em;padding:3px 5px;background:rgba(42,10,16,.16);color:#2A0A10}
+.st-hover{transform:translateY(-2px);outline:2px solid #F3E3C0;outline-offset:5px}
+.st-hover .pface{filter:brightness(1.07)}
+.st-press{transform:translateY(5px);filter:drop-shadow(0 1px 0 #5A3A10) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.st-press .pface{filter:brightness(.92)}
+.sbtn{display:block;width:100%;height:150px;border:0;padding:1.5px;background:linear-gradient(#F1CF7E,#8C6424);font-family:inherit;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6));box-sizing:border-box}
+.sface{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;height:100%;padding:11px 10px 10px;background:linear-gradient(180deg,#2E0C14,#12040A);color:#F3E3C0;text-align:left}
+.sico{width:34px;height:34px;flex:none;background:linear-gradient(#F1CF7E,#8C6424);display:grid;place-items:center}
+.sico>span{width:30px;height:30px;background:#1A060B;color:#E2B65A;display:grid;place-items:center}
+.sl{display:block;font-weight:700;font-size:14px;line-height:1.12;letter-spacing:.05em;text-transform:uppercase}
+.ss{display:block;font-size:10px;color:#D9BC86;margin-top:3px}
+.dis{filter:saturate(.35) brightness(.75)}
+.soon{font-size:9px;font-weight:700;letter-spacing:.12em;padding:3px 5px;border:1px solid #B8893A;color:#E2B65A}
+.icob{width:44px;height:44px;border:0;padding:0;background:linear-gradient(#F1CF7E,#8C6424);display:grid;place-items:center}
+.icob>span{width:40px;height:40px;background:#2A0A10;display:grid;place-items:center;color:#E2B65A}
+.note{padding:10px 12px;border:1px solid rgba(226,182,90,.45);background:rgba(226,182,90,.07);font-size:12.5px;line-height:1.45;color:#F3E3C0;margin-bottom:22px}
+</style>
+</helmet>
+<div class="sp">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+    <div style="display:flex;gap:20px;align-items:center">
+      <div class="oct" style="width:64px;height:64px;background:#E2B65A;color:#2A0A10;display:grid;place-items:center;font-family:Limelight,serif;font-size:34px">A</div>
+      <div>
+        <div style="font-family:Limelight,serif;font-size:40px;line-height:1;color:#E2B65A">The Velvet Curtain</div>
+        <div style="font-size:15px;color:#EADBB8;margin-top:8px">A royal card salon. The curtain parts, the spotlight finds the 28, and the table is waiting.</div>
+      </div>
+    </div>
+    <div style="font-size:12px;letter-spacing:.2em;color:#D9BC86;text-align:right;line-height:1.8">THEATRICAL · ART DECO · SYMMETRICAL<br>PAIRS WITH THE VELVET ROOM THEME</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px">
+    <div>
+      <div class="note"><b>Revised:</b> the two modes now sit side by side as chamfered tiles, as in concept C, instead of two stacked plaques. Two blurred foreground cards were also added at the screen edges, taken from concept D, and more motion: footlights, searchlights, sparkles, a card wave, a halo behind the gold tile, a tagline shimmer and a gold flash on tap. Everything else is unchanged.</div>
+      <div class="sec">
+        <p class="h">VISUAL THEME AND DIRECTION</p>
+        <p class="p">An Art Deco card salon seen from the front row. Oxblood velvet drapes frame a single warm spotlight; a slow brass sunburst sits behind the title; the bottom third is black lacquer with a brass rail, and the two mode tiles are set into it like inlaid plaques. Everything is centred and symmetrical, like a stage.</p>
+      </div>
+      <div class="sec">
+        <p class="h">PALETTE</p>
+        <div class="sw">
+          <div><div class="chipc" style="background:#4A0C17"></div><div class="cap">Velvet #4A0C17</div></div>
+          <div><div class="chipc" style="background:#0E0305"></div><div class="cap">Lacquer #0E0305</div></div>
+          <div><div class="chipc" style="background:#B8893A"></div><div class="cap">Brass #B8893A</div></div>
+          <div><div class="chipc" style="background:#E2B65A"></div><div class="cap">Gold #E2B65A</div></div>
+          <div><div class="chipc" style="background:#F3E3C0"></div><div class="cap">Cream #F3E3C0</div></div>
+          <div><div class="chipc" style="background:#2A0A10"></div><div class="cap">Ink #2A0A10</div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <p class="h">TYPE</p>
+        <div style="display:flex;align-items:baseline;gap:14px"><span style="font-family:Limelight,serif;font-size:36px;color:#E2B65A">28</span><span class="sm" style="margin:0">Limelight · title and numerals</span></div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:4px"><span style="font-weight:700;font-size:16px;letter-spacing:.08em">PLAY ONLINE</span><span class="sm" style="margin:0">Josefin Sans · tracked caps</span></div>
+      </div>
+      <div class="sec">
+        <p class="h">LAYOUT AND HIERARCHY</p>
+        <ol class="ol">
+          <li><b>The 28</b>, 150 px, in the spotlight with the sunburst behind it. First thing the eye lands on.</li>
+          <li><b>The scoring fan</b>, J 9 A 10 with point tags. Leads the eye down to the table.</li>
+          <li><b>Blurred foreground cards</b> at the left and right edges (a card back and an ace of hearts). Depth only: they sit behind the tiles and never cover text.</li>
+          <li><b>Play with Computer</b>: the left tile, solid gold with a dark PLAY bar. The only warm, filled shape on the table.</li>
+          <li><b>Play Online</b>: the right tile, same size, lacquer with a brass edge and an outlined FIND TABLE bar. Colour sets the order, not size.</li>
+          <li><b>Profile, sound, settings</b> in small octagonal frames along the top.</li>
+          <li><b>How to play · House rules</b> as quiet links at the foot.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec">
+        <p class="h">ENTRANCE · 0 TO 2.4 S</p>
+        <div class="tl">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+            <div class="tr"><span>{{r.label}}</span><div class="track"><div class="bar" style="left:{{r.l}}%;width:{{r.w}}%"></div></div></div>
+          </sc-for>
+          <div class="axis"><span></span><div class="ticks"><span>0</span><span>0.6</span><span>1.2</span><span>1.8</span><span>2.4 s</span></div></div>
+        </div>
+        <p class="sm" style="margin-top:10px">A tap anywhere during the entrance jumps to the end state. Returning players within a session get a 0.6 s version: curtains already open, title and tiles fade in.</p>
+      </div>
+      <div class="sec">
+        <p class="h">IDLE LOOP</p>
+        <div class="idle">
+          <span>Sunburst turns behind the title</span><span>140 s / turn</span>
+          <span>Spotlight breathes, 100 to 78% opacity</span><span>7 s</span>
+          <span>Light glint crosses the 28</span><span>every 6 s</span>
+          <span>Sheen crosses the gold tile</span><span>every 5 s</span>
+          <span>Card fan sways ±1.2°</span><span>7 s</span>
+          <span>Foreground cards drift ±6 px, blurred 3 px</span><span>9 s</span>
+          <span>Card wave: each fan card lifts 10 px in turn</span><span>8 s</span>
+          <span>Two searchlights sway across the room</span><span>10 and 12 s</span>
+          <span>Footlights: a pulse of light runs along the rail</span><span>3.6 s</span>
+          <span>Sparkles twinkle round the 28, one at a time</span><span>4 to 5.6 s</span>
+          <span>Halo breathes behind the gold tile</span><span>3.2 s</span>
+          <span>Shimmer crosses the tagline</span><span>every 7 s</span>
+          <span>Six dust motes drift up through the light</span><span>6 to 9 s</span>
+        </div>
+      </div>
+      <div class="sec">
+        <p class="h">INTO THE GAME</p>
+        <p class="sm">Tap a tile: it drops onto its ledge (80 ms, light haptic) and a soft gold flash washes over the room (700 ms). The four cards fold back into the deck (400 ms), the curtains close (600 ms) and "Shuffling the deck…" appears on the velvet while the table loads. The curtains then open on the table.</p>
+        <p class="sm">The curtain doubles as the loading screen, so a slow load never shows a blank frame.</p>
+      </div>
+      <div class="sec">
+        <p class="h">WHY IT WORKS</p>
+        <p class="sm"><b>The entrance has a reason.</b> A curtain opening is something everyone understands, and the same curtain covers loading.</p>
+        <p class="sm"><b>Both modes are visible at once.</b> Side by side, neither is below the other, and both sit in the thumb zone. The gold tile still wins on colour.</p>
+        <p class="sm"><b>It keeps what already works.</b> The scoring fan and tagline stay, so returning players recognise the screen; the point tags now teach 3 · 2 · 1 · 1.</p>
+        <p class="sm"><b>What sets it apart:</b> the only concept with a stage reveal and a strictly centred composition.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec">
+        <p class="h">BUTTON STATES</p>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px">
+          <div><p class="lab">DEFAULT<em>sheen every 5 s</em></p>
+            <div class="pbtn"><span class="pface chf"><span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="pico oct"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4M9 13v1M15 13v1M9 17h6"></path><circle cx="12" cy="3" r="1"></circle></svg></span><span class="tagx">OFFLINE</span></span><span><span class="pl">Play with<br>Computer</span><span class="ps">You and three AI players</span></span><span class="pgo">PLAY<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></div></div>
+          <div><p class="lab">HOVER / FOCUS<em>lift 2 px, +7%, cream ring</em></p>
+            <div class="pbtn st-hover"><span class="pface chf"><span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="pico oct"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4M9 13v1M15 13v1M9 17h6"></path><circle cx="12" cy="3" r="1"></circle></svg></span><span class="tagx">OFFLINE</span></span><span><span class="pl">Play with<br>Computer</span><span class="ps">You and three AI players</span></span><span class="pgo">PLAY<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></div></div>
+          <div><p class="lab">PRESSED<em>drops 5 px onto its ledge</em></p>
+            <div class="pbtn st-press"><span class="pface chf"><span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="pico oct"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4M9 13v1M15 13v1M9 17h6"></path><circle cx="12" cy="3" r="1"></circle></svg></span><span class="tagx">OFFLINE</span></span><span><span class="pl">Play with<br>Computer</span><span class="ps">You and three AI players</span></span><span class="pgo">PLAY<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></div></div>
+          <div><p class="lab">SECONDARY<em>brass edge, lacquer face</em></p>
+            <div class="sbtn chf"><span class="sface chf"><span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="sico oct"><span class="oct"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg></span></span><span class="soon">LIVE</span></span><span><span class="sl">Play<br>Online</span><span class="ss">Join a table anywhere</span></span><span class="sgo">FIND TABLE<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></span></div></div>
+          <div><p class="lab">DISABLED<em>coming soon, offers a reminder</em></p>
+            <div class="sbtn chf dis"><span class="sface chf"><span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="sico oct"><span class="oct"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span></span><span class="soon">SOON</span></span><span><span class="sl">Play<br>Online</span><span class="ss">Opening soon</span></span><span class="sgo">NOTIFY ME</span></span></div></div>
+          <div><p class="lab">ICON BUTTONS<em>default · pressed 0.92 · focus</em></p>
+            <div style="display:flex;gap:14px;align-items:center;height:150px">
+              <div class="icob oct"><span class="oct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg></span></div>
+              <div class="icob oct" style="transform:scale(.92)"><span class="oct" style="background:#45111C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg></span></div>
+              <div style="outline:2px solid #F3E3C0;outline-offset:3px"><div class="icob oct"><span class="oct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg></span></div></div>
+            </div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <p class="h">UNITY BUILD NOTES</p>
+        <p class="sm">Tiles: Themes.Plaque with the Velvet Room chamfer; the 6 px ledge is a second, darker plaque offset below. Two equal columns (a horizontal layout group, 14 px spacing, 20 px side margins). Sheen is a masked child image moved by a tween.</p>
+        <p class="sm">Curtains: two Images with a tiled fold texture, anchored left and right; tween anchoredPosition.x. Sunburst: one masked sprite rotated in Update. Spotlight: additive sprite.</p>
+        <p class="sm">Foreground cards: two pre-blurred sprites (blur baked into the texture, no runtime blur), the card back from Art/Themes and an ace of hearts face, rotated and cropped by the screen edge. Drift is a looping tween; they slide in from the sides after the curtains open and fall away when a mode is chosen.</p>
+        <p class="sm">Footlights: nine small additive sprites on the rail, driven by one shared tween with a per-light offset. Searchlights: two blurred additive sprites rotated by a tween. Sparkles: a UI particle emitter, at most 5 alive. Card wave: a tween on each fan card's local Y, offset by 0.5 s. Point tags pop with a scale overshoot. Everything is transform and alpha only; reduced motion freezes the loops and keeps the layout.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = 2.4;
+    const r = (label, a, b) => ({ label, l: (a / T * 100).toFixed(1), w: ((b - a) / T * 100).toFixed(1) });
+    return { rows: [
+      r('Curtains part', 0.15, 1.3),
+      r('Spotlight, sunburst', 0.45, 1.7),
+      r('28 sharpens in', 0.75, 1.85),
+      r('Cards fan out', 1.0, 1.94),
+      r('Foreground cards', 1.15, 2.3),
+      r('Footlights', 1.3, 2.2),
+      r('Gold tile', 1.55, 2.15),
+      r('Lacquer tile', 1.68, 2.28),
+      r('Top bar, links', 1.7, 2.3),
+      r('Point tags', 2.0, 2.4)
+    ] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "live": {
+      ".indexOn": ".value",
+      ".read": "auth != null && query.orderByValue == true && query.endAt <= now - 600000 && query.limitToFirst <= 10",
+      "$room": {
+        ".write": "auth != null && (!root.child('rooms').child($room).child('host').exists() || root.child('rooms').child($room).child('host').val() === auth.uid || !data.exists() || data.val() < now - 600000)",
+        ".validate": "newData.isNumber()"
+      }
+    },
+    "rooms": {
+      "$room": {
+        ".write": "auth != null && (data.child('host').val() === auth.uid || (!newData.exists() && (!root.child('live').child($room).exists() || root.child('live').child($room).val() < now - 600000)))",
+        "host": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!data.exists() || data.val() === auth.uid || !root.child('live').child($room).exists() || root.child('live').child($room).val() < now - 600000)",
+          ".validate": "newData.isString()"
+        },
+        "i": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!root.child('rooms').child($room).child('host').exists() || root.child('rooms').child($room).child('host').val() === auth.uid || !root.child('live').child($room).exists() || root.child('live').child($room).val() < now - 600000)",
+          ".validate": "newData.isString() && newData.val().length < 12"
+        },
+        "toHost": {
+          ".read": "auth != null && root.child('rooms').child($room).child('host').val() === auth.uid",
+          ".write": "auth != null && root.child('rooms').child($room).child('host').val() === auth.uid",
+          "$msg": {
+            ".write": "auth != null && !data.exists() && root.child('rooms').child($room).child('host').exists()",
+            ".validate": "newData.hasChildren(['f', 's', 'i', 'm']) && newData.child('f').val() === auth.uid && newData.child('s').isString() && newData.child('s').val().length < 24 && newData.child('i').val() === root.child('rooms').child($room).child('i').val() && newData.child('m').isString() && newData.child('m').val().length < 4000",
+            "f": { ".validate": true },
+            "s": { ".validate": true },
+            "i": { ".validate": true },
+            "m": { ".validate": true },
+            "$other": { ".validate": false }
+          }
+        },
+        "toClient": {
+          ".write": "auth != null && root.child('rooms').child($room).child('host').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && $uid === auth.uid",
+            ".write": "auth != null && $uid === auth.uid && root.child('rooms').child($room).child('host').exists()",
+            "$msg": {
+              ".validate": "newData.hasChildren(['m']) && newData.child('m').isString() && newData.child('m').val().length < 4000",
+              "m": { ".validate": true },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

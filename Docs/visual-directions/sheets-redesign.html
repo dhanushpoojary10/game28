@@ -1,0 +1,390 @@
+<title>Game 28 Sheets</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Limelight&family=Manrope:wght@600;700;800&family=Playfair+Display:ital,wght@1,900&family=Archivo:wght@700;800&family=Marcellus&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: page chrome on top, three live phones (menu, your bid, trump) side by side, notes underneath.
+   The phones are themed by --t-* tokens set from the four game themes; the page itself uses its own tokens. */
+:root {
+  --bg: #F3F1EE; --card: #FFFFFF; --ink: #1D1A1B; --mute: #6B6264; --rule: #DDD7D3; --pick: #7A1F2E; --pickfg: #FFFFFF;
+  --ui: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #151112; --card: #201A1C; --ink: #F1E9E6; --mute: #A89C9E; --rule: #382F31; --pick: #E2B65A; --pickfg: #2A0A10; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #151112; --card: #201A1C; --ink: #F1E9E6; --mute: #A89C9E; --rule: #382F31; --pick: #E2B65A; --pickfg: #2A0A10; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui); padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); line-height: 1.5; font-size: 15px }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px }
+h1 { font-size: 26px; margin: 0; letter-spacing: -.01em; text-wrap: balance }
+.lede { color: var(--mute); margin: 6px 0 0; max-width: 62ch }
+.bar { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between }
+.seg { display: flex; flex-wrap: wrap; gap: 6px }
+.seg button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--pick); color: var(--pickfg); border-color: var(--pick) }
+.seg button:focus-visible, .reset:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px }
+.phones { display: flex; flex-wrap: wrap; gap: 32px 28px; justify-content: center }
+figure { margin: 0; width: min(340px, 100%); display: grid; gap: 10px }
+figcaption { font-size: 13px; color: var(--mute); display: flex; justify-content: space-between; gap: 10px }
+figcaption b { color: var(--ink); font-weight: 600 }
+.reset { font: inherit; font-size: 13px; background: none; border: 0; color: var(--pick); cursor: pointer; padding: 0; text-decoration: underline }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px }
+.notes div { background: var(--card); border: 1px solid var(--rule); padding: 16px 18px; border-radius: 10px }
+.notes h2 { font-size: 15px; margin: 0 0 6px }
+.notes p { margin: 0; color: var(--mute); font-size: 14px }
+
+body.par { padding: 0; background: #000 }
+body.par .wrap { max-width: none; gap: 0 }
+body.par .wrap > :not(.phones) { display: none }
+body.par .phones { display: block }
+body.par figure:not(.on) { display: none }
+body.par figure { width: 1080px }
+body.par figcaption { display: none }
+body.par .phone { width: 1080px; height: 2340px; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none }
+body.par #dump { position: absolute; left: 0; top: 2340px; color: #fff; font-size: 9px }
+/* ------------------------------------------------------------ the phone */
+.stage { --k: 0 }
+.phone { width: 100%; aspect-ratio: 1080/2340; border-radius: 34px; border: 7px solid #0b0809; background: #0b0809; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.28) }
+.screen { position: relative; width: 100%; height: 100%; container-type: inline-size; overflow: hidden; font-family: var(--t-ui); color: var(--t-fg);
+  background: radial-gradient(120% 70% at 50% 45%, color-mix(in srgb, var(--t-room) 85%, #fff 8%), var(--t-room)) }
+.hud { position: absolute; inset: 0 0 auto 0; height: 11cqw; background: var(--t-hud); border-bottom: .3cqw solid var(--t-line); opacity: .9 }
+.hud i { position: absolute; top: 3cqw; height: 5cqw; background: color-mix(in srgb, var(--t-fg) 16%, transparent); border-radius: 1cqw }
+.felt { position: absolute; left: 6cqw; right: 6cqw; top: 22cqw; bottom: 38cqw; border-radius: 50%; border: 1.6cqw solid var(--t-rail); background: radial-gradient(closest-side, color-mix(in srgb, var(--t-felt) 100%, #fff 10%), var(--t-felt)) }
+.hand { position: absolute; left: 6cqw; right: 6cqw; bottom: 3cqw; height: 30cqw; display: flex; justify-content: center }
+.hand i { width: 17cqw; height: 25cqw; margin: 0 -1.6cqw; background: #F3ECDC; border-radius: 1.4cqw; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.4); transform-origin: 50% 120% }
+.scrim { position: absolute; inset: 0; background: rgb(var(--t-scrim) / .7) }
+
+/* ------------------------------------------------------------ plaques: chamfered in Velvet Room, rounded elsewhere */
+.box { position: relative; isolation: isolate; background: var(--bd, var(--t-line)); border-radius: var(--rad, 0) }
+.box::before { content: ""; position: absolute; inset: var(--bw, .3cqw); background: var(--fill, transparent); border-radius: calc(var(--rad, 0) - var(--bw, .3cqw)); z-index: -1 }
+.stage.chamfer .box { border-radius: 0; clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)) }
+.stage.chamfer .box::before { border-radius: 0; clip-path: polygon(calc(var(--cut) - .2cqw) 0, calc(100% - var(--cut) + .2cqw) 0, 100% calc(var(--cut) - .2cqw), 100% calc(100% - var(--cut) + .2cqw), calc(100% - var(--cut) + .2cqw) 100%, calc(var(--cut) - .2cqw) 100%, 0 calc(100% - var(--cut) + .2cqw), 0 calc(var(--cut) - .2cqw)) }
+.panel { --fill: var(--t-sheet); --cut: 3.6cqw; --rad: var(--t-rp); --bw: .45cqw; position: absolute; left: 5cqw; right: 5cqw; top: 50%; transform: translateY(-50%); padding: 5.5cqw 5.5cqw 5cqw; display: grid; gap: 3.6cqw }
+.panel::after { content: ""; position: absolute; inset: 1.5cqw; border: .25cqw solid color-mix(in srgb, var(--t-line) 55%, transparent); pointer-events: none; border-radius: calc(var(--t-rp) - 1cqw) }
+.stage.chamfer .panel::after { border-radius: 0; inset: 1.6cqw; clip-path: polygon(2.4cqw 0, calc(100% - 2.4cqw) 0, 100% 2.4cqw, 100% calc(100% - 2.4cqw), calc(100% - 2.4cqw) 100%, 2.4cqw 100%, 0 calc(100% - 2.4cqw), 0 2.4cqw) }
+
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 3cqw }
+.eyebrow { font-size: 2.7cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--t-dim); font-weight: 600 }
+.title { font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 8.4cqw; line-height: 1.1; color: var(--t-fg); margin: .6cqw 0 0 }
+.x { --fill: color-mix(in srgb, var(--t-fg) 10%, var(--t-sheet)); --cut: 1.4cqw; --rad: var(--t-rb); width: 9.5cqw; height: 9.5cqw; border: 0; padding: 0; cursor: pointer; color: var(--t-fg); display: grid; place-items: center; font: inherit }
+.x svg { width: 4.4cqw; height: 4.4cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+.lab { font-size: 2.6cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--t-dim); font-weight: 700; margin: 0 0 1.6cqw 1cqw }
+
+/* match strip */
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; padding: 2.6cqw 3.4cqw; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 1.8cqw; --rad: var(--t-rc) }
+.team { display: grid; gap: 1.2cqw }
+.team .n { display: flex; align-items: baseline; justify-content: space-between; font-size: 2.6cqw; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--t-dim) }
+.team .n b { font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 6.4cqw; letter-spacing: 0; line-height: 1 }
+.trk { height: 1.3cqw; border-radius: 9cqw; background: color-mix(in srgb, var(--t-fg) 14%, transparent); overflow: hidden }
+.trk i { display: block; height: 100%; border-radius: inherit }
+.of { grid-column: 1/-1; font-size: 2.5cqw; color: var(--t-dim); margin: -.4cqw 0 0; text-align: center; letter-spacing: .08em }
+
+/* grouped rows with switches */
+.group { --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 50%, transparent); --cut: 2.4cqw; --rad: var(--t-rc); display: grid }
+.row { display: flex; align-items: center; gap: 3.2cqw; padding: 2.6cqw 3.4cqw; min-height: 14cqw; width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer }
+.row + .row { border-top: .25cqw solid color-mix(in srgb, var(--t-line) 35%, transparent) }
+.ico { width: 8.4cqw; height: 8.4cqw; flex: none; display: grid; place-items: center; border-radius: var(--t-ri); background: color-mix(in srgb, var(--t-acc) 16%, transparent); color: var(--t-acc); transition: opacity .2s, background .2s }
+.ico svg { width: 4.6cqw; height: 4.6cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.txt { flex: 1; min-width: 0 }
+.txt b { display: block; font-size: 4cqw; font-weight: 700; color: var(--t-fg); line-height: 1.2 }
+.txt span { display: block; font-size: 2.9cqw; color: var(--t-dim); line-height: 1.25; margin-top: .4cqw }
+.row[data-off="1"] .ico { opacity: .45; background: color-mix(in srgb, var(--t-fg) 10%, transparent); color: var(--t-dim) }
+.chev { width: 3.4cqw; height: 3.4cqw; stroke: var(--t-dim); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.sw { flex: none; position: relative; width: 12.6cqw; height: 7cqw; border-radius: var(--t-rs); border: 0; cursor: pointer; padding: 0; background: color-mix(in srgb, var(--t-fg) 20%, transparent); box-shadow: inset 0 0 0 .3cqw color-mix(in srgb, var(--t-line) 60%, transparent); transition: background .22s, box-shadow .22s }
+.sw i { position: absolute; top: .9cqw; left: .9cqw; width: 5.2cqw; height: 5.2cqw; border-radius: var(--t-rk); background: var(--t-fg); box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.45); transition: transform .26s cubic-bezier(.3,1.4,.5,1), background .22s }
+.sw[aria-checked="true"] { background: var(--t-acc); box-shadow: inset 0 0 0 .3cqw color-mix(in srgb, var(--t-accfg) 25%, transparent) }
+.sw[aria-checked="true"] i { transform: translateX(5.6cqw); background: var(--t-accfg) }
+.sw:focus-visible, .btn:focus-visible, .row:focus-visible, .x:focus-visible, .cell:focus-visible, .tile:focus-visible, .rd:focus-visible { outline: .5cqw solid var(--t-acc); outline-offset: .4cqw }
+
+/* buttons */
+.foot { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3cqw }
+.btn { --cut: 2cqw; --rad: var(--t-rb); --fill: color-mix(in srgb, var(--t-fg) 9%, var(--t-sheet)); min-height: 13.4cqw; border: 0; padding: 0 3cqw; font: inherit; font-weight: 700; font-size: 4.1cqw; color: var(--t-fg); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 2cqw; transition: transform .12s }
+.btn:active:not(:disabled) { transform: scale(.96) }
+.btn.gold { --fill: var(--t-acc); --bd: var(--t-acc); color: var(--t-accfg) }
+.btn.warn { --fill: var(--t-sheet); --bd: color-mix(in srgb, var(--t-coral) 65%, transparent); color: var(--t-coral) }
+.btn:disabled { opacity: .38; cursor: default }
+.btn svg { width: 4.6cqw; height: 4.6cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.ask { grid-column: 1/-1; font-size: 3.2cqw; color: var(--t-fg); text-align: center; margin: 0 }
+.ask small { display: block; color: var(--t-dim); font-size: 2.8cqw; margin-top: .6cqw }
+
+/* bid */
+.seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8cqw }
+.seat { display: grid; justify-items: center; gap: 1cqw; padding: 2.2cqw 1cqw 2cqw; --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 45%, transparent); --cut: 1.6cqw; --rad: var(--t-rc); min-width: 0 }
+.seat[data-now="1"] { --fill: color-mix(in srgb, var(--t-acc) 20%, var(--t-sheet)); --bd: var(--t-acc) }
+.av { width: 10cqw; height: 10cqw; border-radius: 50%; display: grid; place-items: center; font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 4.6cqw; color: var(--t-sheet); background: var(--tc); box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc) }
+.seat[data-now="1"] .av { animation: ring 1.6s ease-in-out infinite }
+@keyframes ring { 0%,100% { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc), 0 0 0 1cqw color-mix(in srgb, var(--tc) 0%, transparent) } 60% { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc), 0 0 0 2.4cqw color-mix(in srgb, var(--tc) 0%, transparent) } 30% { box-shadow: 0 0 0 .5cqw var(--t-sheet), 0 0 0 1cqw var(--tc), 0 0 0 1.8cqw color-mix(in srgb, var(--tc) 45%, transparent) } }
+.seat .nm { font-size: 2.9cqw; font-weight: 700; color: var(--t-fg); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.st { font-size: 2.8cqw; font-weight: 700; min-width: 9cqw; text-align: center; padding: .6cqw 1.4cqw; border-radius: var(--t-rb); background: color-mix(in srgb, var(--t-fg) 10%, transparent); color: var(--t-dim); max-width: 100% }
+.st[data-top="1"] { background: var(--t-acc); color: var(--t-accfg) }
+.st[data-n="1"] { color: var(--t-fg) }
+.dial { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2cqw }
+.round { --rad: 99cqw; --cut: 0cqw; width: 13cqw; height: 13cqw; min-height: 0; padding: 0; font-size: 7cqw; font-weight: 600 }
+.stage.chamfer .round { clip-path: none; border-radius: 50% }
+.stage.chamfer .round::before { clip-path: none; border-radius: 50% }
+.big { text-align: center; line-height: 1 }
+.big b { font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 23cqw; color: var(--t-acc); display: block; line-height: 1 }
+.big span { font-size: 2.9cqw; letter-spacing: .2em; text-transform: uppercase; color: var(--t-dim); font-weight: 700 }
+.scale { display: grid; gap: 1cqw }
+.cells { display: grid; grid-template-columns: repeat(15, 1fr); gap: .5cqw }
+.cell { height: 8cqw; border: 0; padding: 0; font: inherit; font-weight: 700; font-size: 2.8cqw; color: var(--t-fg); background: color-mix(in srgb, var(--t-fg) 9%, transparent); border-radius: var(--t-rcell); cursor: pointer; transition: background .15s, transform .15s }
+.cell[aria-pressed="true"] { background: var(--t-acc); color: var(--t-accfg); transform: translateY(-.8cqw) }
+.cell:disabled { opacity: .3; cursor: default }
+.span { display: grid; grid-template-columns: repeat(15, 1fr) }
+.span u { grid-column: 7/16; text-decoration: none; border-top: .35cqw solid var(--t-acc); text-align: center; font-size: 2.5cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--t-acc); font-weight: 700; padding-top: .8cqw }
+.span s { grid-column: 1/7; text-decoration: none; border-top: .35cqw solid color-mix(in srgb, var(--t-fg) 25%, transparent); text-align: center; font-size: 2.5cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--t-dim); font-weight: 700; padding-top: .8cqw }
+.hint { font-size: 3.2cqw; color: var(--t-dim); text-align: center; margin: 0; line-height: 1.35 }
+.hint b { color: var(--t-fg) }
+.stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw }
+.stake { padding: 2.4cqw 2cqw; text-align: center; --cut: 1.6cqw; --rad: var(--t-rc) }
+.stake.mk { --fill: color-mix(in srgb, var(--t-mint) 14%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-mint) 45%, transparent); color: var(--t-mint) }
+.stake.ms { --fill: color-mix(in srgb, var(--t-coral) 14%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-coral) 45%, transparent); color: var(--t-coral) }
+.stake small { display: block; font-size: 2.5cqw; letter-spacing: .2em; text-transform: uppercase; font-weight: 700 }
+.stake b { display: block; font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 7.4cqw; line-height: 1.15 }
+.stake span { display: block; font-size: 2.8cqw; color: var(--t-dim) }
+
+/* trump */
+.you { display: flex; align-items: center; gap: 2.4cqw; font-size: 3.2cqw; color: var(--t-dim); margin: 0 }
+.you b { color: var(--t-acc); font-family: var(--t-disp); font-weight: var(--t-dispw); font-style: var(--t-dispi); font-size: 5cqw }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw }
+.tile { --cut: 2.4cqw; --rad: var(--t-rc); --fill: color-mix(in srgb, var(--t-fg) 6%, var(--t-sheet)); --bd: color-mix(in srgb, var(--t-line) 45%, transparent); border: 0; padding: 0; font: inherit; color: var(--t-fg); cursor: pointer; text-align: left; transition: transform .15s }
+.tile > span:first-child { display: flex; align-items: center; gap: 2.2cqw; padding: 3cqw 3cqw; min-height: 19cqw }
+.tile .g { font-size: 10cqw; line-height: 1; width: 9cqw; text-align: center; flex: none; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif }
+.tile b { display: block; font-size: 3.7cqw; font-weight: 700; line-height: 1.2 }
+.tile em { display: block; font-style: normal; font-size: 2.8cqw; color: var(--t-dim) }
+.tile[aria-pressed="true"] { --fill: color-mix(in srgb, var(--t-acc) 22%, var(--t-sheet)); --bd: var(--t-acc); --bw: .55cqw }
+.tile:disabled { opacity: .35; cursor: default }
+.tile .ck { position: absolute; right: 3cqw; top: 50%; margin-top: -2.5cqw; width: 5cqw; height: 5cqw; border-radius: 50%; background: var(--t-acc); color: var(--t-accfg); display: none; place-items: center; flex: none }
+.tile[aria-pressed="true"] .ck { display: grid }
+.tile .ck svg { width: 3cqw; height: 3cqw; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+.rd { font: inherit; background: none; border: 0; color: var(--t-acc); font-size: 3cqw; text-decoration: underline; cursor: pointer; padding: 0 }
+@media (prefers-reduced-motion: reduce) { .sw i, .cell, .btn, .tile { transition: none } .seat[data-now="1"] .av { animation: none } }
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <div>
+      <h1>Menu and bidding sheets</h1>
+      <p class="lede">A redesign of the in-game menu and the bid sheet, with real on/off switches. Everything on the phones works: tap the switches, step the bid, pick a trump. Nothing here is built in Unity yet.</p>
+    </div>
+    <div class="seg" id="themes" role="group" aria-label="Table theme"></div>
+  </div>
+
+  <div class="phones">
+    <figure><div class="phone stage" data-s="menu"><div class="screen" id="s-menu"></div></div>
+      <figcaption><span><b>1. Menu</b> from the top bar</span><button class="reset" data-reset="menu">Reset</button></figcaption></figure>
+    <figure><div class="phone stage" data-s="bid"><div class="screen" id="s-bid"></div></div>
+      <figcaption><span><b>2. Your bid</b> you are last to bid</span><button class="reset" data-reset="bid">Reset</button></figcaption></figure>
+    <figure><div class="phone stage" data-s="trump"><div class="screen" id="s-trump"></div></div>
+      <figcaption><span><b>3. Pick trump</b> after you win</span><button class="reset" data-reset="trump">Reset</button></figcaption></figure>
+  </div>
+
+  <div class="notes">
+    <div><h2>Menu</h2><p>Switches replace the "Sound on / Sound off" buttons, so the state is readable without reading the label. Settings are grouped, with the match score on top so a pause shows where the game stands. Leave game now asks first.</p></div>
+    <div><h2>Bid</h2><p>The four bids sit in one row instead of four tall rows, which is what overflowed on shorter phones. The bid is picked on a 14 to 28 scale with the 20-and-up stakes marked, and the +/- buttons stay.</p></div>
+    <div><h2>Trump</h2><p>Four suit tiles with the count in your hand, a clear selected state, and the button stays disabled until you pick.</p></div>
+    <div><h2>Themes</h2><p>Everything is drawn from the same theme tokens as the game, so switch above to see it in Heirloom, Tournament and Observatory.</p></div>
+  </div>
+</div>
+
+<script>
+const THEMES = {
+  deco: { name: 'Velvet Room', k: 1, rp: '0', rb: '0', rc: '0', ri: '0', rs: '0', rk: '0', rcell: '0', ui: "'Josefin Sans'", disp: "'Limelight'", dw: 400, di: 'normal',
+    hud: '#22080D', line: '#B8893A', fg: '#F3E3C0', dim: '#C7A774', acc: '#E2B65A', accfg: '#2A0A10', sheet: '#1A060B', ta: '#E2B65A', tb: '#66B9A3', room: '#2A0A10', felt: '#8A1E2E', rail: '#D8B15F', scrim: '18 3 5', suit: ['#F3E3C0', '#E07A84', '#F3E3C0', '#E07A84'] },
+  heir: { name: 'Heirloom', k: 0, rp: '2.6cqw', rb: '99cqw', rc: '2cqw', ri: '50%', rs: '99cqw', rk: '50%', rcell: '1.2cqw', ui: "'Manrope'", disp: "'Playfair Display'", dw: 900, di: 'italic',
+    hud: '#1E150D', line: '#B8944F', fg: '#F1E6CC', dim: '#BFA779', acc: '#D6B46A', accfg: '#1E150D', sheet: '#1E150D', ta: '#EDE2C6', tb: '#C0483A', room: '#3B2414', felt: '#27412F', rail: '#5A381F', scrim: '18 10 5', suit: ['#F1E6CC', '#E4695F', '#F1E6CC', '#E4695F'] },
+  tour: { name: 'Tournament', k: 0, rp: '1.7cqw', rb: '1.5cqw', rc: '1.2cqw', ri: '1cqw', rs: '1.2cqw', rk: '.8cqw', rcell: '.8cqw', ui: "'Archivo'", disp: "'Archivo'", dw: 800, di: 'normal',
+    hud: '#0F1512', line: '#46574D', fg: '#F4F6F2', dim: '#93A39A', acc: '#F0BF48', accfg: '#111111', sheet: '#0F1512', ta: '#F0BF48', tb: '#7FB2FF', room: '#0A0D0B', felt: '#26915F', rail: '#303532', scrim: '4 10 7', suit: ['#F4F6F2', '#FF5468', '#4CC38A', '#6FA8FF'] },
+  obs: { name: 'Observatory', k: 0, rp: '2.4cqw', rb: '99cqw', rc: '2cqw', ri: '50%', rs: '99cqw', rk: '50%', rcell: '1.2cqw', ui: "'Manrope'", disp: "'Marcellus'", dw: 400, di: 'normal',
+    hud: '#091026', line: '#8E7C52', fg: '#EEE4C8', dim: '#A9A07F', acc: '#E6C677', accfg: '#0B1430', sheet: '#091026', ta: '#E6C677', tb: '#9DB7FF', room: '#050913', felt: '#1E3266', rail: '#D2B068', scrim: '5 8 20', suit: ['#EEE4C8', '#E07A84', '#EEE4C8', '#E07A84'] }
+};
+const SUITS = [['Spades', '♠︎'], ['Hearts', '♥︎'], ['Clubs', '♣︎'], ['Diamonds', '♦︎']];
+const HAND = [2, 1, 1, 0];
+const ORDER = ['Asha', 'Dev', 'Meera', 'You'];
+const TEAM = { You: 'a', Dev: 'a', Asha: 'b', Meera: 'b' };
+const ICON = {
+  sound: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/>',
+  music: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',
+  haptics: '<rect x="8" y="3" width="8" height="18" rx="1.6"/><path d="M4 8v8M20 8v8"/>',
+  book: '<path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/>',
+  door: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+  play: '<path d="M7 5l12 7-12 7z"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const svg = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+const chev = '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const fresh = () => ({
+  menu: { sound: true, music: true, haptics: true, leave: false, opened: '' },
+  bid: { bids: { Asha: 16, Dev: 'Pass', Meera: 17, You: null }, value: 18, done: '' },
+  trump: { pick: null, done: false }
+});
+let S = fresh(), themeKey = 'deco';
+
+const topBid = () => Math.max(0, ...Object.values(S.bid.bids).filter(v => typeof v === 'number'));
+const minBid = () => Math.max(14, topBid() + 1);
+const made = v => (v < 20 ? 1 : 2), missed = v => (v < 20 ? 2 : 3);
+
+function menuHtml() {
+  const m = S.menu;
+  const row = (k, ico, t, sub) => `<div class="row" data-off="${m[k] ? 0 : 1}" data-row="${k}"><span class="ico">${svg(ico)}</span><span class="txt"><b>${t}</b><span>${sub}</span></span>
+      <button class="sw" role="switch" aria-checked="${m[k]}" aria-label="${t}" data-sw="${k}"><i></i></button></div>`;
+  return `<div class="hud"><i style="left:4cqw;width:8cqw"></i><i style="left:16cqw;width:22cqw"></i><i style="right:4cqw;width:22cqw"></i></div><div class="felt"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Menu">
+    <div class="head"><div><div class="eyebrow">Round 4 · Paused</div><h3 class="title">Menu</h3></div>
+      <button class="x box" data-a="resume" aria-label="Close menu">${svg('close')}</button></div>
+    <div class="match box">
+      <div class="team"><div class="n">You<b style="color:var(--t-ta)">6</b></div><div class="trk"><i style="width:${6 / 15 * 100}%;background:var(--t-ta)"></i></div></div>
+      <div class="team"><div class="n">Them<b style="color:var(--t-tb)">11</b></div><div class="trk"><i style="width:${11 / 15 * 100}%;background:var(--t-tb)"></i></div></div>
+      <div class="of">First team to 15 wins</div>
+    </div>
+    <div><div class="lab">Sound and feel</div>
+      <div class="group box">
+        ${row('sound', 'sound', 'Sound effects', 'Cards, bids and buttons')}
+        ${row('music', 'music', 'Music', 'Plays on the menu and the table')}
+        ${row('haptics', 'haptics', 'Haptics', 'A tap when you play a card')}
+      </div></div>
+    <div class="group box"><button class="row" data-a="how"><span class="ico">${svg('book')}</span><span class="txt"><b>How to play</b><span>The rules of 28 in one page</span></span>${chev}</button></div>
+    ${m.leave
+      ? `<div class="foot"><p class="ask">Leave this round?<small>The cards dealt so far are lost.</small></p>
+          <button class="btn box" data-a="stay">Stay</button><button class="btn box warn" data-a="leave">${svg('door')}Leave</button></div>`
+      : `<div class="foot"><button class="btn box warn" data-a="askleave">${svg('door')}Leave</button><button class="btn box gold" data-a="resume">${svg('play')}Resume</button></div>`}
+    ${m.opened ? `<p class="hint">${m.opened}</p>` : ''}
+  </section>`;
+}
+
+function seatHtml(name) {
+  const v = S.bid.bids[name], t = topBid();
+  const me = name === 'You';
+  let st = '—', n = 0, topFlag = 0;
+  if (typeof v === 'number') { st = v; n = 1; topFlag = v === t ? 1 : 0; }
+  else if (v === 'Pass') { st = 'Pass'; n = 1; }
+  else if (me && !S.bid.done) st = 'Bidding…';
+  const now = me && !S.bid.done ? 1 : 0;
+  const tc = TEAM[name] === 'a' ? 'var(--t-ta)' : 'var(--t-tb)';
+  return `<div class="seat box" data-now="${now}" style="--tc:${tc}"><div class="av">${name[0]}</div><div class="nm">${me ? 'You' : name}</div><div class="st" data-top="${topFlag}" data-n="${n}">${st}</div></div>`;
+}
+
+function bidHtml() {
+  const b = S.bid, v = b.value, lock = !!b.done, mn = minBid();
+  let cells = '';
+  for (let i = 14; i <= 28; i++) cells += `<button class="cell" aria-pressed="${i === v}" data-v="${i}" ${i < mn || lock ? 'disabled' : ''} aria-label="Bid ${i}">${i}</button>`;
+  const hs = topBid() ? `Highest bid: <b>${ORDER.find(n => b.bids[n] === topBid())} ${topBid()}</b>. ` : '';
+  const hint = b.done || `${hs}Your team must take <b>${v}</b> of the 28 points.`;
+  return `<div class="hud"><i style="left:4cqw;width:8cqw"></i><i style="left:16cqw;width:22cqw"></i><i style="right:4cqw;width:22cqw"></i></div><div class="felt"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Bidding">
+    <div><div class="eyebrow">Round 4 · Four cards dealt</div><h3 class="title">Your bid</h3></div>
+    <div class="seats">${ORDER.map(seatHtml).join('')}</div>
+    <div class="dial">
+      <button class="btn box round" data-step="-1" ${lock || v <= mn ? 'disabled' : ''} aria-label="Lower bid">−</button>
+      <div class="big"><b>${v}</b><span>of 28 points</span></div>
+      <button class="btn box round" data-step="1" ${lock || v >= 28 ? 'disabled' : ''} aria-label="Raise bid">+</button>
+    </div>
+    <div class="scale"><div class="cells">${cells}</div><div class="span"><s>Standard</s><u>Higher stakes</u></div></div>
+    <p class="hint">${hint}</p>
+    <div class="stakes">
+      <div class="stake mk box"><small>Make it</small><b>+${made(v)}</b><span>for your team</span></div>
+      <div class="stake ms box"><small>Miss it</small><b>+${missed(v)}</b><span>to them</span></div>
+    </div>
+    <div class="foot" style="grid-template-columns:1fr 1.25fr">
+      <button class="btn box" data-a="pass" ${lock ? 'disabled' : ''}>Pass</button>
+      <button class="btn box gold" data-a="bid" ${lock ? 'disabled' : ''}>Bid ${v}</button>
+    </div>
+  </section>`;
+}
+
+function trumpHtml() {
+  const t = S.trump, sc = THEMES[themeKey].suit;
+  const tiles = SUITS.map((s, i) => `<button class="tile box" aria-pressed="${t.pick === i}" data-suit="${i}" ${HAND[i] === 0 || t.done ? 'disabled' : ''}>
+      <span><span class="g" style="color:${sc[i]}">${s[1]}</span><span><b>${s[0]}</b><em>${HAND[i]} in your hand</em></span><span class="ck">${tick}</span></span></button>`).join('');
+  return `<div class="hud"><i style="left:4cqw;width:8cqw"></i><i style="left:16cqw;width:22cqw"></i><i style="right:4cqw;width:22cqw"></i></div><div class="felt"></div><div class="scrim"></div>
+  <section class="panel box" aria-label="Choose trump">
+    <div><div class="eyebrow">Your bid · 18 points</div><h3 class="title">You won the bid</h3></div>
+    <p class="hint" style="text-align:left">Pick a trump suit. Only you see it. It stays face down until someone cannot follow suit and asks for it.</p>
+    <div class="tiles">${tiles}</div>
+    <p class="hint">${t.done ? `Trump set: <b>${SUITS[t.pick][0]}</b>. Dealing the other four cards…` : (t.pick === null ? 'Choose a suit you hold.' : `<b>${SUITS[t.pick][0]}</b> will be trump.`)}</p>
+    <button class="btn box gold" data-a="deal" ${t.pick === null || t.done ? 'disabled' : ''} style="width:100%">Deal the rest</button>
+  </section>`;
+}
+
+function paint(which) {
+  const el = document.getElementById('s-' + which);
+  const focus = document.activeElement && el.contains(document.activeElement) ? ['data-v', 'data-step', 'data-suit', 'data-a', 'data-sw'].map(a => [a, document.activeElement.getAttribute(a)]).find(x => x[1] !== null) : null;
+  el.innerHTML = { menu: menuHtml, bid: bidHtml, trump: trumpHtml }[which]();
+  if (focus) { const n = el.querySelector(`[${focus[0]}="${focus[1]}"]`); if (n && !n.disabled) n.focus({ preventScroll: true }); }
+}
+const paintAll = () => ['menu', 'bid', 'trump'].forEach(paint);
+
+function theme(key) {
+  themeKey = key; const t = THEMES[key];
+  document.querySelectorAll('.stage').forEach(s => {
+    const set = (n, v) => s.style.setProperty('--t-' + n, v);
+    Object.entries({ ui: t.ui + ', sans-serif', disp: t.disp + ', serif', dispw: t.dw, dispi: t.di, hud: t.hud, line: t.line, fg: t.fg, dim: t.dim, acc: t.acc, accfg: t.accfg, sheet: t.sheet,
+      ta: t.ta, tb: t.tb, room: t.room, felt: t.felt, rail: t.rail, scrim: t.scrim, rp: t.rp, rb: t.rb, rc: t.rc, ri: t.ri, rs: t.rs, rk: t.rk, rcell: t.rcell, mint: '#7ED6A8', coral: '#E8694C' }).forEach(([n, v]) => set(n, v));
+    s.classList.toggle('chamfer', !!t.k);
+  });
+  document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === key)));
+  paintAll();
+}
+
+document.getElementById('themes').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}" aria-pressed="false">${t.name}</button>`).join('');
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('button, .row'); if (!c) return;
+  const d = c.dataset, scr = c.closest('.stage');
+  if (d.t) return theme(d.t);
+  if (d.reset) { const f = fresh(); S[d.reset] = f[d.reset]; return paint(d.reset); }
+  if (d.sw) { // flip in place so the knob animates
+    S.menu[d.sw] = !S.menu[d.sw]; c.setAttribute('aria-checked', S.menu[d.sw]); c.closest('.row').dataset.off = S.menu[d.sw] ? 0 : 1; return;
+  }
+  if (d.row) { const sw = c.querySelector('.sw'); if (sw) sw.click(); return; }
+  if (scr && scr.dataset.s === 'menu') {
+    const m = S.menu;
+    if (d.a === 'askleave') m.leave = true;
+    else if (d.a === 'stay') m.leave = false;
+    else if (d.a === 'resume') m.opened = 'Resumed. The table closes the menu here.';
+    else if (d.a === 'how') m.opened = 'Opens How to play.';
+    else if (d.a === 'leave') { m.leave = false; m.opened = 'Left the round. Back to the start screen.'; }
+    return paint('menu');
+  }
+  if (scr && scr.dataset.s === 'bid') {
+    const b = S.bid;
+    if (d.v) b.value = +d.v;
+    else if (d.step) b.value = Math.min(28, Math.max(minBid(), b.value + +d.step));
+    else if (d.a === 'pass') { b.bids.You = 'Pass'; b.done = 'You passed. Meera holds the bid at 17.'; }
+    else if (d.a === 'bid') { b.bids.You = b.value; b.done = `You bid <b>${b.value}</b>. Then you choose the trump.`; }
+    return paint('bid');
+  }
+  if (scr && scr.dataset.s === 'trump') {
+    const t = S.trump;
+    if (d.suit !== undefined) t.pick = +d.suit;
+    else if (d.a === 'deal') t.done = true;
+    return paint('trump');
+  }
+});
+S.bid.value = minBid();
+theme('deco');
+
+// Parity mode for the Unity comparison: #parity=<menu|bid|trump>-<deco|heir|tour|obs>[-b] shows one sheet at 1080 x 2340 and lists element rects.
+(function () {
+  const m = /^#parity=(menu|bid|trump)-(deco|heir|tour|obs)(?:-(b))?$/.exec(location.hash);
+  if (!m) return;
+  document.body.classList.add('par');
+  document.querySelectorAll('figure').forEach(f => f.classList.toggle('on', f.querySelector('.stage').dataset.s === m[1]));
+  if (m[3]) {
+    if (m[1] === 'menu') { S.menu.sound = false; S.menu.haptics = false; S.menu.leave = true; }
+    if (m[1] === 'bid') S.bid.value = 24;
+    if (m[1] === 'trump') S.trump.pick = 1;
+  }
+  theme(m[2]);
+  const dump = () => {
+    const scr = document.getElementById('s-' + m[1]), r0 = scr.getBoundingClientRect(), out = [];
+    scr.querySelectorAll('.panel, .panel *').forEach(n => {
+      const r = n.getBoundingClientRect();
+      const own = [...n.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent.trim()).join(' ');
+      out.push([n.tagName.toLowerCase() + (n.className && n.className.baseVal === undefined ? '.' + String(n.className).replace(/ /g, '.') : ''), (r.left - r0.left).toFixed(1), (r.top - r0.top).toFixed(1), r.width.toFixed(1), r.height.toFixed(1), own].join('|'));
+    });
+    const pre = document.createElement('pre'); pre.id = 'dump'; pre.textContent = 'DUMP\n' + out.join('\n') + '\nENDDUMP'; document.body.appendChild(pre);
+    console.log('G28DUMP' + out.join('~') + 'G28END');
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(dump, 300));
+})();
+</script>

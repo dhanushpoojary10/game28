@@ -1,0 +1,20 @@
+{
+    "name": "Game28.Editor",
+    "rootNamespace": "Game28.EditorTools",
+    "references": [
+        "Game28.Game",
+        "Game28.Core",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

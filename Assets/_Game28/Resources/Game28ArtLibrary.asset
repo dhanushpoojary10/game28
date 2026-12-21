@@ -1,0 +1,401 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e23728e27dfcc644a109241c936e667, type: 3}
+  m_Name: Game28ArtLibrary
+  m_EditorClassIdentifier: Game28.Game::Game28.Game.ArtLibrary
+  entries:
+  - key: avatar_01
+    sprite: {fileID: 21300000, guid: 5b12886941d47854192f66985fcd772b, type: 3}
+  - key: avatar_02
+    sprite: {fileID: 21300000, guid: a60a21924ce7e8e499e8a9f8c50e97bc, type: 3}
+  - key: avatar_03
+    sprite: {fileID: 21300000, guid: bcee36ce833d2e04aa89c6e742bb561d, type: 3}
+  - key: avatar_04
+    sprite: {fileID: 21300000, guid: 8bf4a2330c7e3d34990d5e28042258ef, type: 3}
+  - key: avatar_05
+    sprite: {fileID: 21300000, guid: f851ee2c64394a449804f128abeddec1, type: 3}
+  - key: avatar_06
+    sprite: {fileID: 21300000, guid: ee12a266bf0d14c48ad3fb5d8cc28ee8, type: 3}
+  - key: avatar_07
+    sprite: {fileID: 21300000, guid: 59d4f6a2793609e4bb1dd36a11ca8227, type: 3}
+  - key: avatar_08
+    sprite: {fileID: 21300000, guid: 0e62adb37c389de42964ea7a1fa5bd27, type: 3}
+  - key: back_artdeco
+    sprite: {fileID: 21300000, guid: 3aa0381d57db0c143abea2d3a7456cab, type: 3}
+  - key: back_grid
+    sprite: {fileID: 21300000, guid: f0b09ef2c5c5ed94b84ce8850a92f391, type: 3}
+  - key: back_nightsky
+    sprite: {fileID: 21300000, guid: 061f74f69d68ce945a5df4164107ec22, type: 3}
+  - key: back_scrollwork
+    sprite: {fileID: 21300000, guid: 85d67d8da673f83458fde530eac1cce1, type: 3}
+  - key: icon-bell
+    sprite: {fileID: 3286163911610860551, guid: 4fcb6285a46d58d4fb6f7124b3940040, type: 3}
+  - key: icon-bolt
+    sprite: {fileID: 3286163911610860551, guid: b8131c556cd41a540ac47d64ae09c6d0, type: 3}
+  - key: icon-book
+    sprite: {fileID: 3286163911610860551, guid: aedc7c0f78b326343a50feb94ad2530a, type: 3}
+  - key: icon-chat
+    sprite: {fileID: 3286163911610860551, guid: a3e3b4b5c6d72c04f8364bb80b05d447, type: 3}
+  - key: icon-check
+    sprite: {fileID: 3286163911610860551, guid: f09029fd79725af4ba4def45ce37a60a, type: 3}
+  - key: icon-chev
+    sprite: {fileID: 3286163911610860551, guid: 3bf80a193440786428fa9c3ca6f89fee, type: 3}
+  - key: icon-chevron-left
+    sprite: {fileID: 3286163911610860551, guid: 560f541ecb27b1d49b6dd305a289f27f, type: 3}
+  - key: icon-chevron-right
+    sprite: {fileID: 3286163911610860551, guid: 7ae68d6b1eda51f46913b1a7f48fd524, type: 3}
+  - key: icon-close
+    sprite: {fileID: 3286163911610860551, guid: 8a098fd55b42cda4fbc36d7124958c02, type: 3}
+  - key: icon-copy
+    sprite: {fileID: 3286163911610860551, guid: f8043cce62f9df343a2ea55f1bf561da, type: 3}
+  - key: icon-eye
+    sprite: {fileID: 3286163911610860551, guid: a39e0b75b9bfa1a42a061e001c3ca5fe, type: 3}
+  - key: icon-flag
+    sprite: {fileID: 3286163911610860551, guid: b3e0ad3ca7568c945ae05541f0976760, type: 3}
+  - key: icon-friends
+    sprite: {fileID: 3286163911610860551, guid: 64cc5b73df479c0448535ab1610055f3, type: 3}
+  - key: icon-globe
+    sprite: {fileID: 3286163911610860551, guid: 6051fbc201d46b04e8f962d07c25cfe6, type: 3}
+  - key: icon-help
+    sprite: {fileID: 3286163911610860551, guid: 4c1b27ba241d8ac47b70033407e4bc55, type: 3}
+  - key: icon-home
+    sprite: {fileID: 3286163911610860551, guid: 5c6ce9c0d7c56e94491548a4101065de, type: 3}
+  - key: icon-list
+    sprite: {fileID: 3286163911610860551, guid: 9f5354a67529fa3478521931b6cd768d, type: 3}
+  - key: icon-lock
+    sprite: {fileID: 3286163911610860551, guid: add26703e9e483d41ac4c39f49b655b9, type: 3}
+  - key: icon-microphone-off
+    sprite: {fileID: 3286163911610860551, guid: 5d08613ba8ae1344eafec8e81eae95f6, type: 3}
+  - key: icon-microphone
+    sprite: {fileID: 3286163911610860551, guid: 980adea008b7ed442a132fa9d477c5fd, type: 3}
+  - key: icon-padlock
+    sprite: {fileID: 3286163911610860551, guid: 5f8ce1ef4bb26e444996e2539702f5ec, type: 3}
+  - key: icon-plus
+    sprite: {fileID: 3286163911610860551, guid: 13c6becc7b83510459f457bdfbaf5d9e, type: 3}
+  - key: icon-robot
+    sprite: {fileID: 3286163911610860551, guid: 1dd1f97778065784b83aa55036eb49d4, type: 3}
+  - key: icon-settings
+    sprite: {fileID: 3286163911610860551, guid: e67554e7b6d803a4195d102c5528c3b9, type: 3}
+  - key: icon-share
+    sprite: {fileID: 3286163911610860551, guid: 174029951de8e7246b758f77a5655156, type: 3}
+  - key: icon-sliders
+    sprite: {fileID: 3286163911610860551, guid: fcf00d715034688408f313e6ae9d6e5b, type: 3}
+  - key: icon-speaker-off
+    sprite: {fileID: 3286163911610860551, guid: c46a56225b6610842b599929a542c6fa, type: 3}
+  - key: icon-speaker
+    sprite: {fileID: 3286163911610860551, guid: 25efb0b7f62b3254089fafbb05b31df2, type: 3}
+  - key: icon-trophy
+    sprite: {fileID: 3286163911610860551, guid: 1f13b4381ad2b504591cc53aaddcd595, type: 3}
+  - key: icon-unlock
+    sprite: {fileID: 3286163911610860551, guid: ef258ea07bb34ec4d925156ff1a36383, type: 3}
+  - key: icon-user
+    sprite: {fileID: 3286163911610860551, guid: e7062d96ba2c07f4586cea359a1fb9ef, type: 3}
+  - key: sk-back
+    sprite: {fileID: 3286163911610860551, guid: cba44c45f5fb03e4ca91a97c13166e14, type: 3}
+  - key: sk-bot
+    sprite: {fileID: 3286163911610860551, guid: 6dd4e07463a167c4cafe00fdba5212d3, type: 3}
+  - key: sk-check
+    sprite: {fileID: 3286163911610860551, guid: d57fa09ebd025f749bf21b347ed5990d, type: 3}
+  - key: sk-chev
+    sprite: {fileID: 3286163911610860551, guid: 30601c93a8ec8034ba1af972ea18bb43, type: 3}
+  - key: sk-close
+    sprite: {fileID: 3286163911610860551, guid: f9e11dbd55652aa448caf2732ab61dd9, type: 3}
+  - key: sk-door
+    sprite: {fileID: 3286163911610860551, guid: 5a324103049c0524f86ad57a77cf1d4f, type: 3}
+  - key: sk-globe
+    sprite: {fileID: 3286163911610860551, guid: 88564b1cc97e4b6284264c00f410d43f, type: 3}
+  - key: sk-guide
+    sprite: {fileID: 3286163911610860551, guid: cf7c766323147eb4991f83a6002f6205, type: 3}
+  - key: sk-haptics
+    sprite: {fileID: 3286163911610860551, guid: 7f92c8ddc55469d4b926afe32243196d, type: 3}
+  - key: sk-host
+    sprite: {fileID: 3286163911610860551, guid: 0a4453f94bae62d4ca8933ae64433d59, type: 3}
+  - key: sk-join
+    sprite: {fileID: 3286163911610860551, guid: 2c50fac3640af9e43bb94bc72326e1c6, type: 3}
+  - key: sk-music
+    sprite: {fileID: 3286163911610860551, guid: 2c964fa5f7cb1654898a6c9ab42cd35e, type: 3}
+  - key: sk-play
+    sprite: {fileID: 3286163911610860551, guid: 9fbf0da8379758b42b8a981f0b3f06bd, type: 3}
+  - key: sk-plug
+    sprite: {fileID: 3286163911610860551, guid: 46d83faaca9e3a74fa634e2d947e088c, type: 3}
+  - key: sk-speaker
+    sprite: {fileID: 3286163911610860551, guid: 3487ac7476372664ebb703e733081ce4, type: 3}
+  - key: sk-warn
+    sprite: {fileID: 3286163911610860551, guid: 4de08cee94f643f0b7bec9abcb4d12d5, type: 3}
+  - key: sk-wifi
+    sprite: {fileID: 3286163911610860551, guid: 9a28dd029c2e47fa91e65e7f68bdad19, type: 3}
+  - key: suit-club
+    sprite: {fileID: 3286163911610860551, guid: 38beaced850382941a3882cac4a88910, type: 3}
+  - key: suit-diamond
+    sprite: {fileID: 3286163911610860551, guid: 38b48c118a3b1a749ad30ec86b86eb1a, type: 3}
+  - key: suit-heart
+    sprite: {fileID: 3286163911610860551, guid: 66e46094bf79f024db22f7d8e3857378, type: 3}
+  - key: suit-spade
+    sprite: {fileID: 3286163911610860551, guid: c1c1877fd81e09a46af5b7c2d0d0a29b, type: 3}
+  - key: felt_texture
+    sprite: {fileID: 21300000, guid: e5d98b399e5b56f479b577b0e6b38216, type: 3}
+  - key: deco_card_C_7
+    sprite: {fileID: 21300000, guid: 5a4bded549319854e86d53a14abd4ac3, type: 3}
+  - key: deco_card_C_8
+    sprite: {fileID: 21300000, guid: 3152af24551d4ae4a93f5c4c6f79c39e, type: 3}
+  - key: deco_card_C_9
+    sprite: {fileID: 21300000, guid: cc0064e250a2fea4fb0868eae2a4bc07, type: 3}
+  - key: deco_card_C_10
+    sprite: {fileID: 21300000, guid: f70af65d2aa51cf46b3c1a106f9e1603, type: 3}
+  - key: deco_card_C_A
+    sprite: {fileID: 21300000, guid: 8f1a3a09afa6bae4bb0f71313461c997, type: 3}
+  - key: deco_card_C_J
+    sprite: {fileID: 21300000, guid: b704ebe3c5555ca4d9c37d47b11b34ba, type: 3}
+  - key: deco_card_C_K
+    sprite: {fileID: 21300000, guid: 2a192782188661d44a97035c06bcb783, type: 3}
+  - key: deco_card_C_Q
+    sprite: {fileID: 21300000, guid: e97fd8b6666030a49ab6493040669dec, type: 3}
+  - key: deco_card_D_7
+    sprite: {fileID: 21300000, guid: e724ced823afdb54086fa72949ada1a2, type: 3}
+  - key: deco_card_D_8
+    sprite: {fileID: 21300000, guid: 3e98271249b9dca46b1875ddd28e4918, type: 3}
+  - key: deco_card_D_9
+    sprite: {fileID: 21300000, guid: 5ce1b515fea81634b893b1a27c116d9c, type: 3}
+  - key: deco_card_D_10
+    sprite: {fileID: 21300000, guid: 3fa942aa40ae10d47b73e116b64c0cc3, type: 3}
+  - key: deco_card_D_A
+    sprite: {fileID: 21300000, guid: e74c077b50af84648ab250d90e3ec6ea, type: 3}
+  - key: deco_card_D_J
+    sprite: {fileID: 21300000, guid: 41462f0fcfefdec44ace4f4a11f56aae, type: 3}
+  - key: deco_card_D_K
+    sprite: {fileID: 21300000, guid: 7afe3ec1d060d38419f9467d91edcd90, type: 3}
+  - key: deco_card_D_Q
+    sprite: {fileID: 21300000, guid: 625b9e10dafb3604bb21193488b39eac, type: 3}
+  - key: deco_card_H_7
+    sprite: {fileID: 21300000, guid: 6d87f998af65ee24eb7dfefab282b460, type: 3}
+  - key: deco_card_H_8
+    sprite: {fileID: 21300000, guid: 953b8708514bb6a42a9113fac48a18e3, type: 3}
+  - key: deco_card_H_9
+    sprite: {fileID: 21300000, guid: 029aba15ac043c8499e4e18b21ddb1b3, type: 3}
+  - key: deco_card_H_10
+    sprite: {fileID: 21300000, guid: 9e3992639de16e44096f6cbd153a547a, type: 3}
+  - key: deco_card_H_A
+    sprite: {fileID: 21300000, guid: 1946ccc475dc9aa4088962735199b648, type: 3}
+  - key: deco_card_H_J
+    sprite: {fileID: 21300000, guid: 428cae6d9740ced4c9ca8f804ce36b76, type: 3}
+  - key: deco_card_H_K
+    sprite: {fileID: 21300000, guid: f4938bcd0efe9b045b8697e45c1d0dab, type: 3}
+  - key: deco_card_H_Q
+    sprite: {fileID: 21300000, guid: d4dcd2a27564e4e45889c66962dfebd8, type: 3}
+  - key: deco_card_S_7
+    sprite: {fileID: 21300000, guid: 9d593d1f71f1b2c48969ab6c3bcb7269, type: 3}
+  - key: deco_card_S_8
+    sprite: {fileID: 21300000, guid: 984095a1259d8ce4297604ecdf6df9ba, type: 3}
+  - key: deco_card_S_9
+    sprite: {fileID: 21300000, guid: 97131e2aaaba09546928b3f7f045fcde, type: 3}
+  - key: deco_card_S_10
+    sprite: {fileID: 21300000, guid: 3341522ece136fe48bb2b370a3847695, type: 3}
+  - key: deco_card_S_A
+    sprite: {fileID: 21300000, guid: c2f413dff7c42534d8ba1218e875e9b2, type: 3}
+  - key: deco_card_S_J
+    sprite: {fileID: 21300000, guid: dc3e2be666758c4409f508a4cf1c1b34, type: 3}
+  - key: deco_card_S_K
+    sprite: {fileID: 21300000, guid: 2e75caa6affc66c4da52a8d331c49a6e, type: 3}
+  - key: deco_card_S_Q
+    sprite: {fileID: 21300000, guid: 50f7ec42fbe5d4f4598ab4c5aff33e85, type: 3}
+  - key: heir_card_C_7
+    sprite: {fileID: 21300000, guid: 5d56872ccdca82645acb22896a30fbf7, type: 3}
+  - key: heir_card_C_8
+    sprite: {fileID: 21300000, guid: a0802215ee84d9a4d8cddf1cd091912b, type: 3}
+  - key: heir_card_C_9
+    sprite: {fileID: 21300000, guid: 864f9da23edca864ebc215ae6427b6e1, type: 3}
+  - key: heir_card_C_10
+    sprite: {fileID: 21300000, guid: ccf77cce4c2822e448267ea292bbf240, type: 3}
+  - key: heir_card_C_A
+    sprite: {fileID: 21300000, guid: 19c6f83377ce2cb45b72a01e9bd004ca, type: 3}
+  - key: heir_card_C_J
+    sprite: {fileID: 21300000, guid: fb0b940954dc2334584df00cb5488241, type: 3}
+  - key: heir_card_C_K
+    sprite: {fileID: 21300000, guid: 844b6373f21dac54eac5187e8dd31690, type: 3}
+  - key: heir_card_C_Q
+    sprite: {fileID: 21300000, guid: c90c647faf964a043b01c75892b19157, type: 3}
+  - key: heir_card_D_7
+    sprite: {fileID: 21300000, guid: ed837f5ea7b3d0a4f8b4d235141c0272, type: 3}
+  - key: heir_card_D_8
+    sprite: {fileID: 21300000, guid: ed9fe92975542584c97f7c0c28e8175c, type: 3}
+  - key: heir_card_D_9
+    sprite: {fileID: 21300000, guid: 5d87f5f77c7f07f428821cbdd21447ad, type: 3}
+  - key: heir_card_D_10
+    sprite: {fileID: 21300000, guid: 46f303c73a3cc274699f2b25e34e04e3, type: 3}
+  - key: heir_card_D_A
+    sprite: {fileID: 21300000, guid: 45383e21e6a784a45a40db8f91a18db2, type: 3}
+  - key: heir_card_D_J
+    sprite: {fileID: 21300000, guid: 311a750278834e44f8e4d1f25745b23a, type: 3}
+  - key: heir_card_D_K
+    sprite: {fileID: 21300000, guid: a371908321df2f84c87240b74fa57e3d, type: 3}
+  - key: heir_card_D_Q
+    sprite: {fileID: 21300000, guid: 355546e6dbee3bc40b74f98d56251c44, type: 3}
+  - key: heir_card_H_7
+    sprite: {fileID: 21300000, guid: 2f47ead3ac584c440a6361dd14eec6ad, type: 3}
+  - key: heir_card_H_8
+    sprite: {fileID: 21300000, guid: dbe46808566fd574392248a6dfd587db, type: 3}
+  - key: heir_card_H_9
+    sprite: {fileID: 21300000, guid: 2576bba4bc5c39c4cb428d83499a37b2, type: 3}
+  - key: heir_card_H_10
+    sprite: {fileID: 21300000, guid: a51f651d074c46d4f9e369bf7098159e, type: 3}
+  - key: heir_card_H_A
+    sprite: {fileID: 21300000, guid: bebe7686cbc2f514b9aa0c3af1fe345e, type: 3}
+  - key: heir_card_H_J
+    sprite: {fileID: 21300000, guid: 9b8873a3756ca854f8fb52a92f1a81b1, type: 3}
+  - key: heir_card_H_K
+    sprite: {fileID: 21300000, guid: 4a5d6986a727c8641b54178c78e64201, type: 3}
+  - key: heir_card_H_Q
+    sprite: {fileID: 21300000, guid: a053cb5a69f586f42b6602cebf2efbd2, type: 3}
+  - key: heir_card_S_7
+    sprite: {fileID: 21300000, guid: 3bc5726b737f25f47a979f3c41eef0d9, type: 3}
+  - key: heir_card_S_8
+    sprite: {fileID: 21300000, guid: 759e91bb0b57a544a8847d3e09d6f889, type: 3}
+  - key: heir_card_S_9
+    sprite: {fileID: 21300000, guid: ae4ff2457f347d44e9fa1798bc358051, type: 3}
+  - key: heir_card_S_10
+    sprite: {fileID: 21300000, guid: 42e4d40016f16a547830bf765811552f, type: 3}
+  - key: heir_card_S_A
+    sprite: {fileID: 21300000, guid: 8fd7b2744e1637f45811bffd31422ab3, type: 3}
+  - key: heir_card_S_J
+    sprite: {fileID: 21300000, guid: 8eff2534b72b50047a85629e8c403f96, type: 3}
+  - key: heir_card_S_K
+    sprite: {fileID: 21300000, guid: 92ccf8f6297e0fe4d910e75fa45f6351, type: 3}
+  - key: heir_card_S_Q
+    sprite: {fileID: 21300000, guid: 1e662fa13d0beeb4dbad315855ffd82b, type: 3}
+  - key: obs_card_C_7
+    sprite: {fileID: 21300000, guid: 8786d733c0616b04bb3ebcec853d94be, type: 3}
+  - key: obs_card_C_8
+    sprite: {fileID: 21300000, guid: 4448534dc1aaee4479fa97958806e963, type: 3}
+  - key: obs_card_C_9
+    sprite: {fileID: 21300000, guid: 05ee2df4c8f2bec4ab38913bf7e69dbb, type: 3}
+  - key: obs_card_C_10
+    sprite: {fileID: 21300000, guid: e08ebac6b7945f14f81584feb024a797, type: 3}
+  - key: obs_card_C_A
+    sprite: {fileID: 21300000, guid: f9335bbbf19263c4ba58d47ee1d0065b, type: 3}
+  - key: obs_card_C_J
+    sprite: {fileID: 21300000, guid: 3435670ef5b058b4e8b652b7a28b87dc, type: 3}
+  - key: obs_card_C_K
+    sprite: {fileID: 21300000, guid: 71578246dd93c804099fe1d773f02a73, type: 3}
+  - key: obs_card_C_Q
+    sprite: {fileID: 21300000, guid: 923447b229afa934ea16ce39d3220551, type: 3}
+  - key: obs_card_D_7
+    sprite: {fileID: 21300000, guid: ab72eca10727e34469d54c3b65af1332, type: 3}
+  - key: obs_card_D_8
+    sprite: {fileID: 21300000, guid: 607347420b76ffa4b8ff29efaca080fd, type: 3}
+  - key: obs_card_D_9
+    sprite: {fileID: 21300000, guid: 16bd9160615fb104688b0272a82b7672, type: 3}
+  - key: obs_card_D_10
+    sprite: {fileID: 21300000, guid: 77bbd6578a0095f4c899cac826d2d4e4, type: 3}
+  - key: obs_card_D_A
+    sprite: {fileID: 21300000, guid: 79694726b0f59074eb201f2171787f51, type: 3}
+  - key: obs_card_D_J
+    sprite: {fileID: 21300000, guid: ff762b117a62f0441b2cd0af89ee96e3, type: 3}
+  - key: obs_card_D_K
+    sprite: {fileID: 21300000, guid: 4ae4298bf867f9c4ea0f284da8d66429, type: 3}
+  - key: obs_card_D_Q
+    sprite: {fileID: 21300000, guid: 1640e4fd9aa06d346907b7ac9c45c00b, type: 3}
+  - key: obs_card_H_7
+    sprite: {fileID: 21300000, guid: 2e42f8acbe578884885ececc727fdbda, type: 3}
+  - key: obs_card_H_8
+    sprite: {fileID: 21300000, guid: 75d6f8e53db6cd341a667e7b297c7669, type: 3}
+  - key: obs_card_H_9
+    sprite: {fileID: 21300000, guid: 70af326971af8924da2df50c36409094, type: 3}
+  - key: obs_card_H_10
+    sprite: {fileID: 21300000, guid: 1eaca77dc996cd5419d60e2ac691115e, type: 3}
+  - key: obs_card_H_A
+    sprite: {fileID: 21300000, guid: f5d235baa2661f341ab3bb14226a0bf1, type: 3}
+  - key: obs_card_H_J
+    sprite: {fileID: 21300000, guid: 73067fedb270a434f80b465ca7c2e1b5, type: 3}
+  - key: obs_card_H_K
+    sprite: {fileID: 21300000, guid: 5003d3b7e413c7b4f83bfb7f7737a47c, type: 3}
+  - key: obs_card_H_Q
+    sprite: {fileID: 21300000, guid: df1a52d9c554b394f8fc34476a0c97bc, type: 3}
+  - key: obs_card_S_7
+    sprite: {fileID: 21300000, guid: 83a4b29fd941cff469bc6413abc14bfe, type: 3}
+  - key: obs_card_S_8
+    sprite: {fileID: 21300000, guid: 5642dc51fc40e75429c5294c42d603de, type: 3}
+  - key: obs_card_S_9
+    sprite: {fileID: 21300000, guid: c8585fdfb51ca48438c7f161dc9fe788, type: 3}
+  - key: obs_card_S_10
+    sprite: {fileID: 21300000, guid: 3af8511d3486b294494a69e23b4c0a6b, type: 3}
+  - key: obs_card_S_A
+    sprite: {fileID: 21300000, guid: 90dc5a732a113b74d898c471a9b80fcd, type: 3}
+  - key: obs_card_S_J
+    sprite: {fileID: 21300000, guid: d43e79351a880fe4a88a61486b78ce41, type: 3}
+  - key: obs_card_S_K
+    sprite: {fileID: 21300000, guid: 34a34fc3b46c42e4bac9f560356883ef, type: 3}
+  - key: obs_card_S_Q
+    sprite: {fileID: 21300000, guid: 0dcd0470ed686c448980ca5e0a4390a4, type: 3}
+  - key: tour_card_C_7
+    sprite: {fileID: 21300000, guid: db64ef3711fe0494aa48f19921b61fe5, type: 3}
+  - key: tour_card_C_8
+    sprite: {fileID: 21300000, guid: 053c5935b33049241bccf58cf151dae7, type: 3}
+  - key: tour_card_C_9
+    sprite: {fileID: 21300000, guid: e4f837182c385ee4db6e07e5fea36ec4, type: 3}
+  - key: tour_card_C_10
+    sprite: {fileID: 21300000, guid: ef58a89f28257b14cac65aacd6e545f7, type: 3}
+  - key: tour_card_C_A
+    sprite: {fileID: 21300000, guid: 9053b581b7bab6445b80238338578d8b, type: 3}
+  - key: tour_card_C_J
+    sprite: {fileID: 21300000, guid: 55f441fe21685c24db779338944c6557, type: 3}
+  - key: tour_card_C_K
+    sprite: {fileID: 21300000, guid: b327d9dc0518fce408449320f95edf87, type: 3}
+  - key: tour_card_C_Q
+    sprite: {fileID: 21300000, guid: 106f620a16c80ed4b95b44da90abbcf6, type: 3}
+  - key: tour_card_D_7
+    sprite: {fileID: 21300000, guid: 1695313deeb2e8b47ab54bec20dbfa97, type: 3}
+  - key: tour_card_D_8
+    sprite: {fileID: 21300000, guid: 340e9853c444d374ba715fbfff17cbc3, type: 3}
+  - key: tour_card_D_9
+    sprite: {fileID: 21300000, guid: d17db994a9cf3104d9fb22d1ceb57d41, type: 3}
+  - key: tour_card_D_10
+    sprite: {fileID: 21300000, guid: 3503a8df8313b5a4d8fcd6c33643d36b, type: 3}
+  - key: tour_card_D_A
+    sprite: {fileID: 21300000, guid: cb78598f37674ce47aeecc8b7ffd17ce, type: 3}
+  - key: tour_card_D_J
+    sprite: {fileID: 21300000, guid: e7104b9ea081f5c4ea82e89d5b47a99e, type: 3}
+  - key: tour_card_D_K
+    sprite: {fileID: 21300000, guid: 689d51d9127d01c4da339891d77221ca, type: 3}
+  - key: tour_card_D_Q
+    sprite: {fileID: 21300000, guid: 33d612b8ccb413f4a9100e37582754fc, type: 3}
+  - key: tour_card_H_7
+    sprite: {fileID: 21300000, guid: df83dd93da498c2489edd4f923c74552, type: 3}
+  - key: tour_card_H_8
+    sprite: {fileID: 21300000, guid: 246c35434cc1aba4495c56dd8e47ffce, type: 3}
+  - key: tour_card_H_9
+    sprite: {fileID: 21300000, guid: de9549c8ca86c704c9273d4b12197daa, type: 3}
+  - key: tour_card_H_10
+    sprite: {fileID: 21300000, guid: 473f72040ed233e4e8d6bc1b349c9b0a, type: 3}
+  - key: tour_card_H_A
+    sprite: {fileID: 21300000, guid: 6412395c9dcaa3146b5820a21a570793, type: 3}
+  - key: tour_card_H_J
+    sprite: {fileID: 21300000, guid: 822dae44038eb294fa016c6edf7bab1b, type: 3}
+  - key: tour_card_H_K
+    sprite: {fileID: 21300000, guid: bcfcc461f84786d42b75f53d576b9121, type: 3}
+  - key: tour_card_H_Q
+    sprite: {fileID: 21300000, guid: d7ece1eddfc074f489815acc2d69a65f, type: 3}
+  - key: tour_card_S_7
+    sprite: {fileID: 21300000, guid: bb9d622b990643d4c9bf55f4d083b634, type: 3}
+  - key: tour_card_S_8
+    sprite: {fileID: 21300000, guid: 0856a1f282f542a4daccd11ab2cdec8e, type: 3}
+  - key: tour_card_S_9
+    sprite: {fileID: 21300000, guid: baa27635a33418a4c8012be92e3d8eaa, type: 3}
+  - key: tour_card_S_10
+    sprite: {fileID: 21300000, guid: 3f7c5400d8ebf484c984ed8425b89e5c, type: 3}
+  - key: tour_card_S_A
+    sprite: {fileID: 21300000, guid: 50a3d0cf1e5b2064289ca7cd5f8bde8b, type: 3}
+  - key: tour_card_S_J
+    sprite: {fileID: 21300000, guid: 9abb8c41f927cef43b31e4b080ad51e9, type: 3}
+  - key: tour_card_S_K
+    sprite: {fileID: 21300000, guid: 110f24e8688c73e40b8d1d80eafd197b, type: 3}
+  - key: tour_card_S_Q
+    sprite: {fileID: 21300000, guid: ab02dab5d343a124d88742cfb04e16c6, type: 3}
