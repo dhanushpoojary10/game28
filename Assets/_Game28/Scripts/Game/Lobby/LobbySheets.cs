@@ -279,6 +279,20 @@ namespace Game28.Game
             close.onClick.AddListener(() => CloseBtn.onClick.Invoke());
             StartBtn = SK.Btn(below, art, "Start", X0 + 397.2f, 1702.2f, 456f, FootH, SK.Kind.Btn, d.Acc, d.Acc, d.AccFg, "Start", "sk-play");
             SK.SetEnabled(StartBtn, false);
+            // what Start will use up at an online table (a free game or coins), under the footer
+            entryLine = SK.T(below, "", SK.Q(2.7f), d.Dim, X0, 1862f, CW, 44f, TextAlignmentOptions.Midline, false);
+            entryLine.richText = true;
+            entryLine.gameObject.SetActive(false);
+        }
+
+        readonly TextMeshProUGUI entryLine;
+
+        /// <summary>The line under Start at an online table, e.g. "Start uses 1 free game · 4 left today". Null or empty hides it.</summary>
+        public void SetEntryLine(string rich)
+        {
+            bool show = online && !string.IsNullOrEmpty(rich);
+            entryLine.gameObject.SetActive(show);
+            if (show) entryLine.text = rich;
         }
 
         readonly RectTransform modeRow;
@@ -332,7 +346,8 @@ namespace Game28.Game
             SK.Place((RectTransform)ShareBtn.transform, 88.6f, by, bw, 100f);
             SK.Place((RectTransform)CopyBtn.transform, 88.6f + bw + 20f, by, bw, 100f);
             SK.Place(below, 0f, ShareH - shift, 972f, 1900f);
-            SetPanelHeight(BaseHeight - shift);
+            SetPanelHeight(BaseHeight - shift + (online ? 56f : 0f));
+            if (!online) entryLine.gameObject.SetActive(false);
         }
 
         public void SetCode(string code, string address)

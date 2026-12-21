@@ -54,10 +54,27 @@ namespace Game28.Game
         /// <summary>Called at the start of every deal, the quiet moment when a table can be saved (see <see cref="HostSnapshot"/>).</summary>
         public Action Checkpoint;
 
-        int[] restore; // rounds played, points of team 0, points of team 1, dealer: a table opened again after its host phone stopped
+        int[] restore; // rounds played, points of team 0, points of team 1, dealer, game number: a table opened again after its host phone stopped
 
         /// <summary>Starts the match from a saved score instead of from nothing; the deal that was being played is dealt again by the same dealer. Call before Run.</summary>
-        public void Restore(int dealerSeat, int roundsPlayed, int team0, int team1) => restore = new[] { roundsPlayed, team0, team1, dealerSeat };
+        public void Restore(int dealerSeat, int roundsPlayed, int team0, int team1, int matchNo = 1) => restore = new[] { roundsPlayed, team0, team1, dealerSeat, Math.Max(1, matchNo) };
+
+        /// <summary>The number of the game being played at this table: 1 for the first, and one more each time a game ends and the table goes on with the next.</summary>
+        public int MatchNo { get; private set; } = 1;
+
+        /// <summary>Called once a round has been scored, with the number of the game it belongs to (the hook the online entry is settled by).</summary>
+        public Action<int> RoundFinished;
+
+        public enum Gate { Go, Wait, Close }
+
+        /// <summary>
+        /// Asked before every game after the first (never before a game that is being opened again after a restart), with that game's number.
+        /// Wait: the table holds and asks again next frame. Go: deal. Close: the table ends here.
+        /// </summary>
+        public Func<int, Gate> NextGameGate;
+
+        /// <summary>Seats whose person let the ready time run out after the last round instead of tapping Ready.</summary>
+        public readonly bool[] ReadyTimedOut = new bool[4];
 
         readonly int[] faces;
         readonly List<KeyValuePair<int, ITableListener>> rejoining = new List<KeyValuePair<int, ITableListener>>();
@@ -199,13 +216,20 @@ namespace Game28.Game
             {
                 Match.Restore(restore[0], restore[1], restore[2]);
                 dealer = restore[3];
+                MatchNo = restore[4];
                 redealSameDealer = true;
                 restore = null;
             }
             while (true)
             {
                 yield return PlayRound();
-                if (Match.IsOver) Match = new Match(rules);
+                if (!Match.IsOver) continue;
+                MatchNo++;
+                Match = new Match(rules);
+                if (NextGameGate == null) continue;
+                Gate g;
+                while ((g = NextGameGate(MatchNo)) == Gate.Wait) yield return null;
+                if (g == Gate.Close) yield break;
             }
         }
 
@@ -615,6 +639,7 @@ namespace Game28.Game
             var res = r.Result;
             var before = new[] { Match.GamePoints[0], Match.GamePoints[1] };
             Match.Apply(res);
+            try { RoundFinished?.Invoke(MatchNo); } catch (Exception e) { UnityEngine.Debug.LogWarning("[Game28] round-finished hook failed: " + e.Message); }
             Log("round end: bid " + res.Bid + (res.BidMade ? " made" : " lost") + ", points " + r.Points[0] + "-" + r.Points[1] + (skipped ? " (skipped)" : ""));
             Emit(k =>
             {
@@ -635,7 +660,7 @@ namespace Game28.Game
             // the next deal starts when every person at the table is ready (computer seats always are)
             var ready = new bool[4];
             int[] Readies() => Enumerable.Range(0, 4).Select(i => !Human(i) ? -1 : ready[i] ? 1 : 0).ToArray();
-            for (int i = 0; i < 4; i++) ready[i] = !Human(i);
+            for (int i = 0; i < 4; i++) { ready[i] = !Human(i); ReadyTimedOut[i] = false; }
             Emit(k => { var e = Base(Ev.ReadyState); e.readies = Readies(); return e; });
             double readyStart = Seconds();
             while (!ready.All(x => x))
@@ -644,7 +669,7 @@ namespace Game28.Game
                 if (ReadySeconds > 0f && Seconds() - readyStart >= ReadySeconds)
                 {
                     // too long: the table goes on without them (they are not removed; the turn timer plays their turns until they act)
-                    for (int i = 0; i < 4; i++) if (!ready[i]) { ready[i] = true; changed = true; }
+                    for (int i = 0; i < 4; i++) if (!ready[i]) { ready[i] = true; changed = true; ReadyTimedOut[i] = true; }
                     Log("ready deadline passed: the table goes on");
                     Emit(k => { var e = Base(Ev.ReadyState); e.readies = Readies(); return e; });
                     break;

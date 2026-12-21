@@ -193,7 +193,7 @@ namespace Game28.Game.Net
             if (Session == null || seatNames == null) return null;
             var s = new HostSnapshot
             {
-                code = code, dealer = Math.Max(0, Session.Dealer), roundsPlayed = Session.Match?.RoundsPlayed ?? 0, hostSeat = HostSeat,
+                code = code, dealer = Math.Max(0, Session.Dealer), roundsPlayed = Session.Match?.RoundsPlayed ?? 0, hostSeat = HostSeat, matchNo = Session.MatchNo,
                 points = Session.Match != null ? new[] { Session.Match.GamePoints[0], Session.Match.GamePoints[1] } : new int[2],
                 names = (string[])seatNames.Clone(), faces = (int[])seatFaces.Clone(), deviceIds = new[] { "", "", "", "" },
             };
@@ -219,7 +219,7 @@ namespace Game28.Game.Net
             seatFaces = (int[])snap.faces.Clone();
             people[0].Name = seatNames[snap.hostSeat];
             Session = new TableSession(kinds, seatNames, rules, seed, seatFaces, Level) { TurnSeconds = 30f, ReadySeconds = OnlineTiming.ReadySeconds };
-            Session.Restore(snap.dealer, snap.roundsPlayed, snap.points[0], snap.points[1]);
+            Session.Restore(snap.dealer, snap.roundsPlayed, snap.points[0], snap.points[1], snap.matchNo);
             Changed?.Invoke();
             return Session;
         }

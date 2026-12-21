@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Game28.Core;
+using Game28.Game.Money;
 using UnityEngine;
 
 namespace Game28.Game
@@ -795,13 +796,30 @@ namespace Game28.Game
                     : "Round " + Mathf.Max(1, e.roundNo - 1) + (e.skipped ? " · finished early" : thani ? (made ? " · all 8 tricks won" : " · a trick was lost") : " complete");
             }
             Fx.RoundEnd(good);
-            if ((e.single || e.matchOver) && !Shared && !auto && !Scripted) Difficulty.Record(Difficulty.Level, good); // for the level suggestion on the next Play
+            bool soloGameOver = (e.single || e.matchOver) && !Shared && !auto && !Scripted;
+            if (soloGameOver) { Difficulty.Record(Difficulty.Level, good); Economy.GameFinished(good); } // for the level suggestion on the next Play, and for the pace of full-screen ads
             if (Scripted) Debug.Log("[Game28] scripted round over: " + headline + ", refused cards so far " + ScriptedRefusals);
             resultSheet.Show(new[] { e.points[my], e.points[their] }, good, eyebrow, headline, fact, e.matchOver, e.single,
                 Shared ? new List<ResultSheet.ReadySeat>() : null,
-                () => { if (!Shared) resultSheet.Hide(); SendAction(PlayerAction.Simple(Act.Ready)); }, () => GoHome?.Invoke(),
+                BeforeAd(soloGameOver, () => { if (!Shared) resultSheet.Hide(); SendAction(PlayerAction.Simple(Act.Ready)); }), BeforeAd(soloGameOver, () => GoHome?.Invoke()),
                 e.single ? null : "+" + e.awarded, Rel(e.scoringTeam) == 0);
             if (auto || Scripted) host.StartCoroutine(AutoNext());
+        }
+
+        /// <summary>
+        /// After a finished game against the computer (never at a shared table), leaving the result sheet may first show a full-screen ad, if the
+        /// pace rules allow one (Economy.BeforeLeavingResult). A second tap while the ad is up is ignored.
+        /// </summary>
+        Action BeforeAd(bool solo, Action then)
+        {
+            if (!solo) return then;
+            bool busy = false;
+            return () =>
+            {
+                if (busy) return;
+                busy = true;
+                Economy.BeforeLeavingResult(() => { busy = false; then(); });
+            };
         }
 
         /// <summary>The people at the table (computer seats left out) and whether each is ready for the next deal.</summary>

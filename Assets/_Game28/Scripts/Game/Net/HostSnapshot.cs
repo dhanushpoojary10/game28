@@ -14,6 +14,10 @@ namespace Game28.Game.Net
         public string code;
         public long savedAt;          // UTC milliseconds
         public int dealer, roundsPlayed, hostSeat;
+        public int matchNo = 1;       // the number of the game being played at this table (the 1 of "KQPM-1")
+        public string entryKey = "";  // the entry the host opened for that game: room code + game number. "" for a table saved before the economy existed
+        public string entryKind = ""; // "free" or "coins"
+        public bool dealFinished;     // a round of that game has been scored, so the entry is for a game that was played
         public int[] points = new int[2];
         public string[] names = new string[4];
         public int[] faces = { -1, -1, -1, -1 };

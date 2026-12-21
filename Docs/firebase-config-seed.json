@@ -1,0 +1,9 @@
+{
+  "interEvery": 3,
+  "interGapMin": 4,
+  "interPerDay": 6,
+  "graceDays": 2,
+  "graceGames": 3,
+  "lossStreak": 3,
+  "minBuild": 0
+}

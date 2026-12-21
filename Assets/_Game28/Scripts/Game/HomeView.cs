@@ -25,6 +25,9 @@ namespace Game28.Game
         /// <summary>The player chip on the top bar: opens the name sheet.</summary>
         public Button ProfileBtn { get; private set; }
         TextMeshProUGUI profileName, profileHint;
+        TextMeshProUGUI coinValue, coinFree;
+        /// <summary>The coin chip under the player chip: coins and free online games left. A tap opens the Coins page.</summary>
+        public Button CoinBtn { get; private set; }
         public Button SettingsBtn { get; private set; }
 
         /// <summary>True while the curtains are closing on a game that is about to start.</summary>
@@ -247,6 +250,7 @@ namespace Game28.Game
             BuildTiles();
             BuildLinks();
             BuildTopBar();
+            BuildCoinChip();
             BuildStrips();
             BuildValance(stageLayer);
 
@@ -727,6 +731,27 @@ namespace Game28.Game
             return b;
         }
 
+        /// <summary>The coin chip, centred under the tagline: coins and free online games left. A tap opens the Coins page.</summary>
+        void BuildCoinChip()
+        {
+            var host = NewTop(stageLayer, "CoinChip", 117f, 304f, 156f, 30f);
+            var g = Group(host);
+            Fade(g, FadeIn(1.9f, 0.6f));
+            var cc = NewSub(host, "Coins", 0f, 0f, 156f, 30f);
+            Plaque(cc, "Chip", 0, 0, 156, 30, A(st.Ink, 0.92f), 8f, null, A(st.Gold, 0.7f), 1.2f);
+            Plaque(cc, "Dot", 9, 7, 16, 16, st.Gold, 8f);
+            coinValue = Tx(cc, "Value", "0", 14f, st.Cream, st.Bold, 0.04f, TextAlignmentOptions.Left, 33f, 5f, 56f, 20f);
+            coinFree = Tx(cc, "Free", "", 9f, st.Soft, st.Semi, 0.14f, TextAlignmentOptions.Left, 82f, 9f, 70f, 13f);
+            var cHit = Sdf.Plaque(cc, "Hit", Color.clear, Color.clear, 0f, 0f);
+            SetSub(cHit.rectTransform, 0, 0, 156, 30);
+            cHit.raycastTarget = true;
+            CoinBtn = cHit.gameObject.AddComponent<Button>();
+            CoinBtn.transition = Selectable.Transition.None;
+            CoinBtn.targetGraphic = cHit;
+            CoinBtn.navigation = new Navigation { mode = Navigation.Mode.None };
+            cHit.gameObject.AddComponent<MenuPress>().Apply = (pr, h) => cc.localScale = Vector3.one * (1f - 0.04f * pr);
+        }
+
         // ---------------------------------------------------------------------------- top bar
 
         void BuildTopBar()
@@ -980,6 +1005,14 @@ namespace Game28.Game
             bool set = !string.IsNullOrWhiteSpace(name);
             if (profileName != null) profileName.text = set ? name.Trim() : "Guest Player";
             if (profileHint != null) profileHint.text = set ? "TAP TO EDIT" : "TAP TO SET YOUR NAME";
+        }
+
+        /// <summary>The coin chip: the balance and the free online games left today ("3 FREE").</summary>
+        public void SetCoins(int coins, int freeLeft, bool known)
+        {
+            if (coinValue == null) return;
+            coinValue.text = known ? coins.ToString() : "·";
+            coinFree.text = known ? freeLeft + " FREE" : "";
         }
 
         public void SetSoundIcon(bool on)

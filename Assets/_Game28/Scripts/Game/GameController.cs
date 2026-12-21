@@ -49,6 +49,7 @@ namespace Game28.Game
             TableSession.Trace = UnityEditor.EditorPrefs.GetBool("g28.trace", false); // logs every deal, bid and round end with session/deal/round numbers
 #endif
             PresetStore.Load();
+            InitEconomy();
             Themes.LoadSaved();
 #if UNITY_EDITOR
             // testing aid for the start screen: g28.menutheme = n shows table theme n without touching the saved choice
@@ -148,6 +149,7 @@ namespace Game28.Game
             welcomeSheet = new WelcomeSheet(sheets, art);
             new EventSheet(sheets, art); // the dialog for redeals, trump asked and the like; reached through EventSheet.Current
             BuildFriendsUi(sheets);
+            BuildEconomyUi(sheets);
 
             gameModeSheet = new GameModeSheet(sheets, art);
             home.PlayBtn.onClick.AddListener(() => gameModeSheet.Open());

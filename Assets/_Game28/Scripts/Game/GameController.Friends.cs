@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using Game28.Core;
+using Game28.Game.Money;
 using Game28.Game.Net;
 using UnityEngine;
 
@@ -66,7 +67,7 @@ namespace Game28.Game
             problemSheet.BackBtn.onClick.AddListener(() =>
             {
                 problemSheet.Hide();
-                if (resumeOffered) { resumeOffered = false; HostSnapshotStore.Clear(); return; } // "No thanks": the saved table is let go
+                if (resumeOffered) { resumeOffered = false; HostSnapshotStore.Clear(); Economy.SettleEntry(); return; } // "No thanks": the saved table is let go, and its entry settled
                 friendsSheet.Show();
             });
             problemSheet.RetryBtn.onClick.AddListener(() => { problemSheet.Hide(); problemRetry?.Invoke(); });
@@ -175,6 +176,7 @@ namespace Game28.Game
         void StartHostingOnline(HostSnapshot resume = null)
         {
             if (onlineHost != null && onlineHost.Code.Length == 0) return; // a table is already being opened: a second tap must not open another
+            if (resume == null && Economy.UpdateRequired) { UpdateNeeded(); return; }
             StopFriends();
             resumeOffered = false;
             var host = new FirebaseHost(resume?.code, resume != null);
@@ -204,6 +206,7 @@ namespace Game28.Game
                 return;
             }
             hostSheet.SetOnline(true);
+            UpdateEntryLine();
             hostSheet.SetOpening();
             hostSheet.SetMode(GameMode.Single);
             lastRules = null;
@@ -239,19 +242,47 @@ namespace Game28.Game
         void StartHostedMatch()
         {
             if (hostRoom == null || hostRoom.People.Count < 2) return;
+            if (onlineHost != null) { BeginOnlineEntry(); return; } // an online table opens its first game with an entry (free game or coins)
+            LaunchHostedMatch();
+        }
+
+        void LaunchHostedMatch()
+        {
+            if (hostRoom == null || hostRoom.People.Count < 2) return;
             beacon?.Dispose();
             beacon = null;
             var s = hostRoom.Start(GameMode.Apply, rng.Next());
-            if (onlineHost != null) s.Checkpoint = SaveSnapshot;
+            if (onlineHost != null) { s.Checkpoint = SaveSnapshot; WireOnlineEconomy(s); }
             hostSheet.Hide();
             StartSharedTable(s, hostRoom.HostSeat);
         }
 
-        /// <summary>A table saved before the app closed is opened again: same code, score kept, the deal that was interrupted dealt again.</summary>
+        /// <summary>
+        /// A table saved before the app closed is opened again: same code, score kept, the deal that was interrupted dealt again. It is the same game,
+        /// so its entry is the one already open (no second charge); the entry is only made again if it had been given back in between.
+        /// </summary>
         void ResumeHostedMatch(HostSnapshot snap)
+        {
+            if (string.IsNullOrEmpty(snap.entryKey)) { FinishResume(snap); return; } // saved before the economy existed: no entry to keep
+            var host = onlineHost;
+            Economy.StartEntry(snap.code, Mathf.Max(1, snap.matchNo), r =>
+            {
+                if (onlineHost != host || hostRoom == null) return;
+                if (r.outcome == EntryOutcome.Started)
+                {
+                    if (snap.dealFinished) Economy.RoundFinished();
+                    FinishResume(snap);
+                }
+                else if (r.outcome == EntryOutcome.Limit) ShowEntryLimit(() => ResumeHostedMatch(snap), () => TableClosed(null, "There is no free game or coin left to open this table again."));
+                else ShowProblem("This phone can't reach the server.", () => StartHostingOnline(snap));
+            });
+        }
+
+        void FinishResume(HostSnapshot snap)
         {
             var s = hostRoom.Resume(snap, GameMode.Apply, rng.Next());
             s.Checkpoint = SaveSnapshot;
+            WireOnlineEconomy(s);
             friendsSheet.Hide();
             StartSharedTable(s, hostRoom.HostSeat);
         }
@@ -261,7 +292,10 @@ namespace Game28.Game
         {
             if (onlineHost == null || hostRoom == null || string.IsNullOrEmpty(roomCode)) return;
             var s = hostRoom.Snapshot(roomCode);
-            if (s != null) HostSnapshotStore.Save(s);
+            if (s == null) return;
+            var open = Economy.Pending();
+            if (open != null && open.room == roomCode) { s.entryKey = open.key; s.entryKind = open.kind; s.dealFinished = open.dealFinished; }
+            HostSnapshotStore.Save(s);
         }
 
         /// <summary>Soon after the game starts: if the app closed in the middle of an online match this phone was hosting, offer to open that table again.</summary>
@@ -269,6 +303,7 @@ namespace Game28.Game
         {
             yield return new WaitForSecondsRealtime(1.5f);
             var snap = HostSnapshotStore.Usable();
+            Economy.SettleLeftOver(snap?.entryKey); // an entry an earlier run left open is settled, unless that table can still be opened again
             if (snap == null) { HostSnapshotStore.Clear(); yield break; }
             if (!PlayerProfile.MayPlayWithOthers || hostRoom != null || client != null) yield break;
             resumeOffered = true;
@@ -473,6 +508,7 @@ namespace Game28.Game
                 {
                     hostRoom.Shutdown();
                     HostSnapshotStore.Clear();
+                    if (onlineHost != null) Economy.SettleEntry(); // the table is closed for good: an entry for a game no round of which finished is given back
                 }
                 hostRoom = null;
             }
@@ -501,10 +537,15 @@ namespace Game28.Game
             return playing ? Pace.Fast : Pace.Slow;
         }
 
-        void OnApplicationPause(bool paused) => appPaused = paused;
+        void OnApplicationPause(bool paused)
+        {
+            appPaused = paused;
+            if (!paused) Economy.Refresh(); // back from the background: the day may have changed
+        }
 
         void Update()
         {
+            TickEconomy();
             if (onlineHost != null || clientPaced != null)
             {
                 var pace = OnlinePace();
