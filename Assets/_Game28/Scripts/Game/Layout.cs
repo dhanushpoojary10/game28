@@ -16,7 +16,7 @@ namespace Game28.Game
         public const float Xs = 1f, S = 2f, M = 3f, Lg = 4f, Xl = 5.5f;
         public const float Touch = 9.5f;
         // type: eyebrow (small caps), body, label, value, big value
-        public const float Eyebrow = 2.1f, Body = 2.7f, Label = 3.1f, Value = 4.2f, Big = 6.4f;
+        public const float Eyebrow = 2.4f, Body = 3.0f, Label = 3.1f, Value = 4.2f, Big = 6.4f;
     }
 
     public static class L

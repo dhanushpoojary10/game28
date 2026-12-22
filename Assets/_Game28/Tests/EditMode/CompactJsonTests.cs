@@ -24,7 +24,7 @@ namespace Game28.Tests
                 Events.Add(e.Clone());
                 var legal = e.cards == null ? null : CardCode.To(e.cards);
                 if (e.type == Ev.TurnStart && e.seat == 0 && e.controlled && legal != null && legal.Count > 0) Send(PlayerAction.Play(legal[0]));
-                if (e.type == Ev.BidTurn && e.seat == 0 && e.controlled) Send(PlayerAction.Bid(0));
+                if (e.type == Ev.BidTurn && e.seat == 0 && e.controlled) Send(e.canPass ? PlayerAction.Simple(Act.Pass) : PlayerAction.Bid(e.minimumBid)); // the first bidder cannot pass, and nothing plays for a person who does not answer
                 if (e.type == Ev.TrumpChoice && e.seat == 0 && e.controlled) Send(PlayerAction.Trump(CardCode.To(e.cards)[0]));
                 if (e.type == Ev.RoundEnd || e.type == Ev.ReadyState) Send(PlayerAction.Simple(Act.Ready));
             }
@@ -36,7 +36,7 @@ namespace Game28.Tests
         {
             TableSession session = null;
             var kinds = new[] { TableSession.SeatKind.Human, TableSession.SeatKind.Bot, TableSession.SeatKind.Bot, TableSession.SeatKind.Bot };
-            session = new TableSession(kinds, new[] { "You", "Lena", "Asha", "Marco" }, () => RuleSet.Standard(), 5) { Wait = NoWait, TurnSeconds = 0.0005f };
+            session = new TableSession(kinds, new[] { "You", "Lena", "Asha", "Marco" }, () => RuleSet.Standard(), 5) { Wait = NoWait };
             var rec = new Recorder(() => session);
             rec.Send = a => session.Submit(0, a);
             session.AddListener(0, rec);

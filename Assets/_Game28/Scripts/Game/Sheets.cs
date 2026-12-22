@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Game28.Game
 {
-    /// <summary>Rule presets: built in (Standard, Relaxed) plus named custom ones, saved on the device.</summary>
+    /// <summary>Rule presets: built in (Standard) plus named custom ones, saved on the device.</summary>
     public static class PresetStore
     {
         [Serializable]
@@ -34,7 +34,6 @@ namespace Game28.Game
         public static IEnumerable<Saved> All()
         {
             yield return new Saved { name = "Standard", rules = RuleSet.Standard() };
-            yield return new Saved { name = "Relaxed", rules = RuleSet.Relaxed() };
             foreach (var s in bag.items) yield return s;
         }
 
@@ -52,12 +51,22 @@ namespace Game28.Game
                 // the mode is chosen per game: older saves carried no mode
                 Current.Mode = MatchMode.Multi;
                 foreach (var item in bag.items) if (item.rules != null) item.rules.Mode = MatchMode.Multi;
+                // the opening bid and "must cut" are fixed now; older saves carried 15 or 16 and "may cut"
+                Normalize(Current);
+                foreach (var item in bag.items) if (item.rules != null) Normalize(item.rules);
             }
             catch (Exception)
             {
                 bag = new Bag();
                 Current = RuleSet.Standard();
             }
+        }
+
+        static void Normalize(RuleSet r)
+        {
+            r.MinBid = 14;
+            r.MustCutAfterAsk = true;
+            r.MinOvercall = r.OvercallFloor;
         }
 
         public static void SaveCurrent()
@@ -156,9 +165,34 @@ namespace Game28.Game
         /// <summary>Sheets that have their own event sounds (bidding, the round result) skip the open and close whoosh.</summary>
         protected bool Silent;
 
+        // ---- one dialog at a time ---------------------------------------------------------------------------------------------------------------
+
+        /// <summary>What a dialog is. A bigger rank wins: when it opens it closes every open dialog of a smaller rank, so two dialogs never lie on top of each other.</summary>
+        public const int RankPlayer = 0, RankTable = 1, RankTableGone = 2;
+
+        /// <summary>0 a dialog the player opened (menu, rules, settings, chat, a lobby step), 1 something that happens at the table (the bid bar, an
+        /// event, the round result), 2 the table is gone (the host left, the connection failed).</summary>
+        protected virtual int Standing => RankPlayer;
+
+        static readonly List<Sheet> every = new List<Sheet>();
+
+        /// <summary>Whether a dialog of this rank may open while dialogs of these ranks are open. Something that happens at the table never opens
+        /// over the "table is gone" dialog; the player's own dialogs are not held back here (a button on the dialog that is open decides what comes next).</summary>
+        public static bool MayOpen(int rank, IEnumerable<int> openRanks) => rank != RankTable || !openRanks.Contains(RankTableGone);
+
+        /// <summary>The open dialogs that must close for one of this rank to open: every smaller rank.</summary>
+        public static bool MustClose(int openRank, int rank) => openRank < rank;
+
+        IEnumerable<Sheet> OpenOthers()
+        {
+            every.RemoveAll(s => s.Root == null); // dialogs of an earlier theme build are gone
+            return every.Where(s => s != this && s.Root.gameObject.activeSelf).ToList();
+        }
+
         protected Sheet(Transform parent, ArtLibrary art, string name, float scrimAlpha)
         {
             Art = art;
+            every.Add(this);
             Root = UIKit.NewRect(name, parent);
             UIKit.Fill(Root);
             group = Root.gameObject.AddComponent<CanvasGroup>();
@@ -232,6 +266,9 @@ namespace Game28.Game
 
         public virtual void Show()
         {
+            var others = OpenOthers().ToList();
+            if (!MayOpen(Standing, others.Select(s => s.Standing))) return;
+            foreach (var s in others) if (MustClose(s.Standing, Standing)) s.Hide();
             if (!Silent && !Root.gameObject.activeSelf) Fx.SheetOpen();
             Root.gameObject.SetActive(true);
             Root.SetAsLastSibling();
@@ -332,8 +369,8 @@ namespace Game28.Game
             }
 
             float y = 0;
-            AddRule("Minimum bid", "Lowest opening bid", new[] { "14", "15", "16" }, cur.MinBid - 14, i => { cur.MinBid = 14 + i; }, ref y);
-            AddRule("After asking for trump", "Holding a trump, you…", new[] { "Must cut", "May cut" }, cur.MustCutAfterAsk ? 0 : 1, i => { cur.MustCutAfterAsk = i == 0; }, ref y);        }
+            AddRule("Minimum overcall bid", "Lowest Stage 2 overcall", new[] { "22", "23", "24" }, cur.OvercallFloor - RuleSet.DefaultMinOvercall, i => { cur.MinOvercall = RuleSet.DefaultMinOvercall + i; }, ref y);
+        }
 
         void AddRule(string label, string sub, string[] options, int selected, Action<int> set, ref float y)
         {

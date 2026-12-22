@@ -107,6 +107,7 @@ namespace Game28.EditorTools
         [MenuItem("Game28/Parity Sheet/Welcome Age")] static void SheetL21() => EditorPrefs.SetInt("g28.paritysheet", 21);
         [MenuItem("Game28/Parity Sheet/Welcome Privacy")] static void SheetL22() => EditorPrefs.SetInt("g28.paritysheet", 22);
         [MenuItem("Game28/Parity Sheet/Quick Chat")] static void SheetL23() => EditorPrefs.SetInt("g28.paritysheet", 23);
+        [MenuItem("Game28/Parity Sheet/Overlap Check")] static void SheetOverlap() => EditorPrefs.SetInt("g28.paritysheet", 90);
         [MenuItem("Game28/Parity Sheet/Settings")] static void SheetL24() => EditorPrefs.SetInt("g28.paritysheet", 24);
         [MenuItem("Game28/Reset Profile (show welcome)")] static void ResetProfile() { UnityEngine.PlayerPrefs.DeleteKey("g28.age"); UnityEngine.PlayerPrefs.DeleteKey("g28.consent"); UnityEngine.PlayerPrefs.Save(); }
         [MenuItem("Game28/Parity Sheet/Variant A")] static void VarA() => EditorPrefs.SetInt("g28.parityvar", 0);
@@ -308,6 +309,21 @@ namespace Game28.EditorTools
             var regular = MakeFont("JosefinSans-Regular");
             MakeFont("Limelight-Regular");
             MakeFont("AlfaSlabOne-Regular");   // the title sign on the start screen, in every theme
+
+            // the Velvet Room: Jost for everything. Medium is the body weight and carries SemiBold (600, the turn hint) and Bold as its heavier
+            // weights; SemiBold (numbers and titles) carries Bold for FontStyles.Bold.
+            var jBold = MakeFont("Jost-Bold");
+            var jSemi = MakeFont("Jost-SemiBold");
+            var jMed = MakeFont("Jost-Medium");
+            MakeFont("Jost-Regular");
+            if (jMed != null && jSemi != null && jBold != null)
+            {
+                jMed.fontWeightTable[6].regularTypeface = jSemi;
+                jMed.fontWeightTable[7].regularTypeface = jBold;
+                jSemi.fontWeightTable[7].regularTypeface = jBold;
+                EditorUtility.SetDirty(jMed);
+                EditorUtility.SetDirty(jSemi);
+            }
             MakeFaceMaterial();
 
             // the other three tables: Heirloom (Manrope + Playfair Display Black Italic), Tournament (Archivo) and Observatory (Manrope + Marcellus)

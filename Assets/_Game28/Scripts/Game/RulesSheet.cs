@@ -308,7 +308,7 @@ namespace Game28.Game
             {
                 "Game points go to the bidding team if it makes its bid, and to the other team if it misses.",
                 "First team to " + Hl("15") + " wins the match.",
-                "Tables differ, so open " + Hl("House rules") + " to set the minimum bid and cutting.",
+                "Tables differ, so open " + Hl("House rules") + " to set the lowest Stage 2 overcall bid.",
             };
         }
 

@@ -51,7 +51,7 @@ namespace Game28.Game
             new ThemeDef
             {
                 Key = "deco", Index = 0, Name = "Velvet Room", Blurb = "Oxblood velvet, black lacquer and a brass-inlaid rail.",
-                BackKey = "back_artdeco", UiFont = "JosefinSans-Regular", DispFont = "Limelight-Regular",
+                BackKey = "back_artdeco", UiFont = "Jost-Medium", DispFont = "Jost-SemiBold",
                 HudTop = H("22080D"), HudBottom = H("140407"), Line = H("B8893A"), Fg = H("F3E3C0"), Dim = H("C7A774"),
                 Acc = H("E2B65A"), AccFg = H("2A0A10"), TeamA = H("E2B65A"), TeamB = H("66B9A3"),
                 Chip = Rgba(14, 3, 5, 0.78f), Slot = Rgba(242, 214, 150, 0.45f),

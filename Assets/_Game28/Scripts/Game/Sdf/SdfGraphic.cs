@@ -69,6 +69,15 @@ namespace Game28.Game
             SetVerticesDirty();
         }
 
+        /// <summary>Changes the border colour and width (the turn cue breathes the turn pill's border with it).</summary>
+        public void SetLine(Color c, float width)
+        {
+            if (lineColor == c && Mathf.Approximately(lineWidth, width)) return;
+            lineColor = c;
+            lineWidth = width;
+            SetVerticesDirty();
+        }
+
         public void SetTexture(Texture t)
         {
             tex = t;

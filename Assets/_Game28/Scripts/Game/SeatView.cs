@@ -35,7 +35,7 @@ namespace Game28.Game
         TextMeshProUGUI nameTxt, tagTxt, bubbleTxt;
         SdfGraphic nameChip, tagChip, bubbleBg;
         readonly RectTransform[] fan = new RectTransform[3];
-        RectTransform bubble, dealerRt;
+        RectTransform bubble, bubbleTail, dealerRt;
         CanvasGroup bubbleGroup;
         Coroutine bubbleRoutine;
         Motion.Spring lift = new Motion.Spring(0f, 300f, 1f);
@@ -232,6 +232,15 @@ namespace Game28.Game
             bc.overrideSorting = true;
             bc.sortingOrder = 19;
             bc.additionalShaderChannels = AdditionalCanvasShaderChannels.TexCoord1 | AdditionalCanvasShaderChannels.TexCoord2 | AdditionalCanvasShaderChannels.TexCoord3;
+            // the small tail, for a bubble that sits above the turn pill (your own messages)
+            bubbleTail = Sdf.Rounded(bubble, "Tail", Theme.Paper, L.C(0.3f)).rectTransform;
+            bubbleTail.SetSiblingIndex(1);
+            bubbleTail.anchorMin = bubbleTail.anchorMax = new Vector2(0.5f, 0f);
+            bubbleTail.pivot = new Vector2(0.5f, 0.5f);
+            bubbleTail.sizeDelta = new Vector2(L.C(2.6f), L.C(2.6f));
+            bubbleTail.localEulerAngles = new Vector3(0f, 0f, 45f);
+            bubbleTail.anchoredPosition = Vector2.zero;
+            bubbleTail.gameObject.SetActive(false);
             bubble.gameObject.SetActive(false);
         }
 
@@ -322,15 +331,29 @@ namespace Game28.Game
             Rt.anchoredPosition += new Vector2(0f, y);
         }
 
-        public void Say(string text)
+        /// <summary>
+        /// A quick-chat phrase as a bubble. Normally it sits beside the avatar. With <paramref name="above"/> it sits centred at that spot
+        /// (relative to this seat) with its tail pointing down: your own seat uses it to put the phrase above the turn pill instead of on top of it.
+        /// </summary>
+        public void Say(string text, Vector2? above = null)
         {
             if (bubbleRoutine != null) Tw.Stop(bubbleRoutine);
             bubbleTxt.text = text;
             float width = Mathf.Clamp(bubbleTxt.GetPreferredValues(text).x + 40f, L.C(12f), L.C(40f));
             bubble.sizeDelta = new Vector2(width, L.C(8f));
-            float side = spec.BubbleSide == 0f ? 1f : spec.BubbleSide;
-            bubble.pivot = new Vector2(side > 0f ? 0f : 1f, 0.5f);
-            bubble.anchoredPosition = new Vector2(side * L.C(7.6f), 0f);
+            if (above.HasValue)
+            {
+                bubble.pivot = new Vector2(0.5f, 0f);
+                bubble.anchoredPosition = above.Value;
+                bubbleTail.gameObject.SetActive(true);
+            }
+            else
+            {
+                float side = spec.BubbleSide == 0f ? 1f : spec.BubbleSide;
+                bubble.pivot = new Vector2(side > 0f ? 0f : 1f, 0.5f);
+                bubble.anchoredPosition = new Vector2(side * L.C(7.6f), 0f);
+                bubbleTail.gameObject.SetActive(false);
+            }
             bubble.gameObject.SetActive(true);
             bubble.SetAsLastSibling();
             bubbleRoutine = Tw.Start(BubbleRoutine());

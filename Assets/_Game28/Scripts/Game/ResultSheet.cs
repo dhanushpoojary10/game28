@@ -72,6 +72,8 @@ namespace Game28.Game
         IList<ReadySeat> lastReady;
         float scoreY;
 
+        protected override int Standing => RankTable;
+
         public ResultSheet(Transform parent, ArtLibrary art) : base(parent, art, "ResultSheet")
         {
             Silent = true;

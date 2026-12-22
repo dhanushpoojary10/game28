@@ -51,6 +51,8 @@ namespace Game28.Game
             Current = this;
         }
 
+        protected override int Standing => RankTable;
+
         /// <summary>Shows the dialog and waits until the time is up or the player taps. <paramref name="quick"/> (a computer playing all seats) keeps it short.</summary>
         public IEnumerator Tell(string eyebrowText, string titleText, string message, Card? card, float seconds, bool quick = false)
         {

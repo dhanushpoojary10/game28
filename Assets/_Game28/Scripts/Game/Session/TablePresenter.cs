@@ -43,7 +43,7 @@ namespace Game28.Game
         /// <summary>Where "someone dropped out" and "someone is back" appear.</summary>
         public TableNotice Notice;
         int[] cardsLeft = new int[4];
-        int bidder = -1, highBid, target, bidderTeam = -1, turnSeat = -1, announcedTurn = -1, roundNo = 1;
+        int bidder = -1, highBid, target, bidderTeam = -1, turnSeat = -1, roundNo = 1;
         int trumpSuit = -1;
         int contract, sitOut = -1;   // Game28.Core.Contract of this round, and in Thani the partner whose cards are out of play
         int[] tricks = new int[2];   // tricks won per real team
@@ -53,13 +53,21 @@ namespace Game28.Game
         int bidStage = 1;         // 1 = first call, 2 = overcall round
         bool choosingTrump;
         bool lookBeat, lookSkip;  // the pause after the deal, to look at your cards before the bidding opens
-        Coroutine timerCo;
+        Coroutine timerCo;            // the 30-second reminder
+        bool reminderShown;
+        Action<bool> reminderShow;
+        string cuedTurn = "", remindedTurn = "", lastHint = "";   // the turns that already had their cue and their reminder, and the hint to put back
         int[] points = new int[2], matchPoints = new int[2];
         int gameTo = RuleSet.HouseGameTo;
         bool single; // Single Round: one deal, a win or a loss, no game points
         readonly List<Card> myHand = new List<Card>();
         readonly List<KeyValuePair<int, Card>> trick = new List<KeyValuePair<int, Card>>();
         HashSet<Card> legal = new HashSet<Card>();
+        // A card you tapped on a shared table: it is already flying to the table while the host decides (the reply can take a second online).
+        CardView pendingView;
+        bool pendingLanded;
+        Coroutine pendingFly;
+        string myTurnKey = "";
 
         public TablePresenter(MonoBehaviour host, TableView table, BidSheet bidSheet, ResultSheet resultSheet, ArtLibrary art, int localSeat, bool auto)
         {
@@ -96,34 +104,54 @@ namespace Game28.Game
             Send?.Invoke(a);
         }
 
-        // ---------------------------------------------------------------- turn timer
+        // ------------------------------------------------------- your turn: the cue and the 30-second reminder
 
-        /// <summary>Counts down the seconds this player has to choose (shared tables). <paramref name="show"/> draws the number.</summary>
-        void StartTimer(float seconds, Action<int> show)
+        /// <summary>How long a person thinks before the friendly reminder shows, and how long it stays. There is no time limit: nobody is ever played for.</summary>
+        public static float ReminderAfterSeconds = 30f, ReminderShownSeconds = 4f;
+
+        /// <summary>
+        /// Your turn begins. The sound, the buzz, the glow and the "YOUR TURN" chip happen once per turn (<paramref name="key"/> names the turn, so asking for trump,
+        /// a refresh or a re-sync of the same turn does not repeat them). Returns true when this turn is new.
+        /// </summary>
+        bool StartMyTurn(string key, bool glow, Action<bool> remind)
         {
-            StopTimer();
-            if (seconds <= 0f) return;
-            timerCo = host.StartCoroutine(CountDown(seconds, show));
+            StopReminder();
+            bool fresh = cuedTurn != key;
+            cuedTurn = key;
+            if (glow) table.Cue.Set(true, fresh);
+            if (fresh) Fx.YourTurn();
+            if (Shared && !auto && remindedTurn != key) timerCo = host.StartCoroutine(Remind(key, remind));
+            return fresh;
         }
 
-        void StopTimer()
+        /// <summary>After 30 seconds, once per turn: a soft line saying it is still your turn. Nothing is played, and no sound or buzz.</summary>
+        IEnumerator Remind(string key, Action<bool> show)
+        {
+            float end = Time.unscaledTime + ReminderAfterSeconds;
+            while (Time.unscaledTime < end) yield return null;
+            remindedTurn = key;
+            reminderShown = true;
+            reminderShow = show;
+            show(true);
+            end = Time.unscaledTime + ReminderShownSeconds;
+            while (Time.unscaledTime < end) yield return null;
+            reminderShown = false;
+            show(false);
+            timerCo = null;
+        }
+
+        void StopReminder()
         {
             if (timerCo != null) host.StopCoroutine(timerCo);
             timerCo = null;
-            bidSheet.SetTimeLeft(-1);
+            if (reminderShown) { reminderShown = false; reminderShow?.Invoke(false); }
         }
 
-        static IEnumerator CountDown(float seconds, Action<int> show)
+        /// <summary>Your turn is over (or was never yours): the glow fades and the reminder is cancelled.</summary>
+        void StopTimer()
         {
-            float end = Time.unscaledTime + seconds;
-            int last = -1;
-            while (true)
-            {
-                int left = Mathf.Max(0, Mathf.CeilToInt(end - Time.unscaledTime));
-                if (left != last) { last = left; show(left); }
-                if (left <= 0) yield break;
-                yield return null;
-            }
+            StopReminder();
+            table.Cue.Set(false);
         }
 
         /// <summary>The seat this phone plays.</summary>
@@ -133,7 +161,7 @@ namespace Game28.Game
         public void ShowChat(int seat, string text)
         {
             if (seat < 0 || seat > 3 || string.IsNullOrEmpty(text)) return;
-            table.Seats[V(seat)].Say(text);
+            table.Say(V(seat), text);
         }
 
         public int MatchYou => matchPoints[local & 1];
@@ -238,7 +266,7 @@ namespace Game28.Game
                         table.Hand.Rt.gameObject.SetActive(false); // the cards are in the dock while you choose
                         Action<Card> pickTrump = c => SendAction(PlayerAction.Trump(c));
                         bidSheet.ShowTrump(e.highBid, choices, pickTrump);
-                        StartTimer(e.timeLimit, bidSheet.SetTimeLeft);
+                        StartMyTurn("k" + e.dealNo + ":" + e.highBid + ":" + e.contract, false, bidSheet.SetReminder);   // the sheet itself shows it is your turn: the sound and the buzz, no glow
                         if (Scripted) host.StartCoroutine(Later(0.6f, () => pickTrump(choices[rng.Next(choices.Count)])));
                     }
                     break;
@@ -257,9 +285,11 @@ namespace Game28.Game
                 case Ev.TrumpRevealed: yield return TrumpRevealed(e); break;
                 case Ev.CardPlayed: yield return CardPlayed(e); break;
                 case Ev.TrickWon: yield return TrickWon(e); break;
-                case Ev.Say: table.Seats[V(e.seat)].Say(e.text); break;
+                case Ev.Say: table.Say(V(e.seat), e.text); break;
                 case Ev.RoundEnd: RoundEnd(e); break;
-                case Ev.Rejected: myTurn = true; break; // the session refused the move: choose again
+                case Ev.Rejected:   // the session refused the move: choose again
+                    if (pendingView != null) TakeBackCard(); else myTurn = true;
+                    break;
                 case Ev.ReadyState: if (Shared) resultSheet.SetReady(ReadySeats(e.readies)); break;
                 case Ev.SeatChanged:
                     if (Notice != null && e.seat != local)
@@ -360,7 +390,7 @@ namespace Game28.Game
             table.Hand.Rt.gameObject.SetActive(true);
 
             // a pause to look at your four cards before the bidding opens
-            table.SetHint((e.dealer == local ? "You deal" : names[e.dealer] + " deals") + ". Look at your first four cards, then bid.");
+            table.SetHint((e.dealer == local ? "You deal" : names[e.dealer] + " deals") + ". Look at your cards, then bid.");
             yield return LookAtYourCards();
         }
 
@@ -400,7 +430,7 @@ namespace Game28.Game
             // your own face-down trump card stays in your hand, marked TRUMP; nobody else is ever sent it
             table.Hand.SetCards(myHand, true, true, e.hidden >= 0 ? CardCode.To(e.hidden) : (Card?)null);
             table.SetTurn(0, "Your hand");
-            table.SetHint("Your last four cards. Look at all eight, then the overcall round opens.");
+            table.SetHint("Last four cards. Look at all eight, then overcall.");
             Tw.Start(Fx.DealBurst(4, 0f));
             table.Banner(names[holder] + " bid " + highBid + ". Trump is hidden.", 2.2f);
             RefreshSeats(e.type);
@@ -461,7 +491,7 @@ namespace Game28.Game
                 table.SetPillVisible(false); // the turn pill sits behind the bar; on a see-through bar its text would ghost through
                 bidSheet.Show();
                 bidSheet.ShowBidControls(choose);
-                StartTimer(e.timeLimit, bidSheet.SetTimeLeft);
+                StartMyTurn("b" + e.dealNo + ":" + e.stage + ":" + e.seat, false, bidSheet.SetReminder);
                 if (Scripted)
                 {
                     var info = BidInfo.From(e);
@@ -507,6 +537,7 @@ namespace Game28.Game
 
         IEnumerator PlayStart(TableEvent e)
         {
+            pendingView = null;
             table.ClearSeatBids();
             table.SetDim(false);
             table.SetPillVisible(true);
@@ -558,11 +589,15 @@ namespace Game28.Game
                 UIKit.SetLabel(table.AskBtn, e.seat == bidder ? "Show trump" : "Ask for trump");   // the bidder opens their own trump
                 table.AskBtn.gameObject.SetActive(e.canAsk);
                 table.SetTurn(0, "Your turn");
-                table.SetHint(HumanHint(moves, e.canAsk));
-                bool fresh = announcedTurn != e.turnId;
-                if (fresh) { announcedTurn = e.turnId; Fx.YourTurn(); } // once per turn, not again after asking for trump
+                lastHint = HumanHint(moves, e.canAsk);
+                table.SetHint(lastHint);
+                myTurnKey = "t" + e.dealNo + ":" + e.turnId;
+                bool fresh = StartMyTurn(myTurnKey, true, on =>
+                {
+                    if (on) table.SetHint("<color=#E2B65A><b>Still your turn.</b></color> Take your time.");
+                    else if (myTurn) table.SetHint(lastHint);
+                }); // once per turn, not again after asking for trump
                 myTurn = true;
-                StartTimer(e.timeLimit, secs => table.SetTurn(0, "Your turn · " + secs));
                 if (Scripted) host.StartCoroutine(ScriptedTurn(moves, e.canAsk, fresh));
                 return;
             }
@@ -596,6 +631,7 @@ namespace Game28.Game
                 table.SetHint("");
                 table.Hand.SetLegal(null);
                 SendAction(PlayerAction.Play(cv.Card));
+                if (Shared && !cv.Marked) pendingFly = host.StartCoroutine(FlyAhead(cv));
                 return;
             }
             Fx.Refused();
@@ -605,18 +641,18 @@ namespace Game28.Game
         string HumanHint(List<Card> moves, bool canAsk)
         {
             const string on = "<color=#E2B65A>";
-            if (myHand.Count == 0) return on + "<b>Your last card.</b></color> It is your trump card. Playing it shows the trump.";
+            if (myHand.Count == 0) return on + "<b>Your last card</b></color> is your trump.";
             if (trick.Count == 0)
             {
                 bool trumpBarred = !trumpRevealed && bidder == local && moves.Count < myHand.Count;
                 return trumpBarred
-                    ? on + "<b>Your lead.</b></color> Trump stays hidden. Lead another suit."
+                    ? on + "<b>Your lead.</b></color> Lead any suit but trump."
                     : on + "<b>Your lead.</b></color> Play any card.";
             }
             var leadSuit = trick[0].Value.Suit;
             string lead = leadSuit.ToString();
             if (canAsk) return "No " + lead + ". " + on + "<b>Discard, or " + (bidder == local ? "show." : "ask.") + "</b></color>";   // the chip beside it says what to ask for, and keeps this short enough for the pill
-            if (moves.All(c => c.Suit == leadSuit)) return on + "<b>Your turn.</b></color> Follow " + lead + ".";
+            if (moves.All(c => c.Suit == leadSuit)) return on + "<b>Follow " + lead + ".</b></color> You must play that suit.";
             if (trumpRevealed && moves.All(c => (int)c.Suit == trumpSuit) && moves.Count < myHand.Count)
                 return "Trump is " + (Suit)trumpSuit + ". " + on + "<b>You must play one.</b></color>";
             if (!trumpRevealed) return "No " + lead + " left. " + on + "<b>Discard a card.</b></color>";
@@ -665,14 +701,80 @@ namespace Game28.Game
         /// <summary>"Jack of Hearts": a card in words, for the banners.</summary>
         static string CardName(Card c) => c.Rank + " of " + c.Suit;
 
+        /// <summary>
+        /// On a shared table the host decides every move, and over the internet its reply takes a moment. A dragged card is already on the table by
+        /// then; a tapped one would sit in the hand until the reply came. So a tapped card starts its flight at once, and the host's answer only
+        /// confirms it (<see cref="CardPlayed"/>) or sends it back (<see cref="Ev.Rejected"/>). The rules are still decided only by the host.
+        /// </summary>
+        IEnumerator FlyAhead(CardView cv)
+        {
+            pendingView = cv;
+            pendingLanded = false;
+            cv.SetMode(CardView.State.Normal);
+            cv.Rt.SetParent(table.Overlay, true);   // above the hand, like every card on its way to the table
+            var slot = table.Slots[V(local)];
+            yield return cv.Fly(slot.position, slot.eulerAngles.z, TableView.TrickScale, 0.3f);
+            pendingLanded = true;
+            Fx.CardLand(true);
+        }
+
+        /// <summary>The host refused the card that was flying ahead: it goes back to the hand and the turn is yours again.</summary>
+        void TakeBackCard()
+        {
+            var cv = pendingView;
+            if (pendingFly != null) host.StopCoroutine(pendingFly);
+            pendingFly = null;
+            pendingView = null;
+            if (cv != null)
+            {
+                cv.Rt.SetParent(table.Hand.Rt, true);
+                cv.MoveLocal(cv.HomePos, cv.HomeRot, cv.HomeScale, 0.2f);
+            }
+            myTurn = true;
+            table.Hand.SetLegal(legal);
+            table.SetHint(lastHint);
+            table.Cue.Set(true, false);
+        }
+
+        /// <summary>A different card was played for you than the one that flew ahead (for example by Skip): that card goes back to the hand unnoticed.</summary>
+        void TakeBackCardQuietly()
+        {
+            var cv = pendingView;
+            if (pendingFly != null) host.StopCoroutine(pendingFly);
+            pendingFly = null;
+            pendingView = null;
+            if (cv == null) return;
+            cv.Rt.SetParent(table.Hand.Rt, true);
+            cv.MoveLocal(cv.HomePos, cv.HomeRot, cv.HomeScale, 0.01f);
+        }
+
         IEnumerator CardPlayed(TableEvent e)
         {
             var card = CardCode.To(e.card);
             int seat = e.seat;
             trick.Add(new KeyValuePair<int, Card>(seat, card));
             CardView cv = null;
+            if (seat == local && pendingView != null && pendingView.Card == card)
+            {
+                // the card you tapped has been flying since you tapped: the host's reply confirms it
+                cv = pendingView;
+                pendingView = null;
+                pendingFly = null;
+                myTurn = false;
+                myHand.Remove(card);
+                table.AskBtn.gameObject.SetActive(false);
+                table.SetHint("");
+                table.Hand.SetLegal(null);
+                table.Hand.Release(cv);
+                cv.OnChosen = null;
+                trickViews.Add(cv);
+                while (!pendingLanded && cv != null) yield return null;
+                RefreshSeats(e.type);
+                yield break;
+            }
             if (seat == local)
             {
+                if (pendingView != null) TakeBackCardQuietly();
                 myTurn = false;
                 myHand.Remove(card);
                 table.AskBtn.gameObject.SetActive(false);

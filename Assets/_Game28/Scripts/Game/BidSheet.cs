@@ -31,7 +31,7 @@ namespace Game28.Game
         readonly SdfGraphic topChip, topDot, well;
         readonly TextMeshProUGUI eyebrow, topTxt;
         readonly CanvasGroup pickerGroup;
-        readonly TextMeshProUGUI bigNum, hint, timerTxt, trumpHint, pickHint, lockNote;
+        readonly TextMeshProUGUI bigNum, hint, trumpHint, pickHint, lockNote;
         readonly Button passBtn, goBtn, minus, plus, dealBtn, thaniBtn;
         readonly Vector2 pickHintPos, dealPos;
         bool thaniArmed; // the first tap on Thani asks "are you sure"; the second calls it
@@ -77,9 +77,8 @@ namespace Game28.Game
             topChip = Sdf.Rounded(bidGroup, "TopChip", SK.Mix(d.Sheet, d.Fg, 0.08f), 999f, SK.Alpha(d.Acc, 0.55f), 3f);
             SK.Place(topChip.rectTransform, X0 + CW - 300f, HeadY, 300f, HeadH);
             topDot = SK.Disc(topChip.transform, "Dot", 30f, HeadH * 0.5f, 20f, Theme.Team(0));
-            topTxt = SK.T(topChip.transform, "", SK.Q(Sp.Body), d.Fg, 52f, 0f, 240f, HeadH, TextAlignmentOptions.MidlineLeft, true);
+            topTxt = SK.T(topChip.transform, "", SK.Q(Sp.Label), d.Fg, 52f, 0f, 240f, HeadH, TextAlignmentOptions.MidlineLeft, true);
             topTxt.textWrappingMode = TextWrappingModes.NoWrap;
-            timerTxt = SK.T(chrome, "", SK.Q(Sp.Label), d.Dim, X0, HeadY, 130f, HeadH, TextAlignmentOptions.MidlineRight, true);
 
             // ---- your number: round minus and plus either side of a recessed well holding the big gold number
             minus = RoundBtn(bidGroup, X0, NumY + (NumH - RoundSize) * 0.5f, false, () => Step(-1));
@@ -88,10 +87,13 @@ namespace Game28.Game
             bigNum = SK.T(bidGroup, "18", SK.Q(11f), d.Acc, X0 + RoundSize + Gap, NumY + SK.Nudge(0f, 6f, -4f, -5f), CW - 2f * (RoundSize + Gap), NumH, TextAlignmentOptions.Midline, false, true);
 
             // ---- one short line under the number: what your team needs, or the one rule that applies
-            hint = SK.T(bidGroup, "", SK.Q(Sp.Body), d.Dim, X0, CapY, CW, CapH, TextAlignmentOptions.Midline, false);
+            hint = SK.T(bidGroup, "", SK.Q(Sp.Label), d.Dim, X0, CapY, CW, CapH, TextAlignmentOptions.Midline, false);
             hint.textWrappingMode = TextWrappingModes.Normal;
             hint.lineSpacing = 6f;
             hint.richText = true;
+            hint.enableAutoSizing = true;   // a long rule shrinks a little (never below 2.6) instead of running out of its box
+            hint.fontSizeMax = SK.Q(Sp.Label);
+            hint.fontSizeMin = SK.Q(2.6f);
 
             // ---- Pass (quiet) and Bid (the one bright button)
             passBtn = SK.Btn(bidGroup, art, "Pass", X0, ActY, HalfW, BtnH, SK.Kind.Btn, SK.Mix(d.Sheet, d.Fg, 0.09f), SK.Line, d.Fg, "Pass");
@@ -140,13 +142,15 @@ namespace Game28.Game
             Panel.anchoredPosition = new Vector2(0f, fromBottom);
         }
 
-        /// <summary>The seconds left to choose (shared tables), or -1 for none. Red for the last few.</summary>
-        public void SetTimeLeft(int seconds)
+        public const string ReminderText = "Still your turn. Take your time.";
+        const string TrumpHintText = "Tap a card to put it face down. Only you see it.";
+        string bidNote = "";
+
+        /// <summary>The friendly 30-second reminder: the sheet's one-line instruction says it is still your turn, until it is switched off again.</summary>
+        public void SetReminder(bool on)
         {
-            var d = Themes.Current;
-            if (seconds < 0) { timerTxt.text = ""; return; }
-            timerTxt.text = seconds + " s";
-            timerTxt.color = seconds <= 5 ? Theme.Coral : d.Dim;
+            if (trumpGroup.gameObject.activeSelf) trumpHint.text = on ? ReminderText : TrumpHintText;
+            else hint.text = on ? ReminderText : bidNote;
         }
 
         // ------------------------------------------------------------------ pieces
@@ -313,18 +317,19 @@ namespace Game28.Game
             string holder = info.HighBidder < 0 ? "" : (info.HighBidder == localSeat ? "You" : names[info.HighBidder]);
 
             // header: what this step is, and who holds the bid right now
-            eyebrow.text = thaniArmed ? "Single Hand" : stage2 ? "Overcall · " + Round.OvercallFrom + " to " + info.MaxBid : "Your bid";
+            eyebrow.text = thaniArmed ? "Single Hand" : stage2 ? "Overcall · " + info.MinimumBid + " to " + info.MaxBid : "Your bid";
             RefreshTopChip(holder);
 
             // the one line under the number
-            string take = "Your team needs " + B(value.ToString()) + " of the 28 points";
+            string take = "Your team needs " + B(value.ToString()) + " of 28 points";
             string note;
             if (thaniArmed)
                 note = B("Single Hand") + ": no trump, and you must win all 8 tricks yourself. Your partner plays too but must not win a trick. Tap Call it to confirm.";
             else if (stage2) note = (info.HighBidder == localSeat ? "You hold the bid · raise it with " + info.MinimumBid + " or more, or pass · " : "Overcall to take the bid · ") + take;
-            else if (info.HighBid == 0) note = (info.CanPass ? "No bids yet · " : "You open the bidding · at least " + info.MinBidRule + " · ") + take;
+            else if (info.HighBid == 0) note = (info.CanPass ? "No bids yet · " : "You open · at least " + info.MinBidRule + " · ") + take;
             else if (info.PartnerLocked) note = "Your partner holds the bid · raise it only with " + Scoring.HighBidFrom + " or more, or pass";
             else note = take;
+            bidNote = note;
             hint.text = note;
 
             if (!canBid)
@@ -357,9 +362,6 @@ namespace Game28.Game
             var tr = topTxt.rectTransform;
             tr.anchoredPosition = new Vector2(any ? 52f : pad, 0f);
             tr.sizeDelta = new Vector2(w - (any ? 52f : pad) - pad, HeadH);
-            // the countdown (shared tables) sits just left of the chip
-            var tm = timerTxt.rectTransform;
-            tm.anchoredPosition = new Vector2(X0 + CW - w - 150f, -HeadY);
         }
 
         void Choose(int amount)
@@ -400,6 +402,8 @@ namespace Game28.Game
             foreach (var c in trumpCards) if (c != null) UnityEngine.Object.Destroy(c.gameObject);
             trumpCards.Clear();
         }
+
+        protected override int Standing => RankTable;
 
         public override void Hide()
         {

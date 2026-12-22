@@ -81,7 +81,7 @@ namespace Game28.Game
             Ledge = H("5A3A10"), TileSub = H("4A1A1F"),
             LacquerTop = H("2E0C14"), LacquerBottom = H("12040A"), IconDeep = H("1A060B"), IconHover = H("45111C"),
             SignTop = H("B5233B"), SignBottom = H("5A0E1E"),
-            BoldFont = "JosefinSans-Bold", SemiFont = "JosefinSans-SemiBold",
+            BoldFont = "Jost-Bold", SemiFont = "Jost-SemiBold",
         };
 
         static MenuStyle Heirloom() => new MenuStyle

@@ -46,7 +46,7 @@ namespace Game28.Game
         public int decidedTeam = -1;   // the team already sure to win the round (0 or 1), or -1
         public bool skipped;           // RoundEnd: the round was finished early at the player's request
         public int hidden = -1;        // the bidder's own face-down trump card (only in the bidder's copy), or -1
-        public float timeLimit;        // seconds this seat has to choose (0: no limit)
+        public float timeLimit;        // not used any more (there is no turn limit); kept so phones on an older version still read the message
         public bool byPlay;            // trump revealed by playing the face-down card, not by asking
         public int trumpCard = -1;     // TrumpRevealed: the face-down card itself, now known to everybody, or -1
         public int[] points = new int[2], tricks = new int[2];

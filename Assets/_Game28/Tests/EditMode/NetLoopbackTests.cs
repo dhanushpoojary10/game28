@@ -20,7 +20,7 @@ namespace Game28.Tests
         public readonly List<string> Leaks = new List<string>();
         public readonly List<string> Results = new List<string>();
         public bool CheatOnce;
-        public int Rejections, Turns, Asks, HiddenSeen, Timeouts, RevealedCards, BadReveals, SingleEnds;
+        public int Asked, Rejections, Turns, Asks, HiddenSeen, Timeouts, RevealedCards, BadReveals, SingleEnds;
         public int OvercallsSeen, ThanisSeen, CancelsSeen, ThaniRounds, OwnCancelledCards;
         public bool NeverReady; // does not tap Ready after a round (a phone left on the result screen)
         public bool Silent; // never answers: the turn timer has to act for this seat
@@ -60,6 +60,7 @@ namespace Game28.Tests
                     decided = -1;
                     break;
                 case Ev.BidTurn:
+                    if (e.seat == Seat && e.controlled) Asked++;
                     if (e.seat != Seat || !e.controlled || Silent) break;
                     var info = BidInfo.From(e);
                     if (info.Stage == 2)
@@ -82,6 +83,7 @@ namespace Game28.Tests
                     if (e.cards != null && e.cards.Length == 8 && e.seat == Seat) OwnCancelledCards++; // the old holder gets its card back, nobody else is told which it was
                     break;
                 case Ev.TrumpChoice:
+                    if (e.seat == Seat && e.controlled) Asked++;
                     if (Silent) break;
                     if (e.seat == Seat && e.controlled)
                     {
@@ -102,6 +104,7 @@ namespace Game28.Tests
                 case Ev.TurnStart:
                     if (e.seat != Seat || !e.controlled) break;
                     Turns++;
+                    Asked++;
                     if (Silent) break;
                     var legal = CardCode.To(e.cards);
                     Assert.IsNotEmpty(legal, "a turn must come with the legal cards");
@@ -284,15 +287,26 @@ namespace Game28.Tests
         }
 
         [Test]
-        public void ASlowPlayerIsHelpedByTheTurnTimerAndTheMatchGoesOn()
+        public void ASlowPlayerIsNeverPlayedForAndTheOthersJustWait()
         {
             var t = Setup(2, 33);
-            t.Session.TurnSeconds = 0.0005f; // the phone never answers, so every one of its choices is made by the timer
-            t.Players[0].Silent = true;
-            Drive(t.Session.Run(), t.Pump, () => t.Host.Results.Count >= 3);
+            double now = 0;
+            t.Session.Seconds = () => now;
+            t.Players[0].Silent = true; // the phone never answers
+            var stack = new Stack<IEnumerator>();
+            stack.Push(t.Session.Run());
+            for (int i = 0; i < 400000 && stack.Count > 0; i++)
+            {
+                t.Pump();
+                now += 60; // a minute passes on every step: far beyond the old 30-second limit
+                var top = stack.Peek();
+                if (top.MoveNext()) { if (top.Current is IEnumerator inner) stack.Push(inner); }
+                else stack.Pop();
+            }
             for (int k = 0; k < 10; k++) t.Pump();
-            Assert.GreaterOrEqual(t.Host.Results.Count, 3, "rounds finished although one person never answered");
-            Assert.Greater(t.Players[0].Turns, 8, "the silent seat had its turns played for it");
+            Assert.GreaterOrEqual(t.Players[0].Asked, 1, "the silent seat was asked for a choice");
+            Assert.AreEqual(0, t.Host.Results.Count, "nothing was decided for the silent person, so no round could finish");
+            Assert.AreEqual(0, t.Players[0].Rejections);
             CollectionAssert.IsEmpty(t.Players[0].Leaks);
         }
 
@@ -300,11 +314,9 @@ namespace Game28.Tests
         public void APersonWhoNeverTapsReadyDoesNotStopTheTableForLongerThanTheDeadline()
         {
             var t = Setup(2, 41);
-            t.Session.TurnSeconds = 0.0005f;
             t.Session.ReadySeconds = 45f;
             double now = 0;
             t.Session.Seconds = () => now;
-            t.Players[0].Silent = true;
             t.Players[0].NeverReady = true;
             // the fake clock moves half a second on every step, so the 45 s deadline arrives after 90 steps
             Drive(t.Session.Run(), () => { t.Pump(); now += 0.5; }, () => t.Host.Results.Count >= 3);
@@ -317,11 +329,9 @@ namespace Game28.Tests
         public void WithNoDeadlineTheTableStillWaitsForEveryPerson()
         {
             var t = Setup(2, 43);
-            t.Session.TurnSeconds = 0.0005f;
             t.Session.ReadySeconds = 0f; // no deadline
             double now = 0;
             t.Session.Seconds = () => now;
-            t.Players[0].Silent = true;
             t.Players[0].NeverReady = true;
             var root = t.Session.Run();
             var stack = new Stack<IEnumerator>();

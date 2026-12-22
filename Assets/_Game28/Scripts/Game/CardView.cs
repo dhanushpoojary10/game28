@@ -141,7 +141,7 @@ namespace Game28.Game
             if (!winner)
             {
                 glow.Target = mode == State.Playable ? 1f : 0f;
-                glowBig.Target = 0f;
+                glowBig.Target = mode == State.Playable ? 0.55f : 0f;   // playable cards glow wide as well as along the edge
             }
             dim.Target = mode == State.Dimmed && !Marked ? 1f : 0f; // your own trump card is never greyed out
         }
@@ -169,8 +169,8 @@ namespace Game28.Game
             SetAlpha(glowA, Mathf.Clamp01(g1));
             SetAlpha(glowB, Mathf.Clamp01(g2));
             // brightness 1 -> .55 and saturation 1 -> .6 as the card dims
-            face.SetPrm(Mathf.Lerp(1f, 0.55f, d), Mathf.Lerp(1f, 0.6f, d));
-            back.SetPrm(Mathf.Lerp(1f, 0.55f, d), Mathf.Lerp(1f, 0.6f, d));
+            face.SetPrm(Mathf.Lerp(1f, 0.4f, d), Mathf.Lerp(1f, 0.5f, d));
+            back.SetPrm(Mathf.Lerp(1f, 0.4f, d), Mathf.Lerp(1f, 0.6f, d));
         }
 
         // ------------------------------------------------------------------ input

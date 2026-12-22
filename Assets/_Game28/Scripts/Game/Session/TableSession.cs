@@ -29,12 +29,9 @@ namespace Game28.Game
         int turnId;
         bool skipRound;
 
-        /// <summary>Seconds a person has to choose on their turn before the computer picks a safe move for them. 0 turns the timer off.</summary>
-        public float TurnSeconds;
-
         /// <summary>
         /// After a round, the seconds the table waits for every person to be ready. Then it goes on: a person who has not tapped Ready is counted
-        /// as ready, keeps their seat, and their turns are made for them by the turn timer until they act. 0 waits for ever (playing alone).
+        /// as ready, keeps their seat, and the table then waits for them on their turn for as long as it takes. 0 waits for ever (playing alone).
         /// </summary>
         public float ReadySeconds;
 
@@ -260,20 +257,14 @@ namespace Game28.Game
         }
 
         /// <summary>Takes the next action of a human seat that the check accepts. Refused actions are reported to that seat.</summary>
-        IEnumerator Await(int seat, Func<PlayerAction, bool> accept, Action<PlayerAction> taken, Func<PlayerAction> onTimeout = null)
+        IEnumerator Await(int seat, Func<PlayerAction, bool> accept, Action<PlayerAction> taken)
         {
-            var clock = System.Diagnostics.Stopwatch.StartNew();
+            // there is no time limit: a person who is still connected is waited for as long as it takes, and is never played for
             while (true)
             {
                 while (inbox[seat].Count == 0)
                 {
-                    if (!Human(seat)) yield break; // the player left; the computer takes over from here
-                    if (onTimeout != null && TurnSeconds > 0f && clock.Elapsed.TotalSeconds >= TurnSeconds)
-                    {
-                        var safe = onTimeout(); // too slow: the safe move is made for them
-                        if (safe != null && accept(safe)) { taken(safe); yield break; }
-                        clock.Restart();
-                    }
+                    if (!Human(seat)) yield break; // the player left (connection lost); the computer takes over from here
                     yield return null;
                 }
                 var a = inbox[seat].Dequeue();
@@ -326,8 +317,7 @@ namespace Game28.Game
                     e.minimumBid = Math.Min(r.MinimumBidFor(s), Round.MaxBid + 1); // over its own partner a seat may have less room (see Round.MinimumBidFor)
                     e.maxBid = Round.MaxBid;
                     e.partnerLocked = r.IsPartnerLocked(s);
-                    e.timeLimit = human ? TurnSeconds : 0f;
-                    return e;
+                                        return e;
                 });
                 yield return Settle();
                 int amount = 0;
@@ -336,8 +326,7 @@ namespace Game28.Game
                 {
                     yield return Await(s, a =>
                         (a.type == Act.Pass && r.TryPass(s)) || (a.type == Act.Bid && r.TryBid(s, a.amount)),
-                        a => { amount = a.type == Act.Bid ? a.amount : 0; done = true; },
-                        () => r.CanPass(s) ? PlayerAction.Bid(0) : PlayerAction.Bid(r.MinimumBidFor(s)));
+                        a => { amount = a.type == Act.Bid ? a.amount : 0; done = true; });
                 }
                 if (!done)
                 {
@@ -388,8 +377,7 @@ namespace Game28.Game
                     e.partnerLocked = r.IsPartnerLocked(s);
                     e.minimumBid = r.MinimumOvercallFor(s);
                     e.maxBid = Round.OvercallMax;
-                    e.timeLimit = human ? TurnSeconds : 0f;
-                    return e;
+                                        return e;
                 });
                 yield return Settle();
                 int amount = 0;
@@ -398,8 +386,7 @@ namespace Game28.Game
                 {
                     yield return Await(s, a =>
                         (a.type == Act.Pass && r.TryPassOvercall(s)) || (a.type == Act.Bid && r.TryOvercall(s, a.amount)) || (a.type == Act.Thani && r.TryCallThani(s)),
-                        a => { amount = a.type == Act.Bid ? a.amount : a.type == Act.Thani ? Round.ThaniCall : 0; done = true; },
-                        () => PlayerAction.Simple(Act.Pass)); // too slow: the safe move is to let the others have it
+                        a => { amount = a.type == Act.Bid ? a.amount : a.type == Act.Thani ? Round.ThaniCall : 0; done = true; });
                 }
                 if (!done)
                 {
@@ -453,7 +440,7 @@ namespace Game28.Game
 
         /// <summary>
         /// The high bidder lays a card face down: one of the first four after the first bid, one of all eight after an overcall. A computer
-        /// bidder (or a person who left or ran out of time) lays the card the computer would.
+        /// bidder (or a person who left) lays the card the computer would.
         /// </summary>
         IEnumerator ChooseTrump()
         {
@@ -467,14 +454,12 @@ namespace Game28.Game
                     var e = Base(Ev.TrumpChoice, bidder);
                     e.controlled = true;
                     if (k == bidder) e.cards = CardCode.Of(r.TrumpChoices(k));
-                    e.timeLimit = TurnSeconds;
                     return e;
                 });
                 yield return Settle();
                 yield return Await(bidder,
                     a => a.type == Act.Trump && (a.card >= 0 ? r.TrySetTrump(bidder, CardCode.To(a.card)) : r.TrySetTrump(bidder, (Suit)a.suit)),
-                    a => chose = true,
-                    () => PlayerAction.Trump(bots[bidder].ChooseTrumpCard(r, bidder))); // the safe choice: the computer's suit, its lowest card face down
+                    a => chose = true);
             }
             if (!chose)
             {
@@ -507,8 +492,7 @@ namespace Game28.Game
                         var e = Base(Ev.TurnStart, seat);
                         e.controlled = true;
                         e.turnId = turnId;
-                        e.timeLimit = TurnSeconds;
-                        if (k == seat)
+                            if (k == seat)
                         {
                             e.cards = CardCode.Of(legal.Cards);
                             e.canAsk = legal.CanAskTrump;
@@ -522,8 +506,7 @@ namespace Game28.Game
                         a.type == Act.Skip ? CanSkip(seat)
                         : a.type == Act.AskTrump ? r.CanAskTrump(seat)
                         : a.type == Act.Play && a.card >= 0 && legal.Cards.Contains(CardCode.To(a.card)),
-                        a => got = a,
-                        () => PlayerAction.Play(bots[seat].ChooseCard(r, seat, legal.Cards)));
+                        a => got = a);
                     if (got == null) break; // the player left: a computer plays this turn
 
                     if (got.type == Act.Skip)

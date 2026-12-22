@@ -129,7 +129,7 @@ namespace Game28.Game
     /// <summary>Vibration. Light taps for buttons and cards, firmer ones for game events. Android uses the system vibrator; iOS a small native plugin.</summary>
     public static class Haptics
     {
-        public enum Kind { Tick = 0, Light = 1, Medium = 2, Heavy = 3, Success = 4, Warning = 5 }
+        public enum Kind { Tick = 0, Light = 1, Medium = 2, Heavy = 3, Success = 4, Warning = 5, Turn = 6 }   // Turn: two soft ticks, 60 ms apart (your turn begins)
 
         const string PrefKey = "g28.haptics";
         static bool? enabled;
@@ -197,7 +197,7 @@ namespace Game28.Game
             if (!ok) return;
             try
             {
-                if (sdk >= 29 && kind != Kind.Success && kind != Kind.Warning && kind != Kind.Light)
+                if (sdk >= 29 && kind != Kind.Success && kind != Kind.Warning && kind != Kind.Light && kind != Kind.Turn)
                 {
                     // the phone's own tick / click / heavy-click effects feel crisper than a timed buzz
                     int id = kind == Kind.Tick ? 2 : kind == Kind.Medium ? 0 : 5;
@@ -211,6 +211,7 @@ namespace Game28.Game
                     {
                         case Kind.Success: e = effect.CallStatic<AndroidJavaObject>("createWaveform", new long[] { 0, 28, 55, 45 }, new int[] { 0, 160, 0, 255 }, -1); break;
                         case Kind.Warning: e = effect.CallStatic<AndroidJavaObject>("createWaveform", new long[] { 0, 40, 50, 40 }, new int[] { 0, 200, 0, 200 }, -1); break;
+                        case Kind.Turn: e = effect.CallStatic<AndroidJavaObject>("createWaveform", new long[] { 0, 22, 60, 22 }, new int[] { 0, 150, 0, 200 }, -1); break;
                         case Kind.Heavy: e = effect.CallStatic<AndroidJavaObject>("createOneShot", 38L, 255); break;
                         case Kind.Medium: e = effect.CallStatic<AndroidJavaObject>("createOneShot", 24L, 170); break;
                         case Kind.Light: e = effect.CallStatic<AndroidJavaObject>("createOneShot", 14L, 110); break;
@@ -220,6 +221,7 @@ namespace Game28.Game
                 }
                 else
                 {
+                    if (kind == Kind.Turn) { vibrator.Call("vibrate", new long[] { 0, 22, 60, 22 }, -1); return; }
                     vibrator.Call("vibrate", kind == Kind.Heavy || kind == Kind.Success ? 35L : kind == Kind.Tick ? 8L : 20L);
                 }
             }
@@ -286,7 +288,7 @@ namespace Game28.Game
         }
 
         // ---- turns, bids, trump
-        public static void YourTurn() { Snd("ui_turn", 0.55f); Haptics.Play(Haptics.Kind.Light); }
+        public static void YourTurn() { Snd("ui_turn", 0.55f); Haptics.Play(Haptics.Kind.Turn); }
         public static void Bid(bool mine) { Snd("bid_place", mine ? 0.85f : 0.55f, 0.03f); if (mine) Haptics.Play(Haptics.Kind.Medium); }
         public static void Pass(bool mine) { Snd("ui_toggle", mine ? 0.5f : 0.35f); if (mine) Haptics.Play(Haptics.Kind.Tick); }
         public static void TrumpReveal(bool mine) { Snd("trump_reveal", 0.85f); Haptics.Play(mine ? Haptics.Kind.Heavy : Haptics.Kind.Medium); }

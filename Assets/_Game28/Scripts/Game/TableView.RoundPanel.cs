@@ -76,7 +76,7 @@ namespace Game28.Game
 
             float by = RowY0 + 2f * RowStep + 1.8f;
             rpBid = RoundText("Bid", "", Sp.Eyebrow, Theme.TxtDim, RpPad, by, RpInner, 3f, TextAlignmentOptions.MidlineLeft);
-            rpNeed = RoundText("Need", "", 2.3f, Theme.Gold, RpPad, by + 3.2f, RpInner, 6.2f, TextAlignmentOptions.TopLeft, false, false, true);
+            rpNeed = RoundText("Need", "", 2.5f, Theme.Gold, RpPad, by + 3.2f, RpInner, 6.2f, TextAlignmentOptions.TopLeft, false, false, true);
             roundRt.gameObject.SetActive(false);
         }
 

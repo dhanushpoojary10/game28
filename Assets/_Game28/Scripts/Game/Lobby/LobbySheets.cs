@@ -622,6 +622,8 @@ namespace Game28.Game
     /// <summary>Screen 3b: an online table could not be opened or joined (no internet, or the server said no).</summary>
     public sealed class ProblemSheet : LobbySheet
     {
+        protected override int Standing => RankTableGone;
+
         public readonly Button BackBtn, RetryBtn;
         readonly TextMeshProUGUI message;
 
@@ -666,6 +668,8 @@ namespace Game28.Game
     /// <summary>Screen 7: the host left, so the match is over.</summary>
     public sealed class ClosedSheet : LobbySheet
     {
+        protected override int Standing => RankTableGone;
+
         public readonly Button HomeBtn;
         readonly TextMeshProUGUI hint;
 

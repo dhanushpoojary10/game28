@@ -159,7 +159,7 @@ namespace Game28.Game
             }
             hostSheet.SetOnline(false);
             roomCode = RoomCode.Encode(address, tcpHost.Port);
-            hostRoom = new HostRoom(tcpHost, DeviceId, friendsSheet.PlayerName, friendsSheet.Face) { Level = Difficulty.Level };
+            hostRoom = new HostRoom(tcpHost, DeviceId, friendsSheet.PlayerName, friendsSheet.Face) { Level = OnlineBotLevel };
             hostRoom.Changed += RefreshHostSheet;
             hostRoom.ChatHeard += OnChatHeard;
             beacon = new LanBeacon(friendsSheet.PlayerName, roomCode, tcpHost.Port, 1, null, GameMode.Single);
@@ -171,6 +171,9 @@ namespace Game28.Game
             hostSheet.Show();
         }
 
+        /// <summary>Computer seats at a table shared with friends (Same Wi-Fi or online) always play Expert, whatever level was picked for playing alone.</summary>
+        const BotLevel OnlineBotLevel = BotLevel.Expert;
+
         /// <summary>Opens a table through the internet: the code appears when the server has given one out.</summary>
         void StartHostingOnline(HostSnapshot resume = null)
         {
@@ -179,7 +182,7 @@ namespace Game28.Game
             resumeOffered = false;
             var host = new FirebaseHost(resume?.code, resume != null);
             onlineHost = host;
-            hostRoom = new HostRoom(host, DeviceId, resume != null ? SavedName() : friendsSheet.PlayerName, resume != null ? PlayerPrefs.GetInt(FaceKey, 0) : friendsSheet.Face) { Level = Difficulty.Level };
+            hostRoom = new HostRoom(host, DeviceId, resume != null ? SavedName() : friendsSheet.PlayerName, resume != null ? PlayerPrefs.GetInt(FaceKey, 0) : friendsSheet.Face) { Level = OnlineBotLevel };
             hostRoom.Changed += RefreshHostSheet;
             hostRoom.ChatHeard += OnChatHeard;
             roomCode = null;

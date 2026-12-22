@@ -30,7 +30,7 @@ namespace Game28.Game.Net
 
         public TableSession Session { get; private set; }
         /// <summary>The computer level for the computer seats (the host's choice).</summary>
-        public BotLevel Level = BotLevel.Intermediate;
+        public BotLevel Level = BotLevel.Expert;
         public bool Started => Session != null;
         public IReadOnlyList<Person> People => people;
         /// <summary>Someone joined, left or dropped out.</summary>
@@ -175,7 +175,7 @@ namespace Game28.Game.Net
             seatNames = names;
             seatFaces = faces;
 
-            Session = new TableSession(kinds, names, rules, seed, faces, Level) { TurnSeconds = 30f, ReadySeconds = OnlineTiming.ReadySeconds }; // people waiting for each other: a slow player is helped after 30 seconds
+            Session = new TableSession(kinds, names, rules, seed, faces, Level) { ReadySeconds = OnlineTiming.ReadySeconds }; // no turn limit: a person is waited for, never played for
             foreach (var p in people)
             {
                 if (p.Connection < 0) continue;
@@ -218,7 +218,7 @@ namespace Game28.Game.Net
             seatNames = (string[])snap.names.Clone();
             seatFaces = (int[])snap.faces.Clone();
             people[0].Name = seatNames[snap.hostSeat];
-            Session = new TableSession(kinds, seatNames, rules, seed, seatFaces, Level) { TurnSeconds = 30f, ReadySeconds = OnlineTiming.ReadySeconds };
+            Session = new TableSession(kinds, seatNames, rules, seed, seatFaces, Level) { ReadySeconds = OnlineTiming.ReadySeconds };
             Session.Restore(snap.dealer, snap.roundsPlayed, snap.points[0], snap.points[1]);
             Changed?.Invoke();
             return Session;

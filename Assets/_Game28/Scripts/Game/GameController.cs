@@ -277,11 +277,22 @@ namespace Game28.Game
             if (sheet == 1) ParityMenu(variant == 1);
             else if (sheet == 2) rulesSheet.Show();
             else if (sheet == 3 || sheet == 4) ParityBid(sheet == 4, variant == 1);
+            else if (sheet == 90) StartCoroutine(ParityOverlap());
             else if (sheet >= 5) ParityLobby(sheet);
 #endif
         }
 
 #if UNITY_EDITOR
+        /// <summary>Editor check of the one-dialog rule: the menu is open when the round ends, so only the result may be on screen afterwards.</summary>
+        System.Collections.IEnumerator ParityOverlap()
+        {
+            menuSheet.SetMatch(6, 11, 15, 4);
+            menuSheet.Show();
+            yield return new WaitForSecondsRealtime(1.2f);
+            resultSheet.Show(new[] { 19, 9 }, true, "Round 4 complete", "Round won!", "Game points: +1 for your team · match 7 - 5 of 15", false, false, null, () => { }, () => { }, "+1", true);
+            Debug.Log("[Game28] overlap check: menu open = " + menuSheet.IsOpen + ", result open = " + resultSheet.IsOpen);
+        }
+
         /// <summary>The menu as the design page shows it (variant 1: sound and haptics off, the leave question open).</summary>
         void ParityMenu(bool b)
         {

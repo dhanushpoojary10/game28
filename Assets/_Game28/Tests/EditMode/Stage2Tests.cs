@@ -101,6 +101,41 @@ namespace Game28.Tests
             Assert.AreEqual(8, round.CardsLeft(3));
         }
 
+        static Round HolderIs3With(RuleSet rules, int stage1Bid)
+        {
+            var round = new Round(rules, 0, DealA());
+            round.TryBid(1, 14); round.TryPass(2); round.TryPass(0); round.TryBid(3, stage1Bid);
+            Assert.IsTrue(round.TrySetTrump(3, Suit.Clubs));
+            return round;
+        }
+
+        [TestCase(22), TestCase(23), TestCase(24)]
+        public void TheHouseRuleRaisesTheLowestOvercall(int floor)
+        {
+            var rules = RuleSet.Standard(); rules.MinOvercall = floor;
+            var round = HolderIs3With(rules, 20);
+            round.TryPassOvercall(1); round.TryPassOvercall(2);
+            Assert.AreEqual(floor, round.MinimumOvercallFor(3));
+            if (floor > 22) Assert.IsFalse(round.TryOvercall(3, floor - 1), "below the table's lowest overcall");
+            Assert.IsTrue(round.TryOvercall(3, floor));
+        }
+
+        [Test]
+        public void ABidAboveTheHouseMinimumStillSetsTheFloor()
+        {
+            var rules = RuleSet.Standard(); rules.MinOvercall = 23;
+            var round = HolderIs3With(rules, 24);
+            round.TryPassOvercall(1); round.TryPassOvercall(2);
+            Assert.AreEqual(25, round.MinimumOvercallFor(3));
+        }
+
+        [TestCase(0, 22), TestCase(21, 22), TestCase(25, 24), TestCase(23, 23)]
+        public void AnOutOfRangeMinimumIsKeptInside22To24(int saved, int expected)
+        {
+            var rules = RuleSet.Standard(); rules.MinOvercall = saved;
+            Assert.AreEqual(expected, rules.OvercallFloor);
+        }
+
         [Test]
         public void TheStage1WinnerMayOvercallHimselfAndThenLaysANewTrumpCard()
         {

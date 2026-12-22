@@ -134,7 +134,11 @@ namespace Game28.Game
     {
         public RectTransform Root, Panel;
         public System.Action<float> Apply;
-        float cur;
+        float cur, held, keyboardSeen = -10f;
+
+        /// <summary>How long the sheet stays up after the keyboard disappears. Tapping a button on the sheet closes the keyboard the moment the finger
+        /// goes down; if the sheet then slides down at once, the button leaves from under the finger and the tap never lands.</summary>
+        const float Grace = 0.45f;
 
         /// <summary>The keyboard's height in screen pixels, or 0 when none is showing. Falls back to a typical share of the screen if the phone does not report it.</summary>
         static float KeyboardPx()
@@ -151,18 +155,22 @@ namespace Game28.Game
             float kb = KeyboardPx();
             if (kb > 0f)
             {
+                keyboardSeen = Time.unscaledTime;
                 float canvasH = Root.rect.height;
                 float kbCanvas = kb * canvasH / Screen.height;
                 float baseBottom = (canvasH - Panel.rect.height) * 0.5f; // where the panel's bottom edge sits with no lift
                 target = Mathf.Clamp(kbCanvas + 30f - baseBottom, 0f, Mathf.Max(0f, baseBottom - 45f));
+                held = target;
             }
+            else if (Time.unscaledTime - keyboardSeen < Grace) target = held;   // keyboard just closed: keep the sheet where the finger is
             cur = Mathf.Abs(cur - target) < 0.5f ? target : Mathf.Lerp(cur, target, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
             Apply(cur);
         }
 
         void OnDisable()
         {
-            cur = 0f;
+            cur = held = 0f;
+            keyboardSeen = -10f;
             Apply?.Invoke(0f);
         }
     }

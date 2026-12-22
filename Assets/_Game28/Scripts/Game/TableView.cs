@@ -99,6 +99,7 @@ namespace Game28.Game
 
             var stat = UIKit.Layer(Root, "Static", 10);
             var sunL = UIKit.Layer(Root, "Sunburst", 11);
+            var cueL = UIKit.Layer(Root, "TurnCue", 12);   // the glow of your turn: above the felt, below the cards
             var board = UIKit.Layer(Root, "Board", 12);
             var cards = UIKit.Layer(Root, "Cards", 13, true);
             var pillL = UIKit.Layer(Root, "PillBg", 14);
@@ -113,6 +114,7 @@ namespace Game28.Game
             BuildBoard(board);
             BuildCards(cards);
             BuildPill(pillL, pulseL, pillAvL);
+            Cue = TurnCue.Create(cueL, over, pillBg, pillBgRt, () => SkipBtn != null && SkipBtn.gameObject.activeSelf);
             BuildHud(hud);
             BuildBanner(over);
             Overlay = UIKit.NewRect("Flights", cards);
@@ -266,7 +268,7 @@ namespace Game28.Game
             pillBgRt = pillBg.rectTransform;
             pillRt = pillBgRt;
             pillTitle = UIKit.Display(UIKit.Txt(pillLayer, "PillTitle", "", L.C(3.6f), Theme.Gold, FontStyles.Bold, TextAlignmentOptions.Left));
-            pillHint = UIKit.Txt(pillLayer, "PillHint", "", L.C(2.7f), Theme.Txt, FontStyles.Normal, TextAlignmentOptions.Left);
+            pillHint = UIKit.Txt(pillLayer, "PillHint", "", L.C(3.1f), Theme.Txt, FontStyles.Normal, TextAlignmentOptions.Left);   // the instruction line: 3.1 cqw (it was 2.7)
             pillHint.richText = true;
             foreach (var t in new[] { pillTitle, pillHint }) t.textWrappingMode = TextWrappingModes.NoWrap;
 
@@ -379,10 +381,11 @@ namespace Game28.Game
             pillHint.fontSize = pillHintSize;
             float w1 = pillTitle.GetPreferredValues(pillTitle.text).x;
             float w2 = string.IsNullOrEmpty(turnHint) ? 0f : pillHint.GetPreferredValues(pillHint.text).x;
-            float rightMost = Mathf.Max(L.C(3.6f + 0.5f), L.C(ChipPad + ChipGap) + chipW);
+            // room for the Ask / Show chip is kept only while one is offered; otherwise the text may use the whole pill
+            float rightMost = AskBtn != null && AskBtn.gameObject.activeSelf ? Mathf.Max(L.C(3.6f + 0.5f), L.C(ChipPad + ChipGap) + chipW) : L.C(3.6f + 0.5f);
             float maxText = L.C(100f - 2f * 3f) - L.C(1.2f + 9f + 2.4f) - rightMost;
             if (w1 > maxText) { pillTitle.fontSize = pillTitleSize * Mathf.Max(0.7f, maxText / w1); w1 = Mathf.Min(maxText, pillTitle.GetPreferredValues(pillTitle.text).x); }
-            if (w2 > maxText) { pillHint.fontSize = pillHintSize * Mathf.Max(0.7f, maxText / w2); w2 = Mathf.Min(maxText, pillHint.GetPreferredValues(pillHint.text).x); }
+            if (w2 > maxText) { pillHint.fontSize = pillHintSize * Mathf.Max(0.8f, maxText / w2); w2 = Mathf.Min(maxText, pillHint.GetPreferredValues(pillHint.text).x); }
             pillTextW = Mathf.Max(w1, w2);
             PlacePill();
         }
@@ -395,7 +398,7 @@ namespace Game28.Game
             float e = actK * actK * (3f - 2f * actK);
             float rightPad = Mathf.Lerp(L.C(3.6f + 0.5f), L.C(ChipPad + ChipGap) + chipW, e);
             float widthPx = L.C(1.2f + 9f + 2.4f) + textW + rightPad;
-            float heightPx = L.C(11.9f);
+            float heightPx = L.C(12.6f);
             L.Top(pillBgRt, 50f, 143f);
             pillBgRt.sizeDelta = new Vector2(widthPx, heightPx);
 
@@ -409,8 +412,8 @@ namespace Game28.Game
 
             bool hasHint = !string.IsNullOrEmpty(turnHint);
             float tx = left + L.C(1.2f + 9f + 2.4f);
-            SetTextAt(pillTitle.rectTransform, tx, baseY + (hasHint ? L.C(1.7f) : 0f), textW + 4f, L.C(4.4f));
-            SetTextAt(pillHint.rectTransform, tx, baseY - L.C(1.75f), textW + 4f, L.C(3.4f));
+            SetTextAt(pillTitle.rectTransform, tx, baseY + (hasHint ? L.C(1.95f) : 0f), textW + 4f, L.C(4.4f));
+            SetTextAt(pillHint.rectTransform, tx, baseY - L.C(1.95f), textW + 4f, L.C(3.8f));
             pillHint.gameObject.SetActive(hasHint);
 
             // the dealer button rides on the pill's avatar whenever the pill shows the dealer (the other seats carry their own)
@@ -445,6 +448,21 @@ namespace Game28.Game
             r.sizeDelta = new Vector2(w, h);
             r.anchoredPosition = new Vector2(leftX, y);
         }
+
+        /// <summary>
+        /// A quick-chat phrase from the player at a screen position (0 is you). Others get a bubble beside their avatar; yours rises from the
+        /// turn pill into the free strip above it, so it never covers the instruction line.
+        /// </summary>
+        public void Say(int view, string text)
+        {
+            if (view != 0) { Seats[view].Say(text); return; }
+            var up = pillBgRt.anchoredPosition - Seats[0].Rt.anchoredPosition;   // both are top-anchored at the same point, so this is the pill's centre
+            up += new Vector2(0f, pillBgRt.rect.height * 0.5f + L.C(2.2f));
+            Seats[0].Say(text, up);
+        }
+
+        /// <summary>The turn cue: glow, pill border and "YOUR TURN" chip.</summary>
+        public TurnCue Cue { get; private set; }
 
         public void SetPillVisible(bool on)
         {
@@ -638,6 +656,7 @@ namespace Game28.Game
         {
             bool a = AskBtn.gameObject.activeSelf;
             bool changed = a != askOn;
+            if (changed) LayoutPill();   // the text may use the chip's room, or must give it up
             askOn = a;
             float target = a ? 1f : 0f;
             if (actK != target)
@@ -701,12 +720,13 @@ namespace Game28.Game
         void BuildBanner(Transform layer)
         {
             var banner = Look.Plaque(layer, "Banner", Look.Kind.Hud, Theme.Paper, Theme.PaperEdge, L.C(0.25f), null, 1.8f);
-            L.Top(banner.rectTransform, 50f, 158f, 88f, 9f);
+            L.Top(banner.rectTransform, 50f, 157f, 90f, 11f);
             bannerGroup = banner.gameObject.AddComponent<CanvasGroup>();
             bannerGroup.alpha = 0f;
             bannerGroup.blocksRaycasts = false;
-            bannerTxt = UIKit.Txt(banner.transform, "Text", "", L.C(3.2f), Theme.Ink, FontStyles.Bold);
-            UIKit.Fill(bannerTxt.rectTransform, 24, 8, 24, 8);
+            bannerTxt = UIKit.Txt(banner.transform, "Text", "", L.C(3.4f), Theme.Ink, FontStyles.Bold);
+            bannerTxt.overflowMode = TextOverflowModes.Ellipsis;
+            UIKit.Fill(bannerTxt.rectTransform, 24, 6, 24, 6);
         }
 
         public void Banner(string text, float seconds = 2.4f)

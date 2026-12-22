@@ -575,7 +575,7 @@ namespace Game28.Core
         /// <summary>A seat's Stage 2 answer: <see cref="NoBid"/> not asked yet (or skipped), <see cref="PassBid"/>, an amount 22 to 27, or <see cref="ThaniCall"/>.</summary>
         public int OvercallOf(int seat) => overcalls[seat];
         public int OvercallTurn => Phase == RoundPhase.Overcall ? overcallOrder[overcallIndex] : -1;
-        public int MinimumOvercallFor(int seat) => Math.Max(OvercallFrom, HighBid + 1);
+        public int MinimumOvercallFor(int seat) => Math.Max(Rules.OvercallFloor, HighBid + 1);
 
         /// <summary>The seat's own partner holds the highest Stage 2 overcall. Only an overcall counts here, not the Stage 1 bid.</summary>
         public bool PartnerHoldsOvercall(int seat) => overcallHolder >= 0 && Seat.Partner(overcallHolder) == seat;
